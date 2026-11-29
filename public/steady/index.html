@@ -2,611 +2,192 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steady — metronome &amp; tuner</title>
-<meta name="description" content="A metronome and tuner for musicians who practise. Polyrhythms, odd meters, sequences that change tempo mid-piece, and a record of what you actually played.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steady: free online metronome, tuner and tap tempo, plus the app</title>
+<meta name="description" content="A free online metronome, tap tempo, tuner and polyrhythm player, plus the Steady app for iPhone and Android, which keeps playing with the screen off. No ads.">
 <meta name="theme-color" content="#0F1115">
-<link rel="canonical" href="https://danielodea.com/steady">
-
-<!-- Open Graph / Twitter. Without these, every share of this link into a
-     Discord, a forum or a group chat renders as a bare grey URL — which is
-     most of how a small app actually travels. The image is the 800x450 app
-     gallery thumbnail; a dedicated 1200x630 render would be better and is a
-     follow-up, not a blocker. -->
+<link rel="canonical" href="https://danielodea.com/steady/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="danielodea.com">
-<meta property="og:url" content="https://danielodea.com/steady">
-<meta property="og:title" content="Steady — a metronome and tuner for musicians who practise">
-<meta property="og:description" content="Polyrhythms, odd meters, sequences that change tempo mid-piece, and a record of what you actually played. Free, no ads, one-time Pro unlock.">
+<meta property="og:url" content="https://danielodea.com/steady/">
+<meta property="og:title" content="Steady: a metronome and tuner, in your browser and on your phone">
+<meta property="og:description" content="A free online metronome, tap tempo, tuner and polyrhythm player, plus the Steady app for iPhone and Android, which keeps playing with the screen off. No ads.">
 <meta property="og:image" content="https://danielodea.com/apps/steady.webp">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="450">
-<meta property="og:image:alt" content="Steady's metronome screen on a phone">
+<meta property="og:image:alt" content="Steady, a metronome and tuner">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Steady — a metronome and tuner for musicians who practise">
-<meta name="twitter:description" content="Polyrhythms, odd meters, sequences that change tempo mid-piece, and a record of what you actually played.">
+<meta name="twitter:title" content="Steady: a metronome and tuner, in your browser and on your phone">
+<meta name="twitter:description" content="A free online metronome, tap tempo, tuner and polyrhythm player, plus the Steady app for iPhone and Android, which keeps playing with the screen off. No ads.">
 <meta name="twitter:image" content="https://danielodea.com/apps/steady.webp">
-
-<!-- Structured data. Note there is deliberately NO aggregateRating: Steady has
-     no ratings yet on either store, and inventing one is both a lie and a
-     Google rich-results violation. Add it only when the stores show a real
-     number, and use the real number. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "Steady: Metronome & Tuner",
-  "url": "https://danielodea.com/steady",
-  "applicationCategory": "MusicApplication",
-  "operatingSystem": "Android, iOS",
-  "description": "A metronome and chromatic tuner for musicians who practise. Tap tempo, subdivisions, polyrhythms, odd time signatures, tempo and gap trainers, per-bar sequences, and a practice history.",
-  "image": "https://danielodea.com/apps/steady.webp",
-  "author": {
-    "@type": "Person",
-    "name": "Daniel O'Dea",
-    "url": "https://danielodea.com"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "AUD",
-    "description": "Free, with an optional one-time Steady Pro unlock. No subscription, no ads."
-  },
-  "installUrl": [
-    "https://play.google.com/store/apps/details?id=com.danielodea.steady",
-    "https://apps.apple.com/app/id6808475583"
-  ],
-  "privacyPolicy": "https://danielodea.com/steady-privacy"
-}
-</script>
-<!-- The tempo ruler down the right edge is this page's scrollbar, and it can
-     only report the scroll position if the script at the end of the body runs.
-     This marks the document so the CSS hides the native scrollbar in that case
-     alone: with JS off the page keeps its own scrollbar and the ruler simply
-     sits there. -->
-<script>document.documentElement.classList.add('js');</script>
-<style>
-  /* ------------------------------------------------------------------
-     Steady's own identity, not the site's — lifted from lib/theme.dart:
-     a calm near-black canvas, two surface steps, and the "Sunset" accent
-     pair used as an accent rather than a flood. The app is dark only, so
-     this page is too, and it paints its own ground rather than borrowing
-     the viewer's.
-     Manrope (SIL Open Font License 1.1) is the app's typeface; the file
-     below is a Latin subset of the same variable font the app bundles.
-     ------------------------------------------------------------------ */
-  @font-face {
-    font-family:'Manrope';
-    src:url('manrope.woff2') format('woff2');
-    font-weight:200 800; font-style:normal; font-display:swap;
-  }
-  :root {
-    color-scheme:dark;
-    --bg:#0F1115; --surface:#1A1D24; --high:#242832; --line:#262B34; --muted:#3A3F4B;
-    --ink:#F2F3F5; --dim:#8A90A0;
-    --accent:#FFC152; --accent2:#FF8A3D; --accentDim:#745B2F; --onAccent:#1A1306;
-    --tick:138,144,160;
-  }
-  * { box-sizing:border-box; }
-  html { -webkit-text-size-adjust:100%; }
-  body {
-    margin:0; background:var(--bg); color:var(--ink);
-    font:15.5px/1.65 'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
-  }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
-  /* The ruler stands in for the scrollbar, so the native one goes away — but
-     only at the widths where the ruler is actually drawn, and only once the
-     script driving it has run. Note what is deliberately absent: overflow
-     :hidden. The page still scrolls by wheel, trackpad, touch, keyboard and
-     find-in-page; the ruler reports that scrolling and can drive it, but it is
-     never the only way to move. */
-  @media (min-width:861px) {
-    html.js, html.js body { scrollbar-width:none; -ms-overflow-style:none; }
-    html.js::-webkit-scrollbar, html.js body::-webkit-scrollbar { display:none; }
-  }
-  /* The ruler used to live inside the hero, so it only ever overlapped empty
-     space. Now that it spans the viewport, the centred column's last few pixels
-     would run under it between the width where it appears and the width where
-     the column clears it unaided (~1100px). Push the column clear in that band. */
-  @media (min-width:861px) and (max-width:1099px) { .wrap { padding-right:44px; } }
-  .prose { max-width:60ch; }
-  a { color:var(--accent); text-underline-offset:3px; }
-  h1,h2 { letter-spacing:-.03em; font-weight:700; margin:0; }
-
-  /* --- the app's Metronome / Tuner segmented control ----------------- */
-  .modes {
-    display:inline-flex; gap:4px; padding:4px; margin:0 0 26px;
-    background:var(--surface); border-radius:13px;
-  }
-  .modes span {
-    padding:7px 17px; border-radius:10px; font-size:14px; font-weight:700;
-    color:var(--dim); white-space:nowrap;
-  }
-  .modes span.on {
-    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--onAccent);
-  }
-
-  /* --- hero ---------------------------------------------------------- */
-  .hero { position:relative; overflow:hidden; padding:58px 0 46px; }
-  .hero .wrap { position:relative; z-index:1; }
-  h1 { font-size:clamp(46px,8vw,78px); line-height:1; margin:0 0 16px; font-weight:800; }
-  .lede { font-size:clamp(19px,2.5vw,24px); line-height:1.35; margin:0 0 26px; max-width:26ch; font-weight:500; }
-  .hero p:not(.lede) { color:var(--dim); max-width:56ch; }
-
-  /* The vertical tempo ruler, rebuilt from lib/widgets/vertical_tempo_slider.dart:
-     a tick per BPM in three weights hugging the right edge, dissolving into the
-     canvas at the top, the bottom and leftward. It is the one control the whole
-     app is built around, so on this page it is the scrollbar: the ticks are the
-     track, and the accent indicator travels from the top of the ruler to the
-     bottom as the reader travels from the top of the page to the bottom. Fixed,
-     not absolute, so it spans the viewport rather than only the hero. */
-  .ruler {
-    position:fixed; right:0; top:0; bottom:0; width:92px; z-index:5;
-    pointer-events:none;              /* the 34px .track re-enables its own */
-  }
-  /* The ticks: the scrollbar's track, and the only part that is masked. The
-     indicator must stay fully opaque at both ends of its travel — which is
-     exactly where this fade reaches zero — so it is a sibling of the ticks
-     rather than a child of them.
-
-     Three gradients, one rhythm: a faint mark every 12px, a stronger one every
-     fifth and a long one every tenth, the way the app paints a tick per BPM.
-     All three must share the 12px grid's phase — every line centred on 6+12n —
-     so each layer's line sits at 30px within its own tile and only the tile
-     height decides how often it repeats. Centre the long mark at 60px instead
-     and it lands halfway between two faint ones, which does not read as a
-     heavier tick: it reads as a ruler whose marks are unevenly spaced. */
-  .ruler .ticks {
-    position:absolute; inset:0;
-    background-repeat:repeat-y;
-    background-image:
-      repeating-linear-gradient(to bottom, transparent 0 29.2px, rgba(var(--tick),1) 29.2px 30.8px, transparent 30.8px 120px),
-      repeating-linear-gradient(to bottom, transparent 0 29.35px, rgba(var(--tick),.6) 29.35px 30.65px, transparent 30.65px 60px),
-      repeating-linear-gradient(to bottom, transparent 0 5.5px, rgba(var(--tick),.32) 5.5px 6.5px, transparent 6.5px 12px);
-    background-size:26px 120px, 17px 60px, 9px 12px;
-    background-position:right top, right top, right top;
-    -webkit-mask-image:
-      linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
-      linear-gradient(to right, transparent 0, #000 40%);
-    mask-image:
-      linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
-      linear-gradient(to right, transparent 0, #000 40%);
-    -webkit-mask-composite:source-in; mask-composite:intersect;
-  }
-  /* The grab area is only the right 34px, where the marks actually are. The
-     strip is 92px wide so the ticks can dissolve leftward; making all of that
-     clickable would swallow presses over the page's right-hand margin. */
-  .ruler .track {
-    position:absolute; right:0; top:0; bottom:0; width:34px;
-    pointer-events:auto; cursor:grab;
-    -webkit-user-select:none; user-select:none;
-  }
-  .ruler .track:active { cursor:grabbing; }
-  /* The ring is for the keyboard alone. The script focuses the track on press so
-     the arrow keys work straight after a grab, and a programmatic focus() counts
-     as :focus-visible in some browsers — which drew an accent ring around the
-     scrollbar on every click. The modality is tracked in script instead, the ring
-     hangs off .kbfocus, and the UA's own ring is suppressed either way. */
-  .ruler .track:focus { outline:none; }
-  .ruler .track.kbfocus:focus { outline:2px solid var(--accent); outline-offset:-3px; border-radius:8px; }
-  /* The indicator: the app's accent bar plus knob, hugging the tick side. Its
-     translateY is the scroll position, written by the script; the 10px here is
-     the script's PAD, so with JS off it rests at the top of the travel exactly
-     where a scroll position of zero belongs. */
-  .ruler .knob { position:absolute; left:0; right:0; top:0; transform:translateY(10px); will-change:transform; }
-  .ruler .knob i, .ruler .knob b {
-    position:absolute; right:0; top:0; display:block; touch-action:none;
-    background:linear-gradient(to right,var(--accent),var(--accent2));
-  }
-  .ruler .knob i { width:30px; height:3px; border-radius:2px; margin-top:-1.5px; }
-  .ruler .knob b { width:14px; height:14px; border-radius:50%; margin-top:-7px;
-             background:linear-gradient(135deg,var(--accent),var(--accent2));
-             box-shadow:0 0 0 2px var(--bg); transition:transform .12s ease; }
-  .ruler .track:hover .knob b, .ruler .track.kbfocus .knob b { transform:scale(1.15); }
-  /* On phone widths the column is the full width of the screen, so a ruler at
-     the right edge could only sit on top of the text. It goes away, and the
-     native scrollbar above stays, exactly as before. */
-  @media (max-width:860px) { .ruler { display:none; } }
-
-  /* The main screen, standing in the hero the way it stands on the stand. */
-  .hero-shot { position:absolute; right:104px; top:50%; transform:translateY(-50%); width:252px; }
-  .hero-shot .phone {
-    border:1px solid var(--line); border-radius:22px; overflow:hidden; background:#0B0D10;
-    box-shadow:0 3px 8px rgba(0,0,0,.5), 0 30px 70px rgba(0,0,0,.55);
-  }
-  .hero-shot img { display:block; width:100%; height:auto; }
-  /* Below the two-column width it stops floating and simply follows the copy —
-     never hidden, because the main screen is the thing worth seeing. */
-  @media (max-width:1060px) {
-    .hero-shot { position:static; transform:none; width:min(258px,70%); margin:38px 0 0; }
-  }
-
-  /* --- the muted Start button: surface fill, thin accent edge, amber
-         glyph. A bright slab reads as loud, so it is not one. ---------- */
-  .get { display:flex; gap:13px; flex-wrap:wrap; align-items:center; margin:30px 0 0; }
-  .btn {
-    display:inline-flex; align-items:center; gap:11px; text-decoration:none;
-    background:var(--high); border:1px solid var(--accentDim); border-radius:14px;
-    padding:13px 22px; font-size:16px; font-weight:700; color:var(--ink);
-  }
-  .btn svg { width:17px; height:17px; color:var(--accent); flex:none; }
-  .btn:hover { border-color:var(--accent); }
-  /* The free web tools: an entry, not a third store. Outlined, no fill. */
-  /* The browser button gets its own line: beside the two store buttons it ran
-     under the floating phone screenshot on desktop. */
-  .get-break { flex-basis:100%; height:0; }
-  .btn.web { background:transparent; border-color:var(--line); }
-  .btn.web:hover { border-color:var(--accentDim); }
-  .btn.pending {
-    background:transparent; border:1px dashed var(--muted); color:var(--dim);
-    font-weight:500; font-size:15px; cursor:default;
-  }
-  .note { color:var(--dim); font-size:13.5px; margin:16px 0 0; }
-
-  /* --- sections ------------------------------------------------------ */
-  section { padding:60px 0 0; }
-  h2 { font-size:25px; line-height:1.24; margin:0 0 10px; }
-  .kicker {
-    font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--accent); margin:0 0 9px;
-  }
-  section > .wrap > p { color:var(--dim); margin:0 0 26px; max-width:60ch; }
-
-  /* --- screenshots ---------------------------------------------------
-     A grid, not a horizontal scroller. The scroller put two of the five
-     images off the right edge with nothing to say they were there —
-     hidden content with no affordance is worse than a taller page. Every
-     shot is on screen at every width; only the column count changes. */
-  .strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:22px 16px; }
-  @media (min-width:860px) { .strip { grid-template-columns:repeat(4,1fr); } }
-  .strip figure { margin:0; }
-  .strip .phone {
-    border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#0B0D10;
-    box-shadow:0 2px 4px rgba(0,0,0,.35), 0 18px 44px rgba(0,0,0,.45);
-    /* fullscreen.webp is a genuine 720x1600 where the rest are 720x1558, so
-       the frames are given one ratio and the odd one out is letterboxed into
-       it against a matching ground rather than cropped or squashed. */
-    aspect-ratio:720/1558;
-  }
-  /* THE FIX: the <img> keeps its intrinsic width/height attributes so the
-     box is reserved before it loads. `width:100%` alone leaves the HTML
-     height attribute in force as a presentational hint — which is what
-     stretched every shot vertically. height:auto cancels it. */
-  .strip img { display:block; width:100%; height:100%; object-fit:contain; }
-  .strip figcaption { color:var(--dim); font-size:13px; line-height:1.45; margin-top:10px; }
-
-  /* --- the app's bottom control strip, as a feature row -------------- */
-  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:12px; }
-  .tile {
-    background:var(--surface); border:1px solid var(--line); border-radius:14px;
-    padding:16px 15px 15px;
-  }
-  .tile .glyph {
-    height:26px; display:flex; align-items:center; color:var(--accent);
-    font-size:15px; font-weight:800; line-height:1;
-  }
-  .tile .glyph svg { width:21px; height:21px; }
-  .tile .frac { display:inline-flex; flex-direction:column; align-items:center; line-height:1.04; font-size:13px; }
-  .tile .frac span:first-child { border-bottom:1.4px solid currentColor; padding-bottom:1px; }
-  .tile h3 { margin:11px 0 3px; font-size:14.5px; font-weight:700; }
-  .tile p { margin:0; font-size:12.5px; line-height:1.5; color:var(--dim); }
-
-  .card {
-    background:var(--surface); border:1px solid var(--line); border-radius:18px;
-    padding:26px 28px; max-width:70ch;
-  }
-  .card h2 { font-size:20px; }
-  .card p { color:var(--dim); margin:10px 0 0; }
-
-  footer { margin-top:76px; border-top:1px solid var(--line); }
-  footer .wrap { display:flex; align-items:center; gap:14px; flex-wrap:wrap; min-height:54px; padding-top:14px; padding-bottom:14px; }
-  footer .beats { display:inline-flex; gap:5px; flex:none; }
-  footer .beats i { width:9px; height:9px; border-radius:3px; background:var(--muted); }
-  footer .beats i:first-child { background:var(--accentDim); }
-  footer .links { font-size:13px; color:var(--dim); }
-  footer a { color:var(--dim); text-decoration:none; }
-  footer a:hover { color:var(--accent); text-decoration:underline; }
-  footer .sep { color:var(--muted); margin:0 7px; }
-  footer .made { margin-left:auto; font-size:13px; color:var(--muted); }
-  @media (max-width:560px) { footer .made { margin-left:0; width:100%; } }
-
-  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Steady: Metronome & Tuner","url":"https://danielodea.com/steady/","description":"A free online metronome, tap tempo, tuner and polyrhythm player, plus the Steady app for iPhone and Android, which keeps playing with the screen off. No ads.","applicationCategory":"MusicApplication","operatingSystem":"Android, iOS, web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD","description":"Free, with an optional one-time Steady Pro upgrade. No subscription, no ads."},"installUrl":["https://apps.apple.com/app/id6808475583","https://play.google.com/store/apps/details?id=com.danielodea.steady"],"sameAs":["https://apps.apple.com/app/id6808475583","https://play.google.com/store/apps/details?id=com.danielodea.steady"],"featureList":["Metronome","Tap tempo","Chromatic tuner","Polyrhythms","Practice history","Ableton Link"],"author":{"@type":"Person","name":"Daniel O'Dea","url":"https://danielodea.com/"},"image":"https://danielodea.com/apps/steady.webp"}</script>
+<link rel="preload" href="/steady/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/steady/web/steady.css?v=2">
+<script type="module" src="/steady/web/app.js?v=2"></script>
 </head>
-<body id="page">
+<body data-mode="app" data-tool="metronome">
+<!-- Generated by tools/build-steady-pages.mjs. Edit the generator, not this file. -->
 
-<!-- Outside the hero now, because it reports the whole page's position rather
-     than decorating one section. The script gives .track its scrollbar role,
-     value and keyboard handling; in plain HTML it is inert decoration, which is
-     what it should be when there is no script to make it mean anything. -->
-<div class="ruler">
-  <div class="ticks" aria-hidden="true"></div>
-  <div class="track" id="rulerTrack"><span class="knob"><i></i><b></b></span></div>
-</div>
-
-<header class="hero">
-  <div class="wrap">
-    <p class="modes"><span class="on">Metronome</span><span>Tuner</span></p>
-    <h1>Steady</h1>
-    <p class="lede">A metronome and tuner for people who actually practise.</p>
-    <p>Most metronome apps stop at a tempo and a time signature. Steady handles the
-       things a practice session really needs: odd meters, polyrhythms, subdivisions
-       you can hear, and sequences that change tempo partway through a piece — so a
-       piece with a ritardando can be practised as one run rather than three.</p>
-    <p>It keeps a record of what you played, so progress is something you can look at
-       rather than something you have to remember.</p>
-
-    <div class="get">
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.danielodea.steady">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.2 1.6 11.9 8 3.2 14.4z"/></svg>
-        Get it on Google Play</a>
-      <a class="btn" href="https://apps.apple.com/app/id6808475583">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.9 8.5c0-1.4 1.1-2.1 1.2-2.1-.7-1-1.7-1.1-2.1-1.1-.9-.1-1.7.5-2.2.5s-1.2-.5-1.9-.5c-1 0-1.9.6-2.4 1.5-1 1.8-.3 4.4.7 5.9.5.7 1.1 1.5 1.9 1.5.7 0 1-.5 1.9-.5s1.1.5 1.9.5 1.3-.7 1.8-1.4c.6-.8.8-1.6.8-1.6s-1.6-.6-1.6-2.7zM9.5 4.3c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.7.9-.4.4-.7 1.1-.6 1.8.7.1 1.3-.3 1.7-.8z"/></svg>
-        Download on the App Store</a>
-      <span class="get-break" aria-hidden="true"></span>
-      <a class="btn web" href="/steady/app/">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="10" rx="2"/><path d="M1.5 5.5h13"/></svg>
-        Use it in your browser</a>
-    </div>
-    <p class="note">Free, with an optional one-time Pro upgrade. No subscription, no ads.</p>
-    <p class="note">Free in your browser too, nothing to install:
-      <a href="/steady/metronome/">metronome</a>, <a href="/steady/tap-tempo/">tap tempo</a>,
-      <a href="/steady/tuner/">tuner</a> and <a href="/steady/polyrhythm/">polyrhythms</a>.</p>
-    <figure class="hero-shot">
-      <div class="phone"><picture>
-        <!-- Real app, recorded playing 4/4 at 120 BPM: one frame per beat. The
-             still screenshot for anyone who has asked for reduced motion. -->
-        <source media="(prefers-reduced-motion: reduce)" srcset="shots/metronome.webp">
-        <img src="shots/metronome-beat.webp" alt="Steady's metronome playing 4/4 at 120 BPM: the four beat markers light up in turn, with the vertical tempo slider down the right-hand edge" width="720" height="1558"></picture></div>
-    </figure>
-  </div>
+<header class="top">
+  <a class="brand" href="/steady/" aria-label="Steady, metronome and tuner app">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Steady</a>
+  <nav class="tabs" aria-label="Tools"><a href="#metronome" data-tool="metronome" aria-current="page"><span class="t-long">Metronome</span><span class="t-short" aria-hidden="true">Metronome</span></a><a href="#tap" data-tool="tap"><span class="t-long">Tap tempo</span><span class="t-short" aria-hidden="true">Tap</span></a><a href="#tuner" data-tool="tuner"><span class="t-long">Tuner</span><span class="t-short" aria-hidden="true">Tuner</span></a><a href="#polyrhythm" data-tool="poly"><span class="t-long">Polyrhythm</span><span class="t-short" aria-hidden="true">Poly</span></a></nav>
 </header>
-
-<main>
-
-<section>
-  <div class="wrap">
-    <p class="kicker">What it does</p>
-    <h2>Built for the practice session, not the demo</h2>
-    <p>Six things a metronome has to get right before it earns a place on the stand.</p>
-
-    <div class="tiles">
-      <div class="tile">
-        <div class="glyph"><span class="frac"><span>7</span><span>8</span></span></div>
-        <h3>Odd meters</h3>
-        <p>Any time signature, with the accents where you put them.</p>
-      </div>
-      <div class="tile">
-        <div class="glyph">3:2</div>
-        <h3>Polyrhythms</h3>
-        <p>A second pulse against the first, with its own indicator.</p>
-      </div>
-      <div class="tile">
-        <div class="glyph">
-          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <circle cx="6" cy="16" r="2.7"/><circle cx="16.5" cy="13.6" r="2.7"/><path d="M8.7 16V5.4l10.5-2.2v10.4M8.7 8.2l10.5-2.2"/>
-          </svg></div>
-        <h3>Subdivisions</h3>
-        <p>Eighths, triplets, sixteenths — audible, not implied.</p>
-      </div>
-      <div class="tile">
-        <div class="glyph">
-          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2.5 16.5h5v-4h5v-4h7"/><path d="M16.5 5.5 19.5 8.5 16.5 11.5"/>
-          </svg></div>
-        <h3>Sequences</h3>
-        <p>Tempo and meter changes mid-piece, played as one run.</p>
-      </div>
-      <div class="tile">
-        <div class="glyph">
-          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <path d="M3.5 18.5V12M8.5 18.5V6.5M13.5 18.5v-9M18.5 18.5V3.5"/>
-          </svg></div>
-        <h3>Practice log</h3>
-        <p>What you played and for how long, kept without asking.</p>
-      </div>
-      <div class="tile">
-        <div class="glyph">
-          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <circle cx="7.5" cy="11" r="4.5"/><circle cx="14.5" cy="11" r="4.5"/>
-          </svg></div>
-        <h3>Ableton Link</h3>
-        <p>In time with Ableton Live and other Link apps on the same Wi-Fi. Android now; iPhone to follow.</p>
-      </div>
+<main class="main">
+  <h1 class="tool-title">Free online metronome, tuner and tap tempo</h1>
+  <div class="toolwrap">
+<section class="panel" data-panel="metronome" aria-label="Metronome">
+  <div class="stage">
+    <div class="beats" role="group" aria-label="Beats in the bar. Tap a beat to cycle accent, normal and silent."><button type="button" class="beat accent" aria-label="Beat 1: accent"><i></i></button><button type="button" class="beat normal" aria-label="Beat 2: normal"><i></i></button><button type="button" class="beat normal" aria-label="Beat 3: normal"><i></i></button><button type="button" class="beat normal" aria-label="Beat 4: normal"><i></i></button></div>
+    <div class="bpm-wrap">
+      <button type="button" class="bpm" aria-label="Tempo 120 BPM. Activate to type a tempo.">120</button>
+      <input class="bpm-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-label="Type a tempo from 20 to 300" hidden>
+    </div>
+    <p class="bpm-label">BPM · <span data-role="marking">Allegro</span></p>
+    <div class="ruler" tabindex="0" role="slider" aria-label="Tempo" aria-valuemin="20" aria-valuemax="300" aria-valuenow="120" aria-valuetext="120 BPM, Allegro" aria-orientation="vertical">
+      <canvas aria-hidden="true"></canvas><span class="ruler-ind" aria-hidden="true"><i></i><b></b></span>
+    </div>
+  </div>
+  <div class="strip">
+    <button type="button" class="chip" data-pop="meter" aria-haspopup="dialog" aria-expanded="false" aria-label="Time signature 4/4">
+      <span class="frac" aria-hidden="true"><b data-role="num">4</b><b data-role="den">4</b></span><span class="chip-label">Time</span></button>
+    <button type="button" class="chip" data-pop="subdiv" aria-haspopup="dialog" aria-expanded="false" aria-label="Subdivision: Quarter notes, no subdivision">
+      <span class="chip-ico" data-role="subdiv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="17.5" rx="3.6" ry="2.7" transform="rotate(-20 9 17.5)" fill="currentColor"/><path d="M12.2 16.6V3.5" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="chip-label">Subdiv</span></button>
+    <a class="chip" href="/steady/tap-tempo/" data-goto="tap">
+      <span class="chip-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="14" r="2.6" fill="currentColor" stroke="none"/><path d="M7.6 9.6a6.2 6.2 0 0 1 8.8 0M4.6 6.6a10.4 10.4 0 0 1 14.8 0"/></svg></span><span class="chip-label">Tap</span></a>
+  </div>
+  <button type="button" class="start" data-role="start" aria-pressed="false"><span class="start-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.8 13.2 8 3.5 14.2z" fill="currentColor"/></svg></span><span class="start-label">Start</span></button>
+  <div class="pop" data-popover="meter" role="dialog" aria-label="Time signature" hidden>
+    <div class="stepper"><span class="stepper-label">Beats</span>
+      <button type="button" class="step" data-step="beats" data-dir="-1" aria-label="Fewer beats">−</button>
+      <output data-role="beats-out">4</output>
+      <button type="button" class="step" data-step="beats" data-dir="1" aria-label="More beats">+</button></div>
+    <div class="stepper"><span class="stepper-label">Note</span>
+      <button type="button" class="step" data-step="den" data-dir="-1" aria-label="Longer note value">−</button>
+      <output data-role="den-out">4</output>
+      <button type="button" class="step" data-step="den" data-dir="1" aria-label="Shorter note value">+</button></div>
+  </div>
+  <div class="pop" data-popover="subdiv" role="dialog" aria-label="Subdivision" hidden>
+    <div class="seg" role="radiogroup" aria-label="Subdivision">
+      <button type="button" role="radio" aria-checked="true" data-subdiv="1" aria-label="Quarter notes, no subdivision" title="Quarter notes, no subdivision"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="17.5" rx="3.6" ry="2.7" transform="rotate(-20 9 17.5)" fill="currentColor"/><path d="M12.2 16.6V3.5" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" role="radio" aria-checked="false" data-subdiv="2" aria-label="Eighth notes" title="Eighth notes"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="5.6" cy="18" rx="3.2" ry="2.4" transform="rotate(-20 5.6 18)"/><ellipse cx="16.6" cy="18" rx="3.2" ry="2.4" transform="rotate(-20 16.6 18)"/><path d="M8.3 17.2V4.5h11v12.7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.3 4h11v2.8h-11z"/></svg></button><button type="button" role="radio" aria-checked="false" data-subdiv="3" aria-label="Triplets" title="Triplets"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="3.9" cy="19" rx="2.6" ry="2" transform="rotate(-20 3.9 19)"/><ellipse cx="11.4" cy="19" rx="2.6" ry="2" transform="rotate(-20 11.4 19)"/><ellipse cx="18.9" cy="19" rx="2.6" ry="2" transform="rotate(-20 18.9 19)"/><path d="M6.1 18.3V8h15v10.3M13.6 18.3V8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.1 7.5h15v2.4h-15z"/><text x="13.6" y="5.3" font-size="5.6" font-weight="800" text-anchor="middle" font-family="sans-serif">3</text></svg></button><button type="button" role="radio" aria-checked="false" data-subdiv="4" aria-label="Sixteenth notes" title="Sixteenth notes"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><g><ellipse cx="3.2" cy="19" rx="2.2" ry="1.7" transform="rotate(-20 3.2 19)"/><ellipse cx="9" cy="19" rx="2.2" ry="1.7" transform="rotate(-20 9 19)"/><ellipse cx="14.8" cy="19" rx="2.2" ry="1.7" transform="rotate(-20 14.8 19)"/><ellipse cx="20.6" cy="19" rx="2.2" ry="1.7" transform="rotate(-20 20.6 19)"/></g><path d="M5 18.4V5h17.4v13.4M10.8 18.4V5M16.6 18.4V5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 4.5h17.4v2.1H5zM5 8.4h17.4v2.1H5z"/></svg></button>
     </div>
   </div>
 </section>
-
-<section>
-  <div class="wrap">
-    <p class="kicker">The app</p>
-    <h2>The rest of the session</h2>
-    <p>A chromatic tuner behind the same switch as the metronome, and the three screens
-       a practice session actually spends its time on.</p>
-
-    <div class="strip">
-      <figure>
-        <div class="phone"><img src="shots/tuner.webp" alt="Steady's chromatic tuner" width="720" height="1558"></div>
-        <figcaption>A chromatic tuner, in the same app.</figcaption>
-      </figure>
-      <figure>
-        <div class="phone"><img src="shots/practice.webp" alt="A practice heatmap and streak" loading="lazy" width="720" height="1558"></div>
-        <figcaption>What you practised, and for how long.</figcaption>
-      </figure>
-      <figure>
-        <div class="phone"><img src="shots/sequences.webp" alt="A sequence playing through sections with changing tempo" loading="lazy" width="720" height="1558"></div>
-        <figcaption>Sequences that change tempo and meter mid-piece.</figcaption>
-      </figure>
-      <figure>
-        <div class="phone"><img src="shots/fullscreen.webp" alt="Full-screen pendulum focus mode" loading="lazy" width="720" height="1600"></div>
-        <figcaption>Full screen, for across-the-room visibility.</figcaption>
-      </figure>
-    </div>
+<section class="panel" data-panel="tap" aria-label="Tap tempo">
+  <button type="button" class="tap-pad" aria-describedby="tap-hint">
+    <span class="tap-ring" aria-hidden="true"></span>
+    <span class="tap-bpm idle" data-role="tap-bpm">–</span>
+    <span class="tap-unit">BPM</span>
+    <span class="tap-hint" id="tap-hint" data-role="tap-hint">Tap here, or press any key, on the beat</span>
+  </button>
+  <p class="tap-meta" aria-live="polite" data-role="tap-meta">&nbsp;</p>
+  <div class="row2">
+    <button type="button" class="ghost" data-role="tap-reset">Reset</button>
+    <a class="ghost" href="/steady/metronome/" data-role="tap-send" aria-disabled="true">Use in metronome</a>
   </div>
 </section>
-
-<section>
-  <div class="wrap">
-    <div class="card">
-      <h2>It keeps playing when you put the phone down</h2>
-      <p>A metronome that stops the moment the screen locks is useless, so Steady keeps
-         its click running in the background: it keeps sounding while you are looking
-         at your score, with play and stop on the lock screen (and on AirPods, on
-         iPhone). That is the only thing it does in the background, and it stops when
-         you stop it.</p>
+<section class="panel" data-panel="tuner" aria-label="Tuner">
+  <div class="tuner-stage stale">
+    <p class="note" aria-live="off"><span class="note-name" data-role="note">–</span><span class="note-oct" data-role="octave">&nbsp;</span></p>
+    <svg class="gauge" viewBox="0 0 320 202" aria-hidden="true">
+    <path class="arc" d="M50.9 123.0 A126 126 0 0 1 269.1 123.0"/>
+    <path class="zone" d="M160 186 L147.0 62.7 A124 124 0 0 1 173.0 62.7 Z"/>
+    <line x1="50.9" y1="123.0" x2="63.0" y2="130.0" class="tk major"/><text x="36.2" y="114.5" class="tl">-50</text><line x1="58.1" y1="111.9" x2="64.5" y2="116.6" class="tk"/><line x1="66.4" y1="101.7" x2="76.8" y2="111.1" class="tk major"/><text x="53.7" y="90.3" class="tl">-40</text><line x1="75.7" y1="92.4" x2="81.0" y2="98.3" class="tk"/><line x1="85.9" y1="84.1" x2="94.2" y2="95.4" class="tk major"/><text x="75.9" y="70.3" class="tl">-30</text><line x1="97.0" y1="76.9" x2="101.0" y2="83.8" class="tk"/><line x1="108.8" y1="70.9" x2="114.4" y2="83.7" class="tk major"/><text x="101.8" y="55.4" class="tl">-20</text><line x1="121.1" y1="66.2" x2="123.5" y2="73.8" class="tk"/><line x1="133.8" y1="62.8" x2="136.7" y2="76.4" class="tk major"/><text x="130.3" y="46.1" class="tl">-10</text><line x1="146.8" y1="60.7" x2="147.7" y2="68.6" class="tk"/><line x1="160.0" y1="60.0" x2="160.0" y2="74.0" class="tk major"/><line x1="173.2" y1="60.7" x2="172.3" y2="68.6" class="tk"/><line x1="186.2" y1="62.8" x2="183.3" y2="76.4" class="tk major"/><text x="189.7" y="46.1" class="tl">+10</text><line x1="198.9" y1="66.2" x2="196.5" y2="73.8" class="tk"/><line x1="211.2" y1="70.9" x2="205.6" y2="83.7" class="tk major"/><text x="218.2" y="55.4" class="tl">+20</text><line x1="223.0" y1="76.9" x2="219.0" y2="83.8" class="tk"/><line x1="234.1" y1="84.1" x2="225.8" y2="95.4" class="tk major"/><text x="244.1" y="70.3" class="tl">+30</text><line x1="244.3" y1="92.4" x2="239.0" y2="98.3" class="tk"/><line x1="253.6" y1="101.7" x2="243.2" y2="111.1" class="tk major"/><text x="266.3" y="90.3" class="tl">+40</text><line x1="261.9" y1="111.9" x2="255.5" y2="116.6" class="tk"/><line x1="269.1" y1="123.0" x2="257.0" y2="130.0" class="tk major"/><text x="283.8" y="114.5" class="tl">+50</text>
+    <g class="needle" data-role="needle"><line x1="160" y1="186" x2="160" y2="66"/><circle cx="160" cy="186" r="8"/></g>
+  </svg>
+    <p class="readout" data-role="readout">&nbsp;</p>
+    <p class="tuner-state" data-role="tuner-state" aria-live="polite">Allow the microphone, then play a single note.</p>
+  </div>
+  <div class="ref">
+    <span class="ref-label" id="ref-label">Reference</span>
+    <div class="ref-row" role="group" aria-labelledby="ref-label">
+      <button type="button" class="step" data-role="ref-down" aria-label="Lower reference pitch">−</button>
+      <output data-role="ref-out" aria-live="polite">A = 440 Hz</output>
+      <button type="button" class="step" data-role="ref-up" aria-label="Raise reference pitch">+</button>
     </div>
   </div>
+  <button type="button" class="start" data-role="start" aria-pressed="false"><span class="start-ico"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15"/></svg></span><span class="start-label">Start tuner</span></button>
+  <p class="fine">Sound is analysed in your browser. Nothing is recorded or sent anywhere.</p>
 </section>
-
+<section class="panel" data-panel="poly" data-a="3" data-b="2" aria-label="Polyrhythm">
+  <div class="ratio">
+    
+    <div class="voice" data-voice="a" role="group" aria-label="Notes laid across">
+      <button type="button" class="step" data-dir="-1" aria-label="Notes laid across: fewer">−</button>
+      <output data-role="a-out">3</output>
+      <button type="button" class="step" data-dir="1" aria-label="Notes laid across: more">+</button>
+    </div>
+    <div class="against"><span>against</span>
+      <button type="button" class="swap" data-role="swap" aria-label="Swap the two voices"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-3-3M16 13H4l3 3"/></svg></button></div>
+    
+    <div class="voice" data-voice="b" role="group" aria-label="Beats">
+      <button type="button" class="step" data-dir="-1" aria-label="Beats: fewer">−</button>
+      <output data-role="b-out">2</output>
+      <button type="button" class="step" data-dir="1" aria-label="Beats: more">+</button>
+    </div>
+  </div>
+  <canvas class="poly-canvas" role="img" aria-label="3 against 2"></canvas>
+  <div class="voices">
+    <button type="button" class="vt va" data-role="mute-a" aria-pressed="true"><i aria-hidden="true"></i><span><span data-role="va-label">3</span> · high</span></button>
+    <button type="button" class="vt vb" data-role="mute-b" aria-pressed="true"><i aria-hidden="true"></i><span><span data-role="vb-label">2</span> · low, the beat</span></button>
+  </div>
+  <div class="tempo-row">
+    <label for="poly-tempo">Tempo</label>
+    <input id="poly-tempo" type="range" min="20" max="200" step="1" value="60" data-role="poly-tempo">
+    <output for="poly-tempo" data-role="poly-tempo-out">60 BPM</output>
+  </div>
+  <button type="button" class="start" data-role="start" aria-pressed="false"><span class="start-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.8 13.2 8 3.5 14.2z" fill="currentColor"/></svg></span><span class="start-label">Start</span></button>
+</section>
+  <noscript><p class="fine">This tool needs JavaScript to make sound.</p></noscript>
+  </div>
+  
+<section class="getapp" aria-labelledby="getapp-h">
+  <h2 id="getapp-h">Get Steady on your phone</h2>
+  <p>The app has this metronome and tuner, keeps playing with the screen locked, and remembers what you practised.</p>
+  <div class="stores big">
+    <a class="store" data-store="ios" href="https://apps.apple.com/app/id6808475583"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.9 8.5c0-1.4 1.1-2.1 1.2-2.1-.7-1-1.7-1.1-2.1-1.1-.9-.1-1.7.5-2.2.5s-1.2-.5-1.9-.5c-1 0-1.9.6-2.4 1.5-1 1.8-.3 4.4.7 5.9.5.7 1.1 1.5 1.9 1.5.7 0 1-.5 1.9-.5s1.1.5 1.9.5 1.3-.7 1.8-1.4c.6-.8.8-1.6.8-1.6s-1.6-.6-1.6-2.7zM9.5 4.3c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.7.9-.4.4-.7 1.1-.6 1.8.7.1 1.3-.3 1.7-.8z"/></svg><span class="store-txt"><small>Download on the</small>App Store</span></a>
+    <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.danielodea.steady"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.2 1.6 11.9 8 3.2 14.4z"/></svg><span class="store-txt"><small>Get it on</small>Google Play</span></a>
+  </div>
+  <p class="getapp-note">Free, no ads, no subscription. An optional one-time Pro upgrade adds the extras marked <span class="pro">Pro</span> below.</p>
+</section>
+<section class="inapp" aria-labelledby="inapp-h">
+  <h2 id="inapp-h">What the app adds</h2>
+  <p class="inapp-lede">On a phone, the tools above stop when the screen locks or the browser closes. The app keeps playing with the screen off, keeps a record of your practice and works offline.</p>
+  <div class="shots">
+    <figure><div class="shot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/steady/shots/metronome.webp"><img src="/steady/shots/metronome-beat.webp" alt="Steady’s metronome playing 4/4 at 120 BPM: the four beat markers light up in turn, with the tempo ruler down the right-hand edge" width="720" height="1558" loading="lazy" decoding="async"></picture></div><figcaption>The metronome, playing 4/4 at 120.</figcaption></figure>
+    <figure><div class="shot"><img src="/steady/shots/practice.webp" alt="A practice heatmap and streak" width="720" height="1558" loading="lazy" decoding="async"></div><figcaption>What you practised, and for how long.</figcaption></figure>
+    <figure><div class="shot"><img src="/steady/shots/sequences.webp" alt="A sequence playing through sections with changing tempo" width="720" height="1558" loading="lazy" decoding="async"></div><figcaption><span class="pro">Pro</span> Sequences that change tempo and meter mid-piece.</figcaption></figure>
+    <figure><div class="shot"><img src="/steady/shots/fullscreen.webp" alt="Full-screen pendulum view" width="720" height="1600" loading="lazy" decoding="async"></div><figcaption>Full screen, readable from across the room.</figcaption></figure>
+  </div>
+  <ul class="feats">
+    <li><h3>Plays with the screen off</h3><p>Put the phone down and the click keeps going. Play and stop from the iPhone Lock Screen, Control Center or AirPods. On Android, from the notification (with ±5 BPM buttons), a home-screen widget or a Quick Settings tile.</p></li>
+    <li><h3>Practice history</h3><p>What you played and for how long, kept without asking: a heatmap of your days, a history chart, and totals for today and this week.</p></li>
+    <li><h3>Polyrhythms on the metronome</h3><p>A second pulse against the beat, with its own indicator.</p></li>
+    <li><h3>Ableton Link</h3><p>In time with Ableton Live and other Link apps on the same Wi-Fi. Free. On Android now; iPhone to follow.</p></li>
+    <li><h3>Also in the free app</h3><p>Any time signature with accents, compound meters, audible subdivisions, tap tempo, a chromatic tuner, four click sounds, a full-screen pendulum, light and dark themes, 35 languages. Works offline.</p></li>
+    <li><h3>Sequences and setlists <span class="pro">Pro</span></h3><p>Tempo and meter that change bar by bar, so a piece with a ritardando plays as one run rather than three. Keep pieces in setlists.</p></li>
+    <li><h3>Practice trainer <span class="pro">Pro</span></h3><p>Speeds up or slows down as you play, drops in silent bars, or mutes clicks at random so you can hear whether you held the time.</p></li>
+    <li><h3>Streaks, goals and analytics <span class="pro">Pro</span></h3><p>A daily practice goal, your streak, and a breakdown for each piece.</p></li>
+    <li><h3>Advanced tuning <span class="pro">Pro</span></h3><p>Historical temperaments in any key, and transposition for transposing instruments.</p></li>
+    <li><h3>More sounds <span class="pro">Pro</span></h3><p>Five more click packs, a spoken count, and a studio for designing your own click.</p></li>
+  </ul>
+  <p class="inapp-note">Steady Pro is one payment, priced in your currency in the store, and unlocks everything marked <span class="pro">Pro</span> for good.</p>
+</section>
+  
 </main>
 
-<footer>
-  <div class="wrap">
-    <span class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="links">
-      <a href="/steady-privacy">Privacy</a><span class="sep">&middot;</span>
-      <a href="/steady-terms">Terms</a><span class="sep">&middot;</span>
-      <a href="/steady-refunds">Refunds</a><span class="sep">&middot;</span>
-      <a href="/steady-support/">Support</a><span class="sep">&middot;</span>
-      <a href="/steady/app/">Web app</a><span class="sep">&middot;</span>
-      <a href="/">danielodea.com</a>
-    </span>
-    <span class="made">Made by Daniel O'Dea</span>
-  </div>
+<footer class="foot">
+  <span class="links">
+    <a href="/steady-privacy">Privacy</a><span class="sep">·</span>
+    <a href="/steady-terms">Terms</a><span class="sep">·</span>
+    <a href="/steady-refunds">Refunds</a><span class="sep">·</span>
+    <a href="/steady-support/">Support</a><span class="sep">·</span>
+    <a href="/">danielodea.com</a>
+  </span>
+  <span class="made">Free, no ads, no tracking. Made by Daniel O'Dea.</span>
 </footer>
-
-<script>
-/* The ruler as the page's scrollbar.
-
-   Position: progress is scrollY / (scrollHeight - innerHeight) — 0 at the top,
-   exactly 1 at the very bottom. Dividing by scrollHeight alone is the classic
-   bug: the indicator then stops a screenful short of the end.
-
-   It enhances rather than enables. The page scrolls on its own; this reads that
-   scrolling, and adds a way to drive it. Nothing here is load-bearing for the
-   ability to scroll, which is why the scrollbar role, the value and the tab stop
-   are all attached here instead of sitting dead in the markup. */
-(function () {
-  var track = document.getElementById('rulerTrack');
-  var knob  = track && track.querySelector('.knob');
-  if (!track || !knob) return;
-
-  var PAD  = 10;   // matches the CSS resting offset; keeps the knob whole at both ends
-  var LINE = 60;   // one arrow-key step, in px
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  // Focus modality. The ring belongs to the keyboard: the press handler below
-  // focuses the track so the arrow keys work straight after a grab, and a
-  // programmatic focus() satisfies :focus-visible in some browsers, which put an
-  // accent ring around the bar on every click. So the modality is tracked here
-  // and the ring hangs off .kbfocus. Both listeners are on the capture phase, so
-  // the flag is settled before the track's own handlers and the focus event run.
-  var kbd = false;
-  window.addEventListener('keydown', function (e) { if (e.key === 'Tab') kbd = true; }, true);
-  window.addEventListener('pointerdown', function () { kbd = false; }, true);
-  track.addEventListener('focus', function () { if (kbd) track.classList.add('kbfocus'); });
-  track.addEventListener('blur', function () { track.classList.remove('kbfocus'); });
-
-  function maxScroll() {
-    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
-  function progress() {
-    var max = maxScroll();
-    if (max < 1) return 0;
-    var y = window.scrollY || window.pageYOffset || 0;
-    // A fractional device pixel ratio can leave scrollY a hair under the
-    // maximum; snap so the bottom of the page really is 1, not 0.999.
-    if (y >= max - 0.5) return 1;
-    return Math.min(1, Math.max(0, y / max));
-  }
-
-  var queued = false;
-  function paint() {
-    queued = false;
-    var p = progress();
-    var travel = track.clientHeight - PAD * 2;
-    knob.style.transform = 'translate3d(0,' + (PAD + p * travel).toFixed(2) + 'px,0)';
-    var pct = Math.round(p * 100);
-    track.setAttribute('aria-valuenow', String(pct));
-    track.setAttribute('aria-valuetext', pct + '% down the page');
-  }
-  // One frame per burst: the listeners only raise a flag, and every layout read
-  // and write happens inside the animation frame.
-  function schedule() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
-
-  track.setAttribute('role', 'scrollbar');
-  track.setAttribute('aria-orientation', 'vertical');
-  track.setAttribute('aria-controls', 'page');
-  track.setAttribute('aria-label', 'Page scroll position');
-  track.setAttribute('aria-valuemin', '0');
-  track.setAttribute('aria-valuemax', '100');
-  track.tabIndex = 0;
-
-  function scrollToProgress(p, smooth) {
-    window.scrollTo({
-      top: p * maxScroll(),
-      behavior: (smooth && !reduce.matches) ? 'smooth' : 'auto'
-    });
-  }
-  function progressAt(clientY) {
-    var r = track.getBoundingClientRect();
-    var travel = r.height - PAD * 2;
-    if (travel <= 0) return 0;
-    return Math.min(1, Math.max(0, (clientY - r.top - PAD) / travel));
-  }
-
-  // Pointer events, so mouse, touch and pen are one code path.
-  var dragging = false;
-  track.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    dragging = true;
-    if (track.setPointerCapture) track.setPointerCapture(e.pointerId);
-    // Grabbing the indicator tracks the pointer; pressing the bare ruler is a
-    // jump to that spot, so that one may animate.
-    var onKnob = e.target === knob || knob.contains(e.target);
-    scrollToProgress(progressAt(e.clientY), !onKnob);
-    track.focus({ preventScroll: true });
-    e.preventDefault();          // no text selection mid-drag
-  });
-  track.addEventListener('pointermove', function (e) {
-    if (!dragging) return;
-    scrollToProgress(progressAt(e.clientY), false);
-    e.preventDefault();
-  });
-  function endDrag(e) {
-    if (!dragging) return;
-    dragging = false;
-    if (track.hasPointerCapture && track.hasPointerCapture(e.pointerId)) {
-      track.releasePointerCapture(e.pointerId);
-    }
-  }
-  track.addEventListener('pointerup', endDrag);
-  track.addEventListener('pointercancel', endDrag);
-
-  // The steps a real scrollbar takes, for when the ruler itself has focus. The
-  // page's own keyboard scrolling is untouched either way.
-  track.addEventListener('keydown', function (e) {
-    var max = maxScroll(), y = window.scrollY, page = window.innerHeight * 0.9, to = null;
-    if (e.key === 'ArrowDown')      to = y + LINE;
-    else if (e.key === 'ArrowUp')   to = y - LINE;
-    else if (e.key === 'PageDown')  to = y + page;
-    else if (e.key === 'PageUp')    to = y - page;
-    else if (e.key === 'Home')      to = 0;
-    else if (e.key === 'End')       to = max;
-    if (to === null) return;
-    e.preventDefault();
-    window.scrollTo({
-      top: Math.min(max, Math.max(0, to)),
-      behavior: reduce.matches ? 'auto' : 'smooth'
-    });
-  });
-
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  paint();
-})();
-</script>
-
 </body>
 </html>
