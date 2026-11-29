@@ -1,6 +1,6 @@
 // Entry point for every Steady web page. Brings to life whichever tool panels
-// the page carries; on /steady/app/ (data-mode="app") it also switches between
-// them in place.
+// the page carries; on /steady/ (data-mode="app") it also switches between
+// them in place, by hash: #metronome, #tap, #tuner, #polyrhythm.
 
 import { initMetronome } from './metronome.js';
 import { initTap } from './tap.js';
@@ -15,7 +15,7 @@ const INIT = { metronome: initMetronome, tap: initTap, tuner: initTuner, poly: i
 const HASH = { metronome: 'metronome', tap: 'tap', tuner: 'tuner', poly: 'polyrhythm' };
 let active = body.dataset.tool;
 
-function go(id, extra) {
+function go(id, extra, keepUrl) {
   if (!appMode || !controllers[id]) return false;
   for (const [k, c] of Object.entries(controllers)) if (k !== id) c.deactivate();
   for (const p of document.querySelectorAll('.panel')) p.classList.toggle('on', p.dataset.panel === id);
@@ -25,7 +25,7 @@ function go(id, extra) {
   active = id;
   body.dataset.tool = id;
   controllers[id].activate(extra);
-  history.replaceState(null, '', `#${HASH[id]}`);
+  if (!keepUrl) history.replaceState(null, '', `#${HASH[id]}`);
   return true;
 }
 
@@ -38,7 +38,8 @@ for (const panel of document.querySelectorAll('.panel')) {
 
 if (appMode) {
   const fromHash = Object.keys(HASH).find((k) => `#${HASH[k]}` === location.hash) || 'metronome';
-  go(fromHash);
+  // A bare /steady/ stays bare: the metronome is the default, not a hash.
+  go(fromHash, undefined, !location.hash);
   window.addEventListener('hashchange', () => {
     const id = Object.keys(HASH).find((k) => `#${HASH[k]}` === location.hash);
     if (id && id !== active) go(id);
@@ -72,8 +73,9 @@ document.addEventListener('keydown', (e) => {
 const ua = navigator.userAgent;
 const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 const android = /Android/.test(ua);
-const stores = document.querySelector('.stores');
-if (stores && android) stores.prepend(stores.querySelector('[data-store="android"]'));
-if (stores && ios) stores.prepend(stores.querySelector('[data-store="ios"]'));
+for (const stores of document.querySelectorAll('.stores')) {
+  if (android) stores.prepend(stores.querySelector('[data-store="android"]'));
+  if (ios) stores.prepend(stores.querySelector('[data-store="ios"]'));
+}
 
 window.steady = { controllers, go: api.go };
