@@ -327,9 +327,9 @@ function footer(home) {
   return `
 <footer class="foot">
   <span class="links">
-    ${home ? '' : '<a href="/steady/">Steady app</a><span class="sep">·</span>\n    '}<a href="/steady-privacy">Privacy</a><span class="sep">·</span>
-    <a href="/steady-terms">Terms</a><span class="sep">·</span>
-    <a href="/steady-refunds">Refunds</a><span class="sep">·</span>
+    ${home ? '' : '<a href="/steady/">Steady app</a><span class="sep">·</span>\n    '}<a href="/steady-privacy/">Privacy</a><span class="sep">·</span>
+    <a href="/steady-terms/">Terms</a><span class="sep">·</span>
+    <a href="/steady-refunds/">Refunds</a><span class="sep">·</span>
     <a href="/steady-support/">Support</a><span class="sep">·</span>
     <a href="/">danielodea.com</a>
   </span>
