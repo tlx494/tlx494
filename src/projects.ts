@@ -11,10 +11,10 @@ export type Section = { id: string; title: string; cards: ProjectCard[] };
 // handle off the page (musescore.com may still redirect to it).
 export const MUSESCORE_URL = "https://musescore.com/user/3321261";
 
-// Reclaim, Steady, Just Fits and Talks are static pages served from this same
+// Steady, Just Fits and Talks are static pages served from this same
 // origin, so they are ordinary navigations. Down the Line is served on this
 // origin too, by a Cloudflare Worker routed at /down-the-line (its builds sit
-// behind a password). PianoRoom, MuseScore and BYOself live on their own domains.
+// behind a password). PianoRoom, MuseScore, BYOself and Reclaim live on their own domains.
 export const SECTIONS: Section[] = [
   {
     id: "apps",
@@ -27,10 +27,11 @@ export const SECTIONS: Section[] = [
         thumb: "/apps/steady.webp",
       },
       {
-        href: "/reclaim/",
+        href: "https://whatsonmydisk.com/",
         name: "Reclaim Disk Space",
-        blurb: "See what is filling your Mac, and clear it safely.",
+        blurb: "See what is using the space on your Mac.",
         thumb: "/apps/reclaim.webp",
+        external: true,
       },
       {
         href: "https://byoself.com",
