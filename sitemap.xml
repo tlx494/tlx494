@@ -17,11 +17,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://danielodea.com/reclaim/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
     <loc>https://danielodea.com/steady-privacy/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -37,27 +32,7 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://danielodea.com/reclaim-privacy/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://danielodea.com/reclaim-terms/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://danielodea.com/reclaim-refunds/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://danielodea.com/steady-support/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://danielodea.com/reclaim-support/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
