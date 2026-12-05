@@ -76,7 +76,7 @@ export const SECTIONS: Section[] = [
       {
         href: "/just-fits/",
         name: "Just Fits",
-        blurb: "Grow a shape, let go, fit the hole. On iPhone and iPad.",
+        blurb: "Grow a shape, let go, fit the hole. On iPhone, iPad and Android.",
         thumb: "/apps/justfits.webp",
       },
     ],
