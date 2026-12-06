@@ -259,7 +259,7 @@ const FEATURES = [
   { h: 'Plays with the screen off', p: 'Put the phone down and the click keeps going. Play and stop from the iPhone Lock Screen, Control Center or AirPods. On Android, from the notification (with ±5 BPM buttons), a home-screen widget or a Quick Settings tile.' },
   { h: 'Practice history', p: 'What you played and for how long, kept without asking: a heatmap of your days, a history chart, and totals for today and this week.' },
   { h: 'Polyrhythms on the metronome', p: 'A second pulse against the beat, with its own indicator.' },
-  { h: 'Ableton Link', p: 'In time with Ableton Live and other Link apps on the same Wi-Fi. Free, on Android and, from version 1.1.14, on iPhone.' },
+  { h: 'Ableton Link', p: 'In time with Ableton Live and other Link apps on the same Wi-Fi. Free. On Android, and on iPhone from version 1.1.14.' },
   { h: 'Also in the free app', p: 'Any time signature with accents, compound meters, audible subdivisions, tap tempo, a chromatic tuner, four click sounds, a full-screen pendulum, light and dark themes, 35 languages. Works offline.' },
   { pro: true, h: 'Sequences and setlists', p: 'Tempo and meter that change bar by bar, so a piece with a ritardando plays as one run rather than three. Keep pieces in setlists.' },
   { pro: true, h: 'Practice trainer', p: 'Speeds up or slows down as you play, drops in silent bars, or mutes clicks at random so you can hear whether you held the time.' },
