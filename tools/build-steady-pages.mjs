@@ -31,7 +31,7 @@ const PLAY = 'https://play.google.com/store/apps/details?id=com.danielodea.stead
 const OG_IMAGE = `${SITE}/apps/steady.webp`;
 // Bump when web/ assets change, so returning visitors don't run a stale script
 // against new markup (GitHub Pages caches for 10 minutes).
-const V = '2';
+const V = '3';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -268,8 +268,12 @@ const FEATURES = [
   { pro: true, h: 'More sounds', p: 'Five more click packs, a spoken count, and a studio for designing your own click.' },
 ];
 
+// The metronome shot leads the "Get Steady" card beside the tools, so the
+// gallery opens with the tuner instead of showing the metronome twice.
+const HERO_SHOT = { src: 'metronome-beat.webp', still: 'metronome.webp', h: 1558, alt: 'Steady’s metronome playing 4/4 at 120 BPM: the four beat markers light up in turn, with the tempo ruler down the right-hand edge' };
+
 const SHOTS = [
-  { src: 'metronome-beat.webp', still: 'metronome.webp', h: 1558, alt: 'Steady’s metronome playing 4/4 at 120 BPM: the four beat markers light up in turn, with the tempo ruler down the right-hand edge', cap: 'The metronome, playing 4/4 at 120.' },
+  { src: 'tuner.webp', h: 1558, alt: 'Steady’s tuner reading A4 at 441 Hz, four cents sharp, with a pitch trace and instrument choices', cap: 'The tuner, with a trace of your pitch.' },
   { src: 'practice.webp', h: 1558, alt: 'A practice heatmap and streak', cap: 'What you practised, and for how long.' },
   { src: 'sequences.webp', h: 1558, alt: 'A sequence playing through sections with changing tempo', cap: 'Sequences that change tempo and meter mid-piece.', pro: true },
   { src: 'fullscreen.webp', h: 1600, alt: 'Full-screen pendulum view', cap: 'Full screen, readable from across the room.' },
@@ -277,28 +281,39 @@ const SHOTS = [
 
 const PRO_TAG = '<span class="pro">Pro</span>';
 
-function appPromo() {
-  const shots = SHOTS.map((s) => {
-    const img = `<img src="/steady/shots/${s.src}" alt="${esc(s.alt)}" width="720" height="${s.h}" loading="lazy" decoding="async">`;
-    const media = s.still
-      ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="/steady/shots/${s.still}">${img}</picture>`
-      : img;
-    return `<figure><div class="shot">${media}</div><figcaption>${s.pro ? PRO_TAG + ' ' : ''}${s.cap}</figcaption></figure>`;
-  }).join('\n    ');
-  const feats = FEATURES.map((f) => `<li><h3>${f.h}${f.pro ? ' ' + PRO_TAG : ''}</h3><p>${f.p}</p></li>`).join('\n    ');
+function shotMedia(s, loading = 'lazy') {
+  const img = `<img src="/steady/shots/${s.src}" alt="${esc(s.alt)}" width="720" height="${s.h}" loading="${loading}" decoding="async">`;
+  return s.still
+    ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="/steady/shots/${s.still}">${img}</picture>`
+    : img;
+}
+
+// /steady/ only: the app is the point of the page, the browser tools are the
+// try-before-you-install. On a wide screen this card sits to the right of the
+// tools; on a phone it comes first (CSS order), with the tools under it.
+function getApp() {
   return `
 <section class="getapp" aria-labelledby="getapp-h">
-  <h2 id="getapp-h">Get Steady on your phone</h2>
-  <p>The app has this metronome and tuner, keeps playing with the screen locked, and remembers what you practised.</p>
-  <div class="stores big">
-    <a class="store" data-store="ios" href="${APP_STORE}">${ICON.apple}<span class="store-txt"><small>Download on the</small>App Store</span></a>
-    <a class="store" data-store="android" href="${PLAY}">${ICON.playstore}<span class="store-txt"><small>Get it on</small>Google Play</span></a>
+  <div class="getapp-copy">
+    <h2 id="getapp-h">Get Steady on your phone</h2>
+    <p>The app has this metronome and tuner, keeps playing with the screen locked, and remembers what you practised.</p>
+    <div class="stores big">
+      <a class="store" data-store="ios" href="${APP_STORE}">${ICON.apple}<span class="store-txt"><small>Download on the</small>App Store</span></a>
+      <a class="store" data-store="android" href="${PLAY}">${ICON.playstore}<span class="store-txt"><small>Get it on</small>Google Play</span></a>
+    </div>
+    <p class="getapp-note">Free, no ads, no subscription. An optional one-time Pro upgrade adds the extras marked ${PRO_TAG} below.</p>
   </div>
-  <p class="getapp-note">Free, no ads, no subscription. An optional one-time Pro upgrade adds the extras marked ${PRO_TAG} below.</p>
-</section>
+  <div class="getapp-shot shot">${shotMedia(HERO_SHOT, 'eager')}</div>
+</section>`;
+}
+
+function appExtras() {
+  const shots = SHOTS.map((s) => `<figure><div class="shot">${shotMedia(s)}</div><figcaption>${s.pro ? PRO_TAG + ' ' : ''}${s.cap}</figcaption></figure>`).join('\n    ');
+  const feats = FEATURES.map((f) => `<li><h3>${f.h}${f.pro ? ' ' + PRO_TAG : ''}</h3><p>${f.p}</p></li>`).join('\n    ');
+  return `
 <section class="inapp" aria-labelledby="inapp-h">
   <h2 id="inapp-h">What the app adds</h2>
-  <p class="inapp-lede">On a phone, the tools above stop when the screen locks or the browser closes. The app keeps playing with the screen off, keeps a record of your practice and works offline.</p>
+  <p class="inapp-lede">On a phone, the browser tools stop when the screen locks or the browser closes. The app keeps playing with the screen off, keeps a record of your practice and works offline.</p>
   <div class="shots">
     ${shots}
   </div>
@@ -410,11 +425,12 @@ ${jsonLd({ name: ld, url, description, home })}
 <!-- Generated by tools/build-steady-pages.mjs. Edit the generator, not this file. -->
 ${header(tool, mode)}
 <main class="main">
+  ${home ? '<div class="hero"><div class="demo">' : ''}
   <h1 class="tool-title">${esc(h1)}</h1>
   <div class="toolwrap">${panels}
   <noscript><p class="fine">This tool needs JavaScript to make sound.</p></noscript>
   </div>
-  ${home ? appPromo() : pointer()}
+  ${home ? `</div>${getApp()}\n</div>${appExtras()}` : pointer()}
   ${body ? `<article class="about">${body}</article>` : ''}
 </main>
 ${footer(home)}
