@@ -35,7 +35,7 @@
     "test:steady": "node --test tests/steady/",
     "build:steady": "node tools/build-steady-pages.mjs",
     "eject": "react-scripts eject",
-    "predeploy": "npm run build",
+    "predeploy": "npm run build && $HOME/ai-instructions/bin/site-index-check public https://danielodea.com https://danielodea.com/down-the-line/",
     "deploy": "gh-pages -d build"
   },
   "eslintConfig": {
