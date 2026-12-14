@@ -41,6 +41,12 @@ export const SECTIONS: Section[] = [
         thumb: "/apps/byoself.webp",
         external: true,
       },
+      {
+        href: "/livepad/",
+        name: "LivePad",
+        blurb: "Draw and talk, and pictures come. In the making.",
+        thumb: "/apps/livepad.webp",
+      },
     ],
   },
   {
