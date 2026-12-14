@@ -14,7 +14,8 @@ export const MUSESCORE_URL = "https://musescore.com/user/3321261";
 // Steady, Just Fits and Talks are static pages served from this same
 // origin, so they are ordinary navigations. Down the Line is served on this
 // origin too, by a Cloudflare Worker routed at /down-the-line (its builds sit
-// behind a password). PianoRoom, MuseScore, BYOself and Reclaim live on their own domains.
+// behind a password). PianoRoom, MuseScore, BYOself, Reclaim and Fourspell live
+// on their own domains.
 export const SECTIONS: Section[] = [
   {
     id: "apps",
@@ -78,6 +79,13 @@ export const SECTIONS: Section[] = [
         name: "Just Fits",
         blurb: "Grow a shape, let go, fit the hole. On iPhone, iPad and Android.",
         thumb: "/apps/justfits.webp",
+      },
+      {
+        href: "https://fourspell.com/",
+        name: "Fourspell",
+        blurb: "A daily word game on a grid of sixteen letters. In private testing.",
+        thumb: "/apps/fourspell.webp",
+        external: true,
       },
     ],
   },

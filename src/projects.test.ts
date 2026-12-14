@@ -31,6 +31,18 @@ test("music has a MuseScore compositions card", () => {
   expect(MUSESCORE_URL).not.toContain("tlx494");
 });
 
+test("games has a Fourspell card on its own domain, after the others", () => {
+  const games = SECTIONS.find((s) => s.title === "Games")!;
+  const last = games.cards[games.cards.length - 1];
+  expect(last).toEqual({
+    href: "https://fourspell.com/",
+    name: "Fourspell",
+    blurb: "A daily word game on a grid of sixteen letters. In private testing.",
+    thumb: "/apps/fourspell.webp",
+    external: true,
+  });
+});
+
 test("each project appears once", () => {
   expect(new Set(allCards.map((c) => c.href)).size).toBe(allCards.length);
 });
