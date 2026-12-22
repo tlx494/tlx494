@@ -40,10 +40,13 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>Daniel O'Dea</title>
+    <script defer src="/visit/v.js"></script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    <!-- In flow after the app, at the foot of the page; the city listens on window, so touches stop here. -->
+    <p style="position:relative;z-index:2;margin:0;padding:0 0 14px;text-align:center;font:13px/1.4 Montserrat,system-ui,sans-serif"><a href="/privacy/" onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()" ontouchend="event.stopPropagation()" style="display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(6,4,16,.78);color:#f7f5ef;text-decoration:none">Privacy</a></p>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.
