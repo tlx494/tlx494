@@ -31,7 +31,7 @@ const PLAY = 'https://play.google.com/store/apps/details?id=com.danielodea.stead
 const OG_IMAGE = `${SITE}/apps/steady.webp`;
 // Bump when web/ assets change, so returning visitors don't run a stale script
 // against new markup (GitHub Pages caches for 10 minutes).
-const V = '3';
+const V = '4';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -77,8 +77,6 @@ const ICON = {
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.8 13.2 8 3.5 14.2z" fill="currentColor"/></svg>',
   mic: '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15"/></svg>',
   swap: '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-3-3M16 13H4l3 3"/></svg>',
-  apple: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.9 8.5c0-1.4 1.1-2.1 1.2-2.1-.7-1-1.7-1.1-2.1-1.1-.9-.1-1.7.5-2.2.5s-1.2-.5-1.9-.5c-1 0-1.9.6-2.4 1.5-1 1.8-.3 4.4.7 5.9.5.7 1.1 1.5 1.9 1.5.7 0 1-.5 1.9-.5s1.1.5 1.9.5 1.3-.7 1.8-1.4c.6-.8.8-1.6.8-1.6s-1.6-.6-1.6-2.7zM9.5 4.3c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.7.9-.4.4-.7 1.1-.6 1.8.7.1 1.3-.3 1.7-.8z"/></svg>',
-  playstore: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.2 1.6 11.9 8 3.2 14.4z"/></svg>',
 };
 
 // The subdivision glyphs, drawn rather than typed: music symbols are missing
@@ -239,135 +237,62 @@ const PANELS = { metronome: metronomePanel, tap: tapPanel, tuner: tunerPanel };
 // Page chrome
 // --------------------------------------------------------------------------
 
-function pointer() {
-  // Quiet, persistent, never in the way: one line on what only the app can do,
-  // and the two store buttons. web/common.js puts the visitor's own store first.
-  return `
-<aside class="pointer" aria-label="Steady app">
-  <p>The <a href="/steady/">Steady app</a> does what a browser can’t: it keeps playing with the screen off, keeps your practice history and streaks, saves setlists, has a gap trainer and works offline.</p>
-  <div class="stores">
-    <a class="store" data-store="ios" href="${APP_STORE}">${ICON.apple}App Store</a>
-    <a class="store" data-store="android" href="${PLAY}">${ICON.playstore}Google Play</a>
-  </div>
-</aside>`;
-}
+// The stores' own badges, files unchanged: Apple's first and black, Google's as tall. Their bare logos are not allowed on buttons of ours.
+const BADGES = `<a class="badge" data-store="ios" href="${APP_STORE}"><img src="/steady/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="badge" data-store="android" href="${PLAY}"><img src="/steady/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a>`;
 
-// /steady/ only: the store buttons straight under the tools, then what the app
-// adds. Every claim here is checked against the app (~/metronome); Pro items
-// carry a tag. No price: it varies by country, and the store shows it.
-const FEATURES = [
-  { h: 'Plays with the screen off', p: 'Put the phone down and the click keeps going. Play and stop from the iPhone Lock Screen, Control Center or AirPods. On Android, from the notification (with ±5 BPM buttons), a home-screen widget or a Quick Settings tile.' },
-  { h: 'Practice history', p: 'What you played and for how long, kept without asking: a heatmap of your days, a history chart, and totals for today and this week.' },
-  { h: 'Polyrhythms on the metronome', p: 'A second pulse against the beat, with its own indicator.' },
-  { h: 'Ableton Link', p: 'In time with Ableton Live and other Link apps on the same Wi-Fi. Free. On Android, and on iPhone from version 1.1.14.' },
-  { h: 'Also in the free app', p: 'Any time signature with accents, compound meters, audible subdivisions, tap tempo, a chromatic tuner, four click sounds, a full-screen pendulum, light and dark themes, 35 languages. Works offline.' },
-  { pro: true, h: 'Sequences and setlists', p: 'Tempo and meter that change bar by bar, so a piece with a ritardando plays as one run rather than three. Keep pieces in setlists.' },
-  { pro: true, h: 'Practice trainer', p: 'Speeds up or slows down as you play, drops in silent bars, or mutes clicks at random so you can hear whether you held the time.' },
-  { pro: true, h: 'Streaks, goals and analytics', p: 'A daily practice goal, your streak, and a breakdown for each piece.' },
-  { pro: true, h: 'Advanced tuning', p: 'Historical temperaments in any key, and transposition for transposing instruments.' },
-  { pro: true, h: 'More sounds', p: 'Five more click packs, a spoken count, and a studio for designing your own click.' },
-];
+// The app is the point of these pages; the browser tool is the taste of it. On a wide screen this card stands
+// beside the tool, on a phone under it, and there the visitor's own store is in the header too (web/app.js).
+const SHOT = {
+  metronome: { src: 'metronome-beat.webp', still: 'metronome.webp', alt: 'Steady’s metronome playing 4/4 at 120 BPM: the four beat markers light up in turn, with the tempo ruler down the right-hand edge' },
+  tuner: { src: 'tuner.webp', alt: 'Steady’s tuner reading A4 at 441 Hz, four cents sharp, with a pitch trace and instrument choices' },
+};
 
-// The metronome shot leads the "Get Steady" card beside the tools, so the
-// gallery opens with the tuner instead of showing the metronome twice.
-const HERO_SHOT = { src: 'metronome-beat.webp', still: 'metronome.webp', h: 1558, alt: 'Steady’s metronome playing 4/4 at 120 BPM: the four beat markers light up in turn, with the tempo ruler down the right-hand edge' };
-
-const SHOTS = [
-  { src: 'tuner.webp', h: 1558, alt: 'Steady’s tuner reading A4 at 441 Hz, four cents sharp, with a pitch trace and instrument choices', cap: 'The tuner, with a trace of your pitch.' },
-  { src: 'practice.webp', h: 1558, alt: 'A practice heatmap and streak', cap: 'What you practised, and for how long.' },
-  { src: 'sequences.webp', h: 1558, alt: 'A sequence playing through sections with changing tempo', cap: 'Sequences that change tempo and meter mid-piece.', pro: true },
-  { src: 'fullscreen.webp', h: 1600, alt: 'Full-screen pendulum view', cap: 'Full screen, readable from across the room.' },
-];
-
-const PRO_TAG = '<span class="pro">Pro</span>';
-
-function shotMedia(s, loading = 'lazy') {
-  const img = `<img src="/steady/shots/${s.src}" alt="${esc(s.alt)}" width="720" height="${s.h}" loading="${loading}" decoding="async">`;
-  return s.still
-    ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="/steady/shots/${s.still}">${img}</picture>`
-    : img;
-}
-
-// /steady/ only: the app is the point of the page, the browser tools are the
-// try-before-you-install. On a wide screen this card sits to the right of the
-// tools; on a phone it comes first (CSS order), with the tools under it.
-function getApp() {
+function getApp(tool) {
+  const s = SHOT[tool] || SHOT.metronome, img = `<img src="/steady/shots/${s.src}" alt="${esc(s.alt)}" width="720" height="1558" decoding="async">`;
   return `
 <section class="getapp" aria-labelledby="getapp-h">
   <div class="getapp-copy">
     <h2 id="getapp-h">Get Steady on your phone</h2>
-    <p>The app has this metronome and tuner, keeps playing with the screen locked, and remembers what you practised.</p>
-    <div class="stores big">
-      <a class="store" data-store="ios" href="${APP_STORE}">${ICON.apple}<span class="store-txt"><small>Download on the</small>App Store</span></a>
-      <a class="store" data-store="android" href="${PLAY}">${ICON.playstore}<span class="store-txt"><small>Get it on</small>Google Play</span></a>
-    </div>
-    <p class="getapp-note">Free, no ads, no subscription. An optional one-time Pro upgrade adds the extras marked ${PRO_TAG} below.</p>
+    <p>The app has this metronome and tuner. It keeps playing with the screen locked, works offline and remembers what you practised.</p>
+    <div class="stores">${BADGES}</div>
+    <p class="getapp-note">Free, with no ads. <a href="/steady/">See what’s in the app</a></p>
   </div>
-  <div class="getapp-shot shot">${shotMedia(HERO_SHOT, 'eager')}</div>
+  <a class="getapp-shot shot" href="/steady/">${s.still ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="/steady/shots/${s.still}">${img}</picture>` : img}</a>
 </section>`;
 }
 
-function appExtras() {
-  const shots = SHOTS.map((s) => `<figure><div class="shot">${shotMedia(s)}</div><figcaption>${s.pro ? PRO_TAG + ' ' : ''}${s.cap}</figcaption></figure>`).join('\n    ');
-  const feats = FEATURES.map((f) => `<li><h3>${f.h}${f.pro ? ' ' + PRO_TAG : ''}</h3><p>${f.p}</p></li>`).join('\n    ');
-  return `
-<section class="inapp" aria-labelledby="inapp-h">
-  <h2 id="inapp-h">What the app adds</h2>
-  <p class="inapp-lede">On a phone, the browser tools stop when the screen locks or the browser closes. The app keeps playing with the screen off, keeps a record of your practice and works offline.</p>
-  <div class="shots">
-    ${shots}
-  </div>
-  <ul class="feats">
-    ${feats}
-  </ul>
-  <p class="inapp-note">Steady Pro is one payment, priced in your currency in the store, and unlocks everything marked ${PRO_TAG} for good.</p>
-</section>`;
-}
-
-function header(active, mode) {
+function header(active) {
   const tabs = TOOLS.map((t) => {
     const cur = t.id === active ? ' aria-current="page"' : '';
-    const href = mode === 'app' ? `#${t.id === 'poly' ? 'polyrhythm' : t.id}` : t.path;
-    return `<a href="${href}" data-tool="${t.id}"${cur}><span class="t-long">${t.label}</span><span class="t-short" aria-hidden="true">${t.short}</span></a>`;
+    return `<a href="${t.path}" data-tool="${t.id}"${cur}><span class="t-long">${t.label}</span><span class="t-short" aria-hidden="true">${t.short}</span></a>`;
   }).join('');
   return `
 <header class="top">
   <a class="brand" href="/steady/" aria-label="Steady, metronome and tuner app">
     <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Steady</a>
+  <div class="topstore" hidden>${BADGES}</div>
   <nav class="tabs" aria-label="Tools">${tabs}</nav>
 </header>`;
 }
 
-function footer(home) {
+function footer() {
   return `
 <footer class="foot">
   <span class="links">
-    ${home ? '' : '<a href="/steady/">Steady app</a><span class="sep">·</span>\n    '}<a href="/steady-privacy/">Privacy</a><span class="sep">·</span>
+    <a href="/steady/">Steady app</a><span class="sep">·</span>
+    <a href="/steady-privacy/">Privacy</a><span class="sep">·</span>
     <a href="/steady-terms/">Terms</a><span class="sep">·</span>
     <a href="/steady-refunds/">Refunds</a><span class="sep">·</span>
     <a href="/steady-support/">Support</a><span class="sep">·</span>
     <a href="/">danielodea.com</a>
   </span>
   <span class="made">Free, no ads, no tracking. Made by Daniel O'Dea.</span>
+  <span class="marks">App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</span>
 </footer>`;
 }
 
-function jsonLd({ name, url, description, home }) {
-  const data = home ? {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Steady: Metronome & Tuner',
-    url,
-    description,
-    applicationCategory: 'MusicApplication',
-    operatingSystem: 'Android, iOS, web browser',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'AUD', description: 'Free, with an optional one-time Steady Pro upgrade. No subscription, no ads.' },
-    installUrl: [APP_STORE, PLAY],
-    sameAs: [APP_STORE, PLAY],
-    featureList: ['Metronome', 'Tap tempo', 'Chromatic tuner', 'Polyrhythms', 'Practice history', 'Ableton Link'],
-    author: { '@type': 'Person', name: "Daniel O'Dea", url: `${SITE}/` },
-    image: OG_IMAGE,
-  } : {
+function jsonLd({ name, url, description }) {
+  const data = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name,
@@ -385,12 +310,9 @@ function jsonLd({ name, url, description, home }) {
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
 
-function page({ path, title, description, ogTitle, h1, tool, mode = 'page', body = '', ld, poly, home = false }) {
+function page({ path, title, description, ogTitle, h1, tool, body = '', ld, poly }) {
   const url = SITE + path;
-  let panels;
-  if (mode === 'app') panels = metronomePanel() + tapPanel() + tunerPanel() + polyPanel(3, 2);
-  else if (tool === 'poly') panels = polyPanel(poly.a, poly.b);
-  else panels = PANELS[tool]();
+  const panels = tool === 'poly' ? polyPanel(poly.a, poly.b) : PANELS[tool]();
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -416,24 +338,25 @@ function page({ path, title, description, ogTitle, h1, tool, mode = 'page', body
 <meta name="twitter:title" content="${esc(ogTitle || title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${OG_IMAGE}">
-${jsonLd({ name: ld, url, description, home })}
+${jsonLd({ name: ld, url, description })}
 <link rel="preload" href="/steady/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/steady/web/steady.css?v=${V}">
 <script type="module" src="/steady/web/app.js?v=${V}"></script>
 </head>
-<body data-mode="${mode}" data-tool="${tool}">
+<body data-tool="${tool}">
 <!-- Generated by tools/build-steady-pages.mjs. Edit the generator, not this file. -->
-${header(tool, mode)}
+${header(tool)}
 <main class="main">
-  ${home ? '<div class="hero"><div class="demo">' : ''}
+  <div class="hero"><div class="demo">
   <h1 class="tool-title">${esc(h1)}</h1>
   <div class="toolwrap">${panels}
   <noscript><p class="fine">This tool needs JavaScript to make sound.</p></noscript>
   </div>
-  ${home ? `</div>${getApp()}\n</div>${appExtras()}` : pointer()}
+  </div>${getApp(tool)}
+  </div>
   ${body ? `<article class="about">${body}</article>` : ''}
 </main>
-${footer(home)}
+${footer()}
 </body>
 </html>
 `;
@@ -454,16 +377,7 @@ const ratioLinks = (except) => `<nav class="ratios" aria-label="Polyrhythms"><h2
 
 const pages = [];
 
-// The Steady page. Its sitemap entry is the hand-written one near the top of
-// sitemap.xml (priority 1.0), so it is left out of the generated block.
-pages.push({
-  path: '/steady/', tool: 'metronome', mode: 'app', home: true, sitemap: false,
-  title: 'Steady: free online metronome, tuner and tap tempo, plus the app',
-  ogTitle: 'Steady: a metronome and tuner, in your browser and on your phone',
-  description: 'A free online metronome, tap tempo, tuner and polyrhythm player, plus the Steady app for iPhone and Android, which keeps playing with the screen off. No ads.',
-  h1: 'Free online metronome, tuner and tap tempo', ld: 'Steady: Metronome & Tuner',
-});
-
+// /steady/ itself is written in ~/site-scroll (web/pages/steady.html), not here.
 pages.push({
   path: '/steady/metronome/', tool: 'metronome',
   title: 'Online Metronome: free, accurate, any time signature | Steady',
@@ -542,7 +456,7 @@ for (const p of pages) {
 
 // /steady/app/ was the tools' address until 2026-11-30, and links and search
 // results still point at it, often with a tool in the hash (#tuner). It must
-// never 404: it forwards to /steady/ and carries the hash along.
+// never 404: it forwards to that tool's own page, or to /steady/.
 const REDIRECT = '/steady/app/';
 writeFileSync(join(PUBLIC, REDIRECT, 'index.html'), `<!doctype html>
 <html lang="en">
@@ -550,9 +464,10 @@ writeFileSync(join(PUBLIC, REDIRECT, 'index.html'), `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steady: metronome, tuner and tap tempo</title>
+<!-- noindex: JS redirect stub for old app links; the real page is /steady/ -->
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${SITE}/steady/">
-<script>location.replace('/steady/' + location.hash);</script>
+<script>location.replace({ '#metronome': '/steady/metronome/', '#tap': '/steady/tap-tempo/', '#tuner': '/steady/tuner/', '#polyrhythm': '/steady/polyrhythm/' }[location.hash] || '/steady/');</script>
 <noscript><meta http-equiv="refresh" content="0; url=/steady/"></noscript>
 <style>body{margin:0;padding:40px 16px;background:#0F1115;color:#F2F3F5;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:center}a{color:#FFC152}</style>
 </head>
@@ -568,7 +483,7 @@ const SM = join(PUBLIC, 'sitemap.xml');
 const BEGIN = '  <!-- steady-web:begin (generated by tools/build-steady-pages.mjs) -->';
 const END = '  <!-- steady-web:end -->';
 let sm = readFileSync(SM, 'utf8');
-const block = [BEGIN, ...pages.filter((p) => p.sitemap !== false).map((p) => `  <url>
+const block = [BEGIN, ...pages.map((p) => `  <url>
     <loc>${SITE}${p.path}</loc>
     <changefreq>monthly</changefreq>
     <priority>${p.path.split('/').length > 4 ? '0.6' : '0.8'}</priority>
