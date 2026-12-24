@@ -1,0 +1,15 @@
+<section id="four-bars" data-stop="nib" data-side="right">
+<h2>Four bars, written out</h2>
+<p>The pen is writing bars 41 to 44 of a score I published. When the page is full it waits long enough to read them through, then the notes come off the paper and it starts again.</p>
+<p>The ink is glossy while it's wet and dries to a matt brown-black.</p>
+</section>
+<section id="play" data-stop="page" data-side="left">
+<h2>Tap a note</h2>
+<p>The music plays from the note you tap, and each note stands up in red as it sounds. Tap again to stop.</p>
+<p>Drag along the notes to strum them. Nothing makes a sound until you tap.</p>
+</section>
+<section id="scores" data-stop="far" data-side="wide">
+<h2>The scores</h2>
+<p>I write in MuseScore, and the notes on this page use its own two typefaces, Leland and Edwin. The stems, beams and accents follow the printed score.</p>
+<p>One of them is La Campanella, arranged for twelve hands at two pianos, with a triangle. The tune is Paganini's and the piano version is Liszt's.</p>
+</section>
