@@ -43,6 +43,6 @@
 <p>There's also a <a id="metronome" href="/steady/metronome/">metronome</a>, a <a id="tuner" href="/steady/tuner/">tuner</a>, <a id="tap" href="/steady/tap-tempo/">tap tempo</a> and <a id="polyrhythm" href="/steady/polyrhythm/">polyrhythms</a> on this site. On a phone those stop when the screen locks. The app keeps playing.</p>
 <h3>Get it</h3>
 <p>For iPhone and iPad with iOS 15 or later, and for Android.</p>
-<p>There's no tracking, and microphone sound stays on your device. If something is wrong, start with <a href="/steady-support/">Support</a>, or write to <a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a>.</p>
+<p>The app has no tracking, and microphone sound stays on your device. If something is wrong, start with <a href="/steady-support/">Support</a>, or write to <a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a>.</p>
 <p><a href="/steady-privacy/">Privacy</a>, <a href="/steady-terms/">terms</a>, <a href="/steady-refunds/">refunds</a></p>
 </section>
