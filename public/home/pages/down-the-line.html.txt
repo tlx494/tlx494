@@ -22,88 +22,51 @@
 @media(min-width:821px){#page-down-the-line section[data-stop=bottom]::before{--at:(100vw - var(--side));background:linear-gradient(90deg,transparent calc(var(--side) + var(--at)*.04),rgb(7 8 12/.8) calc(var(--side) + var(--at)*.27),rgb(7 8 12/.8) calc(var(--side) + var(--at)*.73),transparent calc(var(--side) + var(--at)*.96))}}</style>
 <section id="train" data-stop="train" data-side="left">
 <h2>The train</h2>
-<p>It's about 1879. The train is an engine, its tender, a supply van with the crates in it, and a brake van at the back. You and up to three friends are the whole crew, and nobody else is aboard.</p>
-<p>The line is a single track from the depot, across the plain, to the end. You keep the fire lit, stop for water, drop the crates off along the way and try not to stand still for long.</p>
-<p>The brake van is the lookout. It has a red tail lamp, a telescope, a box camera and a rack for detonators, and from there you can see what is on the rails behind you.</p>
+<p>It's about 1879. You and up to three friends are the whole crew of a small steam train: an engine and its tender, a supply van full of crates, and a brake van at the back.</p>
+<p>Keep the fire lit, stop for water, drop the crates off along the way, and try not to stand still for long.</p>
 </section>
 
 <section id="driving" data-stop="cab" data-side="right">
 <h2>Driving and firing</h2>
-<p>The lever has three positions: stop, coast and go. Coasting shuts the steam off without braking. It's quieter, and it's how you roll over a gap where somebody has taken a rail out.</p>
-<p>Somebody has to shovel. While the engine is working, a full fire burns out in under three minutes, so whoever goes to look out the back has to come forward again.</p>
-<p>Parts of the track have been torn up. Hit one too fast and the engine comes off the rails. Then you're out on the ground with a jack, a spare rail and a sledgehammer. You swing on the beat, and every swing can be heard.</p>
+<p>Somebody has to shovel. A full fire burns out in under three minutes, so whoever goes to look out the back has to come forward again.</p>
+<p>Parts of the track have been torn up. Hit one too fast and the engine comes off the rails. Then you're outside with a jack, a spare rail and a sledgehammer, and every swing can be heard.</p>
 <figure><img src="/down-the-line/shots/cab.jpg" alt="Inside the cab at night, with the gauges lit and the firebox glowing" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The cab at night: the gauges and the firebox.</figcaption></figure>
 </section>
 
-<section id="water" data-stop="water" data-side="left">
-<h2>Water</h2>
-<p>The engine uses up the water in the tender. At a water tower you stop, pull the hose across, couple it behind the cab and wait about 15 seconds while it fills. There's a coal heap by some of the towers for the tender too.</p>
-<p>If the tender runs dry the engine still moves, at a crawl, as far as the next tower.</p>
-<p>You can stop anywhere, for as long as you like, and nothing on the screen counts it. The longer the train stands still, the closer things get.</p>
-<figure><img src="/down-the-line/shots/water-tower.jpg" alt="A water tower on a braced stand beside the line in dusty light, with the train next to it" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A water tower, with the train beside it.</figcaption></figure>
-</section>
-
-<section id="orders" data-stop="orders" data-side="right">
-<h2>The orders, and the pay</h2>
-<p>At the start of the night the orders are pinned up in the cab: which stop, what it wants, how many crates, and why. A stop wants two to four crates, and you carry them to the platform by hand.</p>
-<p>At the end of the line you get the Report, a clerk's slip with a line for everything you were paid for. There's one for each crate, one for getting home, and more for photographs of whatever was following you. Lost carriages come off it.</p>
-<p>Noise pays. The louder the night, the more the whole slip is worth, and the sooner things come looking for the train. The whistle counts, and so does the camera's flash.</p>
-<p>The money goes on the train: a brighter headlamp, a bigger water tank, a machine that keeps a low fire going when nobody is shovelling. There are also hats, which do nothing.</p>
+<section id="orders" data-stop="orders" data-side="left">
+<h2>Stops and pay</h2>
+<p>At a water tower you pull the hose across and wait about 15 seconds while the tender fills. At a station you carry the crates to the platform by hand. The longer the train stands still, the closer things get.</p>
+<p>The pay goes on the train: a brighter headlamp, a bigger water tank. There are also hats, which do nothing.</p>
 <figure><img src="/down-the-line/shots/station.jpg" alt="A station platform at night with crates stacked on it, a man in a cap under the lamp, and the engine alongside" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A station at night, with the crates on the platform.</figcaption></figure>
-</section>
-
-<section id="night" data-stop="night" data-side="left">
-<h2>How a night is dealt</h2>
-<p>A crew's first line is the same track every time. What waits on it is dealt again each night, along with the weather, the orders and the places where the track is broken.</p>
-<p>You leave at the end of dusk, and the sun comes up partway through. Some of what's out there backs off in daylight, and some of it doesn't notice.</p>
-<p>There are four levels, from Easy to Demonic, and a short first run that teaches a new crew the job.</p>
 </section>
 
 <section id="out-there" data-stop="him" data-side="right">
 <h2>What is out there</h2>
-<p>Something is behind the train every night. You nearly always hear a thing before you see it.</p>
+<p>Something is behind the train every night, and it isn't always the same thing. You nearly always hear it before you see it.</p>
 <ul>
-<li>A tall man in a hat, pumping a hand trolley along your rails. He can't catch a moving train. Shine the tail lamp on him and he comes at half the pace. Clip a detonator to the rail and it throws him a long way back.</li>
-<li>Other nights it's a man with a sledgehammer, who wants the train. If it's going slowly he can climb on.</li>
-<li>The Chainmen are giants who measure the line, with a lamp where the face should be. They race you to a mark on the track, in daylight too. The only thing that brings one down is the rail gun, which you build yourself on the roof of the supply van.</li>
-<li>An old woman sits on the bench at one of the stations, some nights. The longer your train stands there, the longer her neck gets.</li>
-<li>A rider in an iron helmet comes up beside the train and works at the pin that holds the last carriage on. Stand at the back and he can't do it. At full speed his horse can't keep up.</li>
-<li>Others climb aboard, or steal crates, or stand in the water where the plain has flooded.</li>
+<li>A tall man in a hat, pumping a hand trolley along your rails. He can't catch a moving train.</li>
+<li>A man with a sledgehammer. If the train is going slowly he can climb on.</li>
+<li>The Chainmen, giants with a lamp where the face should be. Only the rail gun brings one down, and you build that yourself on the roof of the supply van.</li>
+<li>An old woman on a station bench. The longer your train stands there, the longer her neck gets.</li>
 </ul>
 <figure><img src="/down-the-line/shots/chainman.jpg" alt="A giant beside the line at night with a lamp for a head, the train standing behind a wire fence" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A Chainman, and the train behind the fence.</figcaption></figure>
-<figure><img src="/down-the-line/shots/hammer-roof.jpg" alt="A hunched man on the roof of a van at night in the rain, beside the rail gun on its stand" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The man with the hammer, on the roof beside the rail gun.</figcaption></figure>
-<figure><img src="/down-the-line/shots/railgun.jpg" alt="A jagged blue bolt striking something low on the plain, at night in the rain" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A shot from the rail gun.</figcaption></figure>
 </section>
 
-<section id="dust" data-stop="dust" data-side="left">
-<h2>Dust</h2>
-<p>On the first line there's a dust storm before the first station, every night. You can't see the track in it, so you follow the tops of the telegraph poles and keep going.</p>
-<p>Some nights something knocks in there. I never draw it, however close it gets. The whistle sends it back a little, and the whistle is also one of the things that bring everything else.</p>
-<p>Other nights have rain and lightning, and now and then a tornado. Rain turns the clay to mud and the wheels slip until you put sand down.</p>
-</section>
-
-<section id="crew" data-stop="crew" data-side="right">
+<section id="crew" data-stop="crew" data-side="left">
 <h2>Alone, or with friends</h2>
-<p>One to four people can play. No job needs a second person, so you can play all of it alone. The thing behind you is slower then, and pausing stops the night.</p>
-<p>With friends, one of you hosts and reads out a four-letter code. You hear each other the way you would on a train: clearly in the same carriage, faintly from the next, and further off only if somebody shouts. The things outside hear the shouting too.</p>
-<p>There are builds for Mac and Windows.</p>
-</section>
-
-<section id="made" data-stop="made" data-side="left">
-<h2>How it's made</h2>
-<p>It's built in Unity. The train up there is the game's own model, and so is the man behind it. In the game they come out of code: a program works out every plank and rivet when it's built. For this page I added the valve gear beside the engine's wheels and the boards on the trolley.</p>
-<p>When friends play together, one person's computer runs the night and the others join it through Epic's online service. I don't run a game server.</p>
+<p>No job needs a second person, so you can play all of it alone. With friends, one of you hosts and reads out a four-letter code.</p>
+<p>You hear each other the way you would on a train: clearly in the same carriage, faintly from the next. The things outside hear the shouting too.</p>
 </section>
 
 <section id="well" data-stop="well" data-side="right">
 <h2>The well</h2>
-<p>A few steps past the end of one platform there's an old stone well with its lid thrown off. Somebody has painted a tin plate and nailed it up beside it:</p>
+<p>A few steps past the end of one platform there's an old stone well with its lid thrown off. Somebody has nailed a painted tin plate up beside it:</p>
 <blockquote><p>Clancy went down for water. Don't answer him.</p></blockquote>
 </section>
 
 <section id="branch" data-stop="branch" data-side="left">
 <h2>The other line</h2>
-<p>Partway along, the track splits. There's a signal post with no lamp in it and a lever at its foot. One way is the main line. The other goes down.</p>
+<p>Partway along, the track splits. One way is the main line. The other goes down.</p>
 <p>Nobody has to take it. The company pays a crew that has been to the bottom and come back.</p>
 </section>
 
@@ -114,8 +77,8 @@
 </section>
 
 <section id="builds" data-stop="bottom" data-side="wide">
-<h2>Builds</h2>
-<p>These are early builds for friends, so expect things to break.</p>
-<div data-live="/down-the-line/live"><!--live--><p class="without"><a href="/down-the-line/#builds">Open the builds</a></p></div>
+<h2>Download beta</h2>
+<p>These are early builds for friends, for Mac and Windows. Expect things to break.</p>
+<div data-live="/down-the-line/live"><!--live--><p class="without"><a href="/down-the-line/#builds">Open the downloads</a></p></div>
 <p class="small"><a href="/privacy/">Privacy</a></p>
 </section>
