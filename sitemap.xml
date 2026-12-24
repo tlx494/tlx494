@@ -15,7 +15,7 @@
     <loc>https://danielodea.com/steady/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
+  <lastmod>2026-12-24</lastmod></url>
   <url>
     <loc>https://danielodea.com/steady-privacy/</loc>
     <changefreq>yearly</changefreq>
@@ -113,13 +113,13 @@
     <priority>0.6</priority>
   </url>
   <!-- steady-web:end -->
-  <url><loc>https://danielodea.com/just-fits/</loc></url>
+  <url><loc>https://danielodea.com/just-fits/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://danielodea.com/just-fits-privacy/</loc></url>
   <url><loc>https://danielodea.com/just-fits-terms/</loc></url>
   <url><loc>https://danielodea.com/just-fits-refunds/</loc></url>
   <url><loc>https://danielodea.com/just-fits-support/</loc></url>
-  <url><loc>https://danielodea.com/livepad/</loc></url>
-  <url><loc>https://danielodea.com/talks/</loc></url>
+  <url><loc>https://danielodea.com/livepad/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://danielodea.com/talks/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://danielodea.com/privacy/</loc></url>
   <!-- Served by the dtl-gate Worker on a zone route, not from public/. -->
   <url><loc>https://danielodea.com/down-the-line/</loc></url>
