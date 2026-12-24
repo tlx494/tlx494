@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-assets="/home/assets/">
+<head>
+<meta charset="utf-8">
+<title>Down the Line - co-op horror on a steam train</title>
+<meta name="description" content="A co-op horror game for one to four people. Keep a steam train fed and moving across the outback at night, with something on the rails behind it. How it works, what is out there, and builds for Mac and Windows.">
+<link rel="canonical" href="https://danielodea.com/down-the-line/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="website"><meta property="og:site_name" content="danielodea.com"><meta property="og:url" content="https://danielodea.com/down-the-line/"><meta property="og:title" content="Down the Line - co-op horror on a steam train"><meta property="og:description" content="A co-op horror game for one to four people. Keep a steam train fed and moving across the outback at night, with something on the rails behind it. How it works, what is out there, and builds for Mac and Windows."><meta property="og:image" content="https://danielodea.com/home/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/home/assets/fonts/xanh-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/home/assets/fonts/xanh-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/assets/dots/first.bin" as="fetch" crossorigin>
+<link rel="modulepreload" href="/home/js/main-bm07nzhx.js">
+<link rel="modulepreload" href="/home/js/main-jsebtbfa.js">
+<link rel="modulepreload" href="/home/js/main-4n83b1tg.js">
+<link rel="modulepreload" href="/home/js/main-22bz7dmk.js">
+<script defer src="/visit/v.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/home/css/style-8jamwawc.css">
+</head>
+<body class="near page full">
+<canvas id="sea" aria-hidden="true"></canvas>
+<canvas id="stage" aria-hidden="true"></canvas>
+<a id="skip" href="#close-name">Skip to the project</a>
+<header id="who">
+<div class="me"><a id="home" href="/">Daniel O'Dea</a></div>
+<p>I like to work on things - mostly software, some electronics. I love classical music, and I play the piano and write some of my own. I'm currently obsessed with the creative possibilities of AI. There is much philosophising to do!</p>
+<nav id="contents" aria-label="Projects"><div><h3>Games</h3><a href="/down-the-line/">Down the Line</a><a href="/just-fits/">Just Fits</a><a href="/#fourspell">Fourspell</a></div><div><h3>Music</h3><a href="/steady/">Steady</a><a href="/pianoroom/">PianoRoom</a><a href="/compositions/">Compositions</a></div><div><h3>Apps</h3><a href="/reclaim-disk-space/">Reclaim Disk Space</a><a href="/byoself/">BYOself</a><a href="/livepad/">LivePad</a></div><div><h3>Electronics</h3><a href="/plant-waterer/">Plant waterer</a><a href="/led-net-and-hypercube/">LED net and hypercube</a></div><div><h3>Talks</h3><a href="/talks/">SREcon talks</a></div></nav>
+<div id="hello"><dl><dt>Personal</dt><dd><a href="mailto:danielodea10@gmail.com">danielodea10@gmail.com</a></dd><dt>Publisher</dt><dd><a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a></dd></dl><p><a href="https://www.linkedin.com/in/daniel-odea">LinkedIn</a><a href="/privacy/">Privacy</a></p></div>
+</header>
+<main id="float"></main>
+<button id="more" type="button" hidden></button>
+<section id="close" role="main" aria-labelledby="close-name" style="--in:1">
+<div class="view" id="close-view"></div>
+<div class="words"><h1 id="close-name" tabindex="-1">Down the Line</h1><p id="close-when">In development - as of December 2026</p><p id="close-text">You and your friends keep a steam train running across the outback at night. There is a man behind the train.</p><p id="close-links" class="doors"><a href="/down-the-line/#builds">Get a build</a></p></div>
+<a id="down" href="#train">How it works <span aria-hidden="true">&darr;</span></a>
+<nav id="along" aria-label="On this page" hidden></nav>
+<p class="turn"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="shut" type="button">Back to all</button></p>
+<div id="page" data-id="down-the-line"><div id="page-down-the-line"><style>#page-down-the-line blockquote{padding-left:2ch;font-style:italic}
+#page-down-the-line li{margin-bottom:.6em}
+/* the builds: in line with the words above them, whatever the server sends */
+#page-down-the-line section>[data-live]{width:min(100%,560px)}
+/* its first heading says Builds again, and our plain link is for a page nobody has filled in */
+#page-down-the-line [data-live]>h2:first-child,#page-down-the-line [data-live]>.without:not(:first-child){display:none}
+#page-down-the-line [data-live]>h2{font-size:22px;margin:1.2em 0 .5em}
+#page-down-the-line [data-live] .err{color:#f3a56a}
+#page-down-the-line [data-live] .table{overflow-x:auto}
+#page-down-the-line [data-live] table{width:100%;border-collapse:collapse}
+#page-down-the-line [data-live] :is(td,th){text-align:left;vertical-align:top;padding:8px 2ch 8px 0;border-bottom:1px solid #596070;font-weight:400}
+#page-down-the-line [data-live] :is(th,.muted){color:var(--soft)}
+#page-down-the-line [data-live] code{overflow-wrap:anywhere}
+#page-down-the-line [data-live] p{margin:0 0 1em}
+#page-down-the-line [data-live] form{display:grid;gap:18px;margin:0 0 1em}
+#page-down-the-line [data-live] label{display:grid;gap:6px}
+#page-down-the-line [data-live] small{color:var(--soft);font-size:14px}
+#page-down-the-line [data-live] input{font:inherit;width:100%;box-sizing:border-box;min-height:44px;padding:8px 1ch;color:var(--ink);background:rgb(7 8 12/.8);border:1px solid #596070;border-radius:0}
+#page-down-the-line [data-live] input:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+#page-down-the-line [data-live] button{justify-self:start;padding:0 2.4ch}
+/* the pit has to be seen on both sides of the form, so the dark stays behind the words. The shade starts at the window's left edge */
+@media(min-width:821px){#page-down-the-line section[data-stop=bottom]::before{--at:(100vw - var(--side));background:linear-gradient(90deg,transparent calc(var(--side) + var(--at)*.04),rgb(7 8 12/.8) calc(var(--side) + var(--at)*.27),rgb(7 8 12/.8) calc(var(--side) + var(--at)*.73),transparent calc(var(--side) + var(--at)*.96))}}</style>
+<section id="train" data-stop="train" data-side="left">
+<h2>The train</h2>
+<p>It's about 1879. The train is an engine, its tender, a supply van with the crates in it, and a brake van at the back. You and up to three friends are the whole crew, and nobody else is aboard.</p>
+<p>The line is a single track from the depot, across the plain, to the end. You keep the fire lit, stop for water, drop the crates off along the way and try not to stand still for long.</p>
+<p>The brake van is the lookout. It has a red tail lamp, a telescope, a box camera and a rack for detonators, and from there you can see what is on the rails behind you.</p>
+</section>
+
+<section id="driving" data-stop="cab" data-side="right">
+<h2>Driving and firing</h2>
+<p>The lever has three positions: stop, coast and go. Coasting shuts the steam off without braking. It's quieter, and it's how you roll over a gap where somebody has taken a rail out.</p>
+<p>Somebody has to shovel. While the engine is working, a full fire burns out in under three minutes, so whoever goes to look out the back has to come forward again.</p>
+<p>Parts of the track have been torn up. Hit one too fast and the engine comes off the rails. Then you're out on the ground with a jack, a spare rail and a sledgehammer. You swing on the beat, and every swing can be heard.</p>
+<figure><img src="/down-the-line/shots/cab.jpg" alt="Inside the cab at night, with the gauges lit and the firebox glowing" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The cab at night: the gauges and the firebox.</figcaption></figure>
+</section>
+
+<section id="water" data-stop="water" data-side="left">
+<h2>Water</h2>
+<p>The engine uses up the water in the tender. At a water tower you stop, pull the hose across, couple it behind the cab and wait about 15 seconds while it fills. There's a coal heap by some of the towers for the tender too.</p>
+<p>If the tender runs dry the engine still moves, at a crawl, as far as the next tower.</p>
+<p>You can stop anywhere, for as long as you like, and nothing on the screen counts it. The longer the train stands still, the closer things get.</p>
+<figure><img src="/down-the-line/shots/water-tower.jpg" alt="A water tower on a braced stand beside the line in dusty light, with the train next to it" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A water tower, with the train beside it.</figcaption></figure>
+</section>
+
+<section id="orders" data-stop="orders" data-side="right">
+<h2>The orders, and the pay</h2>
+<p>At the start of the night the orders are pinned up in the cab: which stop, what it wants, how many crates, and why. A stop wants two to four crates, and you carry them to the platform by hand.</p>
+<p>At the end of the line you get the Report, a clerk's slip with a line for everything you were paid for. There's one for each crate, one for getting home, and more for photographs of whatever was following you. Lost carriages come off it.</p>
+<p>Noise pays. The louder the night, the more the whole slip is worth, and the sooner things come looking for the train. The whistle counts, and so does the camera's flash.</p>
+<p>The money goes on the train: a brighter headlamp, a bigger water tank, a machine that keeps a low fire going when nobody is shovelling. There are also hats, which do nothing.</p>
+<figure><img src="/down-the-line/shots/station.jpg" alt="A station platform at night with crates stacked on it, a man in a cap under the lamp, and the engine alongside" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A station at night, with the crates on the platform.</figcaption></figure>
+</section>
+
+<section id="night" data-stop="night" data-side="left">
+<h2>How a night is dealt</h2>
+<p>A crew's first line is the same track every time. What waits on it is dealt again each night, along with the weather, the orders and the places where the track is broken.</p>
+<p>You leave at the end of dusk, and the sun comes up partway through. Some of what's out there backs off in daylight, and some of it doesn't notice.</p>
+<p>There are four levels, from Easy to Demonic, and a short first run that teaches a new crew the job.</p>
+</section>
+
+<section id="out-there" data-stop="him" data-side="right">
+<h2>What is out there</h2>
+<p>Something is behind the train every night. You nearly always hear a thing before you see it.</p>
+<ul>
+<li>A tall man in a hat, pumping a hand trolley along your rails. He can't catch a moving train. Shine the tail lamp on him and he comes at half the pace. Clip a detonator to the rail and it throws him a long way back.</li>
+<li>Other nights it's a man with a sledgehammer, who wants the train. If it's going slowly he can climb on.</li>
+<li>The Chainmen are giants who measure the line, with a lamp where the face should be. They race you to a mark on the track, in daylight too. The only thing that brings one down is the rail gun, which you build yourself on the roof of the supply van.</li>
+<li>An old woman sits on the bench at one of the stations, some nights. The longer your train stands there, the longer her neck gets.</li>
+<li>A rider in an iron helmet comes up beside the train and works at the pin that holds the last carriage on. Stand at the back and he can't do it. At full speed his horse can't keep up.</li>
+<li>Others climb aboard, or steal crates, or stand in the water where the plain has flooded.</li>
+</ul>
+<figure><img src="/down-the-line/shots/chainman.jpg" alt="A giant beside the line at night with a lamp for a head, the train standing behind a wire fence" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A Chainman, and the train behind the fence.</figcaption></figure>
+<figure><img src="/down-the-line/shots/hammer-roof.jpg" alt="A hunched man on the roof of a van at night in the rain, beside the rail gun on its stand" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The man with the hammer, on the roof beside the rail gun.</figcaption></figure>
+<figure><img src="/down-the-line/shots/railgun.jpg" alt="A jagged blue bolt striking something low on the plain, at night in the rain" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A shot from the rail gun.</figcaption></figure>
+</section>
+
+<section id="dust" data-stop="dust" data-side="left">
+<h2>Dust</h2>
+<p>On the first line there's a dust storm before the first station, every night. You can't see the track in it, so you follow the tops of the telegraph poles and keep going.</p>
+<p>Some nights something knocks in there. I never draw it, however close it gets. The whistle sends it back a little, and the whistle is also one of the things that bring everything else.</p>
+<p>Other nights have rain and lightning, and now and then a tornado. Rain turns the clay to mud and the wheels slip until you put sand down.</p>
+</section>
+
+<section id="crew" data-stop="crew" data-side="right">
+<h2>Alone, or with friends</h2>
+<p>One to four people can play. No job needs a second person, so you can play all of it alone. The thing behind you is slower then, and pausing stops the night.</p>
+<p>With friends, one of you hosts and reads out a four-letter code. You hear each other the way you would on a train: clearly in the same carriage, faintly from the next, and further off only if somebody shouts. The things outside hear the shouting too.</p>
+<p>There are builds for Mac and Windows.</p>
+</section>
+
+<section id="made" data-stop="made" data-side="left">
+<h2>How it's made</h2>
+<p>It's built in Unity. The train up there is the game's own model, and so is the man behind it. In the game they come out of code: a program works out every plank and rivet when it's built. For this page I added the valve gear beside the engine's wheels and the boards on the trolley.</p>
+<p>When friends play together, one person's computer runs the night and the others join it through Epic's online service. I don't run a game server.</p>
+</section>
+
+<section id="well" data-stop="well" data-side="right">
+<h2>The well</h2>
+<p>A few steps past the end of one platform there's an old stone well with its lid thrown off. Somebody has painted a tin plate and nailed it up beside it:</p>
+<blockquote><p>Clancy went down for water. Don't answer him.</p></blockquote>
+</section>
+
+<section id="branch" data-stop="branch" data-side="left">
+<h2>The other line</h2>
+<p>Partway along, the track splits. There's a signal post with no lamp in it and a lever at its foot. One way is the main line. The other goes down.</p>
+<p>Nobody has to take it. The company pays a crew that has been to the bottom and come back.</p>
+</section>
+
+<section id="further-down" data-stop="ice" data-side="right">
+<h2>Further down</h2>
+<p>Something lives at the bottom. I'm not going to say what it is, or how you get back up.</p>
+<figure><img src="/down-the-line/shots/chalk.jpg" alt="A doorway drawn in chalk, standing open across the rails" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A doorway drawn in chalk, open across the rails.</figcaption></figure>
+</section>
+
+<section id="builds" data-stop="bottom" data-side="wide">
+<h2>Builds</h2>
+<p>These are early builds for friends, so expect things to break.</p>
+<div data-live="/down-the-line/live"><!--live--><p class="without"><a href="/down-the-line/#builds">Open the builds</a></p></div>
+<p class="small"><a href="/privacy/">Privacy</a></p>
+</section>
+<footer class="on"><p class="doors"><a href="/down-the-line/#builds">Get a build</a></p><p>Next: <a href="/just-fits/">Just Fits</a></p></footer></div></div>
+</section>
+<script type="module" src="/home/js/main-bm07nzhx.js"></script>
+<noscript><style>#sea,#stage,#close-view,.turn,#down,#along,#page section::before,body::before,body::after{display:none!important}body.page #who{display:flex;visibility:visible}body.page #close{display:block;padding:24px 18px}body.page #close>.words{height:auto;padding:0;max-width:64ch}#page{margin:0}#page section{min-height:0;padding:24px 0;margin:0!important;align-items:flex-start!important}#page section>*{width:auto;max-width:64ch}.on{min-height:0;padding:24px 0;align-items:flex-start}</style></noscript>
+</body>
+</html>
