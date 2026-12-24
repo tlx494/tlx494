@@ -5,21 +5,21 @@
 /* its first heading says Builds again, and our plain link is for a page nobody has filled in */
 #page-down-the-line [data-live]>h2:first-child,#page-down-the-line [data-live]>.without:not(:first-child){display:none}
 #page-down-the-line [data-live]>h2{font-size:22px;margin:1.2em 0 .5em}
-#page-down-the-line [data-live] .err{color:#f3a56a}
+#page-down-the-line [data-live] .err{color:var(--hot)}
 #page-down-the-line [data-live] .table{overflow-x:auto}
 #page-down-the-line [data-live] table{width:100%;border-collapse:collapse}
-#page-down-the-line [data-live] :is(td,th){text-align:left;vertical-align:top;padding:8px 2ch 8px 0;border-bottom:1px solid #596070;font-weight:400}
+#page-down-the-line [data-live] :is(td,th){text-align:left;vertical-align:top;padding:8px 2ch 8px 0;border-bottom:1px solid var(--line);font-weight:400}
 #page-down-the-line [data-live] :is(th,.muted){color:var(--soft)}
 #page-down-the-line [data-live] code{overflow-wrap:anywhere}
 #page-down-the-line [data-live] p{margin:0 0 1em}
 #page-down-the-line [data-live] form{display:grid;gap:18px;margin:0 0 1em}
 #page-down-the-line [data-live] label{display:grid;gap:6px}
 #page-down-the-line [data-live] small{color:var(--soft);font-size:14px}
-#page-down-the-line [data-live] input{font:inherit;width:100%;box-sizing:border-box;min-height:44px;padding:8px 1ch;color:var(--ink);background:rgb(7 8 12/.8);border:1px solid #596070;border-radius:0}
+#page-down-the-line [data-live] input{font:inherit;width:100%;box-sizing:border-box;min-height:44px;padding:8px 1ch;color:var(--ink);background:rgb(var(--v)/.8);border:1px solid var(--line);border-radius:0}
 #page-down-the-line [data-live] input:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 #page-down-the-line [data-live] button{justify-self:start;padding:0 2.4ch}
 /* the pit has to be seen on both sides of the form, so the dark stays behind the words. The shade starts at the window's left edge */
-@media(min-width:821px){#page-down-the-line section[data-stop=bottom]::before{--at:(100vw - var(--side));background:linear-gradient(90deg,transparent calc(var(--side) + var(--at)*.04),rgb(7 8 12/.8) calc(var(--side) + var(--at)*.27),rgb(7 8 12/.8) calc(var(--side) + var(--at)*.73),transparent calc(var(--side) + var(--at)*.96))}}</style>
+@media(min-width:821px){#page-down-the-line section[data-stop=bottom]::before{--at:(100vw - var(--side));background:linear-gradient(90deg,transparent calc(var(--side) + var(--at)*.04),rgb(var(--v)/.8) calc(var(--side) + var(--at)*.27),rgb(var(--v)/.8) calc(var(--side) + var(--at)*.73),transparent calc(var(--side) + var(--at)*.96))}}</style>
 <section id="train" data-stop="train" data-side="left">
 <h2>The train</h2>
 <p>It's about 1879. You and up to three friends are the whole crew of a small steam train: an engine and its tender, a supply van full of crates, and a brake van at the back.</p>

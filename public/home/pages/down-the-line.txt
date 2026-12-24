@@ -10,13 +10,14 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="danielodea.com"><meta property="og:url" content="https://danielodea.com/down-the-line/"><meta property="og:title" content="Down the Line - co-op horror on a steam train"><meta property="og:description" content="A co-op horror game for one to four people. Keep a steam train fed and moving across the outback at night, with something on the rails behind it. How it works, what is out there, and builds for Mac and Windows."><meta property="og:image" content="https://danielodea.com/home/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/home/assets/fonts/xanh-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/home/assets/fonts/xanh-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/home/assets/dots/first.bin" as="fetch" crossorigin>
-<link rel="modulepreload" href="/home/js/main-4j7s3f8t.js">
+<link rel="modulepreload" href="/home/js/main-aem1pj2b.js">
 <link rel="modulepreload" href="/home/js/main-cx52ng7q.js">
 <link rel="modulepreload" href="/home/js/main-pvvde7v0.js">
 <link rel="modulepreload" href="/home/js/main-j1vfcyba.js">
 <script defer src="/visit/v.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/home/css/style-d75ckt9x.css">
+<script>(function(d,m){try{m=localStorage.getItem("mode")}catch(e){}d.dataset.mode=/^(light|pord|dark)$/.test(m)?m:matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"})(document.documentElement)</script>
+<link rel="stylesheet" href="/home/css/style-chwddkjc.css">
 </head>
 <body class="near page full">
 <canvas id="sea" aria-hidden="true"></canvas>
@@ -24,15 +25,16 @@
 <a id="skip" href="#close-name">Skip to the project</a>
 <header id="who">
 <div class="me"><a id="home" href="/">Daniel O'Dea</a></div>
-<p>I like to work on things - mostly software, some electronics. I love classical music, and I play the piano and write some of my own. I'm currently obsessed with the creative possibilities of AI. There is much philosophising to do!</p>
-<nav id="contents" aria-label="Projects"><div><h3>Games</h3><a href="/down-the-line/">Down the Line</a><a href="/just-fits/">Just Fits</a><a href="/fourspell/">Fourspell</a></div><div><h3>Music</h3><a href="/steady/">Steady</a><a href="/pianoroom/">PianoRoom</a><a href="/compositions/">Compositions</a></div><div><h3>Apps</h3><a href="/reclaim-disk-space/">Reclaim Disk Space</a><a href="/byoself/">BYOself</a><a href="/livepad/">LivePad</a></div><div><h3>Electronics</h3><a href="/plant-waterer/">Plant waterer</a><a href="/led-net-and-hypercube/">LED net and hypercube</a></div><div><h3>Talks</h3><a href="/talks/">SREcon talks</a></div></nav>
+<p>I love making software, electronics and classical music, including my own compositions. I'm currently obsessed with the creative possibilities of AI.</p>
+<nav id="contents" aria-label="Projects"><div><h3>Games</h3><a href="/down-the-line/"><i aria-hidden="true">o o</i>Down the Line</a><a href="/just-fits/"><i aria-hidden="true">[ ]</i>Just Fits</a><a href="/fourspell/"><i aria-hidden="true">[F]</i>Fourspell</a></div><div><h3>Music</h3><a href="/steady/"><i aria-hidden="true"> | </i>Steady</a><a href="/pianoroom/"><i aria-hidden="true">|#|</i>PianoRoom</a><a href="/compositions/"><i aria-hidden="true">@| </i>Compositions</a></div><div><h3>Apps</h3><a href="/reclaim-disk-space/"><i aria-hidden="true">(|)</i>Reclaim Disk Space</a><a href="/byoself/"><i aria-hidden="true">{i}</i>BYOself</a><a href="/livepad/"><i aria-hidden="true">__/</i>LivePad</a></div><div><h3>Electronics</h3><a href="/plant-waterer/"><i aria-hidden="true">\|/</i>Plant waterer</a><a href="/led-net-and-hypercube/"><i aria-hidden="true">*+*</i>LED net and hypercube</a></div><div><h3>Talks</h3><a href="/talks/"><i aria-hidden="true">(((</i>SREcon talks</a></div></nav>
 <div id="hello"><dl><dt>Personal</dt><dd><a href="mailto:danielodea10@gmail.com">danielodea10@gmail.com</a></dd><dt>Publisher</dt><dd><a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a></dd></dl><p><a href="https://www.linkedin.com/in/daniel-odea">LinkedIn</a><a href="/privacy/">Privacy</a></p></div>
 </header>
+<fieldset id="mode" hidden><legend>Colours</legend><div><input type="radio" name="mode" value="light" aria-label="Light"><input type="radio" name="mode" value="pord" aria-label="Pord"><input type="radio" name="mode" value="dark" aria-label="Dark"><b></b></div><output aria-hidden="true"></output></fieldset>
 <main id="float"></main>
 <button id="more" type="button" hidden></button>
 <section id="close" role="main" aria-labelledby="close-name" style="--in:1">
 <div class="view" id="close-view"></div>
-<div class="words"><h1 id="close-name" tabindex="-1">Down the Line</h1><p id="close-when">In development - as of December 2026</p><p id="close-text">You and your friends keep a steam train running across the outback at night. There is a man behind the train.</p><p id="close-links" class="doors"><a href="/down-the-line/#builds">Download beta</a></p></div>
+<div class="words"><h1 id="close-name" tabindex="-1">Down the Line</h1><p id="close-when">In development - as of December 2026</p><p id="close-text">You and your friends keep a steam train running across the outback at night. There is a man behind the train.</p><p id="close-play" hidden><button type="button" data-play></button></p><p id="close-links" class="doors"><a href="/down-the-line/#builds">Download beta</a></p></div>
 <a id="down" href="#train">How it works <span aria-hidden="true">&darr;</span></a>
 <nav id="along" aria-label="On this page" hidden></nav>
 <p class="turn"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="shut" type="button">Back to all</button></p>
@@ -43,21 +45,21 @@
 /* its first heading says Builds again, and our plain link is for a page nobody has filled in */
 #page-down-the-line [data-live]>h2:first-child,#page-down-the-line [data-live]>.without:not(:first-child){display:none}
 #page-down-the-line [data-live]>h2{font-size:22px;margin:1.2em 0 .5em}
-#page-down-the-line [data-live] .err{color:#f3a56a}
+#page-down-the-line [data-live] .err{color:var(--hot)}
 #page-down-the-line [data-live] .table{overflow-x:auto}
 #page-down-the-line [data-live] table{width:100%;border-collapse:collapse}
-#page-down-the-line [data-live] :is(td,th){text-align:left;vertical-align:top;padding:8px 2ch 8px 0;border-bottom:1px solid #596070;font-weight:400}
+#page-down-the-line [data-live] :is(td,th){text-align:left;vertical-align:top;padding:8px 2ch 8px 0;border-bottom:1px solid var(--line);font-weight:400}
 #page-down-the-line [data-live] :is(th,.muted){color:var(--soft)}
 #page-down-the-line [data-live] code{overflow-wrap:anywhere}
 #page-down-the-line [data-live] p{margin:0 0 1em}
 #page-down-the-line [data-live] form{display:grid;gap:18px;margin:0 0 1em}
 #page-down-the-line [data-live] label{display:grid;gap:6px}
 #page-down-the-line [data-live] small{color:var(--soft);font-size:14px}
-#page-down-the-line [data-live] input{font:inherit;width:100%;box-sizing:border-box;min-height:44px;padding:8px 1ch;color:var(--ink);background:rgb(7 8 12/.8);border:1px solid #596070;border-radius:0}
+#page-down-the-line [data-live] input{font:inherit;width:100%;box-sizing:border-box;min-height:44px;padding:8px 1ch;color:var(--ink);background:rgb(var(--v)/.8);border:1px solid var(--line);border-radius:0}
 #page-down-the-line [data-live] input:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 #page-down-the-line [data-live] button{justify-self:start;padding:0 2.4ch}
 /* the pit has to be seen on both sides of the form, so the dark stays behind the words. The shade starts at the window's left edge */
-@media(min-width:821px){#page-down-the-line section[data-stop=bottom]::before{--at:(100vw - var(--side));background:linear-gradient(90deg,transparent calc(var(--side) + var(--at)*.04),rgb(7 8 12/.8) calc(var(--side) + var(--at)*.27),rgb(7 8 12/.8) calc(var(--side) + var(--at)*.73),transparent calc(var(--side) + var(--at)*.96))}}</style>
+@media(min-width:821px){#page-down-the-line section[data-stop=bottom]::before{--at:(100vw - var(--side));background:linear-gradient(90deg,transparent calc(var(--side) + var(--at)*.04),rgb(var(--v)/.8) calc(var(--side) + var(--at)*.27),rgb(var(--v)/.8) calc(var(--side) + var(--at)*.73),transparent calc(var(--side) + var(--at)*.96))}}</style>
 <section id="train" data-stop="train" data-side="left">
 <h2>The train</h2>
 <p>It's about 1879. You and up to three friends are the whole crew of a small steam train: an engine and its tender, a supply van full of crates, and a brake van at the back.</p>
@@ -117,7 +119,7 @@
 </section>
 <footer class="on"><p class="doors"><a href="/down-the-line/#builds">Download beta</a></p><p>Next: <a href="/just-fits/">Just Fits</a></p></footer></div></div>
 </section>
-<script type="module" src="/home/js/main-4j7s3f8t.js"></script>
+<script type="module" src="/home/js/main-aem1pj2b.js"></script>
 <noscript><style>#sea,#stage,#close-view,.turn,#down,#along,#page section::before,body::before,body::after{display:none!important}body.page #who{display:flex;visibility:visible}body.page #close{display:block;padding:24px 18px}body.page #close>.words{height:auto;padding:0;max-width:64ch}#page{margin:0}#page section{min-height:0;padding:24px 0;margin:0!important;align-items:flex-start!important}#page section>*{width:auto;max-width:64ch}.on{min-height:0;padding:24px 0;align-items:flex-start}</style></noscript>
 </body>
 </html>

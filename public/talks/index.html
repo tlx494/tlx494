@@ -10,13 +10,14 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="danielodea.com"><meta property="og:url" content="https://danielodea.com/talks/"><meta property="og:title" content="SREcon talks on monitoring Jira at Atlassian - Daniel O'Dea"><meta property="og:description" content="Two SREcon talks from when I worked on Jira at Atlassian: synthetic monitoring in 2024 and high-cardinality data in 2022. Video, slides and what they say."><meta property="og:image" content="https://danielodea.com/home/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/home/assets/fonts/xanh-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/home/assets/fonts/xanh-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/home/assets/dots/first.bin" as="fetch" crossorigin>
-<link rel="modulepreload" href="/home/js/main-4j7s3f8t.js">
+<link rel="modulepreload" href="/home/js/main-aem1pj2b.js">
 <link rel="modulepreload" href="/home/js/main-cx52ng7q.js">
 <link rel="modulepreload" href="/home/js/main-pvvde7v0.js">
 <link rel="modulepreload" href="/home/js/main-j1vfcyba.js">
 <script defer src="/visit/v.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/home/css/style-d75ckt9x.css">
+<script>(function(d,m){try{m=localStorage.getItem("mode")}catch(e){}d.dataset.mode=/^(light|pord|dark)$/.test(m)?m:matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"})(document.documentElement)</script>
+<link rel="stylesheet" href="/home/css/style-chwddkjc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Talks by Daniel O'Dea","url":"https://danielodea.com/talks/","author":{"@type":"Person","name":"Daniel O'Dea","url":"https://danielodea.com/"},"hasPart":[{"@type":"PresentationDigitalDocument","name":"Synthesizing Sanity with, and in Spite of, Synthetic Monitoring","datePublished":"2024-03-18","url":"https://www.usenix.org/conference/srecon24americas/presentation/odea","sameAs":["https://www.youtube.com/watch?v=Lf2zaBX4am0","https://www.usenix.org/system/files/srecon24americas_slides-odea.pdf"],"recordedAt":{"@type":"Event","name":"SREcon24 Americas","startDate":"2024-03-18","location":{"@type":"Place","name":"San Francisco","address":"San Francisco, CA, USA"}}},{"@type":"PresentationDigitalDocument","name":"Challenges, Best Practices, and Solutions for Monitoring and Alerting with Big Data","datePublished":"2022-12-08","url":"https://www.usenix.org/conference/srecon22apac/presentation/odea","sameAs":["https://www.youtube.com/watch?v=LczdVBO9VXU","https://files.usenix.org/s3fs-public/cdn/srecon22apac_slides_o-dea.pdf"],"recordedAt":{"@type":"Event","name":"SREcon22 Asia/Pacific","startDate":"2022-12-07","location":{"@type":"Place","name":"Sydney","address":"Sydney, NSW, Australia"}}}]}</script>
 </head>
 <body class="near page">
@@ -25,15 +26,16 @@
 <a id="skip" href="#close-name">Skip to the project</a>
 <header id="who">
 <div class="me"><a id="home" href="/">Daniel O'Dea</a></div>
-<p>I like to work on things - mostly software, some electronics. I love classical music, and I play the piano and write some of my own. I'm currently obsessed with the creative possibilities of AI. There is much philosophising to do!</p>
-<nav id="contents" aria-label="Projects"><div><h3>Games</h3><a href="/down-the-line/">Down the Line</a><a href="/just-fits/">Just Fits</a><a href="/fourspell/">Fourspell</a></div><div><h3>Music</h3><a href="/steady/">Steady</a><a href="/pianoroom/">PianoRoom</a><a href="/compositions/">Compositions</a></div><div><h3>Apps</h3><a href="/reclaim-disk-space/">Reclaim Disk Space</a><a href="/byoself/">BYOself</a><a href="/livepad/">LivePad</a></div><div><h3>Electronics</h3><a href="/plant-waterer/">Plant waterer</a><a href="/led-net-and-hypercube/">LED net and hypercube</a></div><div><h3>Talks</h3><a href="/talks/">SREcon talks</a></div></nav>
+<p>I love making software, electronics and classical music, including my own compositions. I'm currently obsessed with the creative possibilities of AI.</p>
+<nav id="contents" aria-label="Projects"><div><h3>Games</h3><a href="/down-the-line/"><i aria-hidden="true">o o</i>Down the Line</a><a href="/just-fits/"><i aria-hidden="true">[ ]</i>Just Fits</a><a href="/fourspell/"><i aria-hidden="true">[F]</i>Fourspell</a></div><div><h3>Music</h3><a href="/steady/"><i aria-hidden="true"> | </i>Steady</a><a href="/pianoroom/"><i aria-hidden="true">|#|</i>PianoRoom</a><a href="/compositions/"><i aria-hidden="true">@| </i>Compositions</a></div><div><h3>Apps</h3><a href="/reclaim-disk-space/"><i aria-hidden="true">(|)</i>Reclaim Disk Space</a><a href="/byoself/"><i aria-hidden="true">{i}</i>BYOself</a><a href="/livepad/"><i aria-hidden="true">__/</i>LivePad</a></div><div><h3>Electronics</h3><a href="/plant-waterer/"><i aria-hidden="true">\|/</i>Plant waterer</a><a href="/led-net-and-hypercube/"><i aria-hidden="true">*+*</i>LED net and hypercube</a></div><div><h3>Talks</h3><a href="/talks/"><i aria-hidden="true">(((</i>SREcon talks</a></div></nav>
 <div id="hello"><dl><dt>Personal</dt><dd><a href="mailto:danielodea10@gmail.com">danielodea10@gmail.com</a></dd><dt>Publisher</dt><dd><a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a></dd></dl><p><a href="https://www.linkedin.com/in/daniel-odea">LinkedIn</a><a href="/privacy/">Privacy</a></p></div>
 </header>
+<fieldset id="mode" hidden><legend>Colours</legend><div><input type="radio" name="mode" value="light" aria-label="Light"><input type="radio" name="mode" value="pord" aria-label="Pord"><input type="radio" name="mode" value="dark" aria-label="Dark"><b></b></div><output aria-hidden="true"></output></fieldset>
 <main id="float"></main>
 <button id="more" type="button" hidden></button>
 <section id="close" role="main" aria-labelledby="close-name" style="--in:1">
 <div class="view" id="close-view"></div>
-<div class="words"><h1 id="close-name" tabindex="-1">SREcon talks</h1><p id="close-when">Given in 2022 and 2024</p><p id="close-text">Two talks from when I worked on Jira at Atlassian, about monitoring and when to trust an alert.</p><p id="close-links" class="doors"><a href="https://www.youtube.com/watch?v=Lf2zaBX4am0">Watch the 2024 talk</a><a href="https://www.youtube.com/watch?v=LczdVBO9VXU">Watch the 2022 talk</a></p></div>
+<div class="words"><h1 id="close-name" tabindex="-1">SREcon talks</h1><p id="close-when">Given in 2022 and 2024</p><p id="close-text">Two talks from when I worked on Jira at Atlassian, about monitoring and when to trust an alert.</p><p id="close-play" hidden><button type="button" data-play></button></p><p id="close-links" class="doors"><a href="https://www.youtube.com/watch?v=Lf2zaBX4am0">Watch the 2024 talk</a><a href="https://www.youtube.com/watch?v=LczdVBO9VXU">Watch the 2022 talk</a></p></div>
 <a id="down" href="#sanity">What they're about <span aria-hidden="true">&darr;</span></a>
 <nav id="along" aria-label="On this page" hidden></nav>
 <p class="turn"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="shut" type="button">Back to all</button></p>
@@ -41,13 +43,13 @@
 #page-talks figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #page-talks figcaption{color:var(--soft);font-style:italic;margin-top:.5em}#page-talks [data-fig] figcaption{min-height:3em}
 #page-talks .pick{margin:.6em 0 0}
-#page-talks .ln{fill:none;stroke:#c3c9d4;stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
-#page-talks .hot{fill:none;stroke:#fff;stroke-width:1.4}#page-talks svg .s{fill:var(--soft)}#page-talks .copy{fill:#ffc152}
+#page-talks .ln{fill:none;stroke:var(--trace);stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+#page-talks .hot{fill:none;stroke:var(--bright);stroke-width:1.4}#page-talks svg .s{fill:var(--soft)}#page-talks .copy{fill:var(--hot)}
 #page-talks ul{list-style:none;padding:0}#page-talks li{margin:0 0 .7em}#page-talks li>a:first-child{font-style:italic}
-#page-talks .shots{display:flex;gap:14px;max-width:none}#page-talks .shots>span{flex:1 1 0;min-width:0}#page-talks .shots img{display:block;width:100%;height:auto;border:1px solid #2a2f3a;margin-bottom:.4em}
+#page-talks .shots{display:flex;gap:14px;max-width:none}#page-talks .shots>span{flex:1 1 0;min-width:0}#page-talks .shots img{display:block;width:100%;height:auto;border:1px solid var(--edge);margin-bottom:.4em}
 #page-talks h3{font:inherit;font-style:italic;margin:1.2em 0 .2em}
-#page-talks svg .s{fill:var(--soft)}#page-talks .big{font-size:20px}#page-talks .m{fill:#ffc152;font-size:13px}#page-talks svg.live{cursor:default}
-#page-talks .tag{opacity:.5}#page-talks .tag.hi{opacity:1}#page-talks .pad{fill:#fff;fill-opacity:0}#page-talks .live .tag{cursor:pointer}#page-talks .live .tag:hover .pad{fill-opacity:.08}</style>
+#page-talks svg .s{fill:var(--soft)}#page-talks .big{font-size:20px}#page-talks .m{fill:var(--hot);font-size:13px}#page-talks svg.live{cursor:default}
+#page-talks .tag{opacity:.5}#page-talks .tag.hi{opacity:1}#page-talks .pad{fill:var(--bright);fill-opacity:0}#page-talks .live .tag{cursor:pointer}#page-talks .live .tag:hover .pad{fill-opacity:.08}</style>
 <section id="sanity" data-stop="sanity" data-side="right">
 <h2>Synthetic monitoring, 2024</h2>
 <p><i>Synthesizing Sanity with, and in Spite of, Synthetic Monitoring</i><br>SREcon24 Americas, San Francisco, March 2024</p>
@@ -59,7 +61,6 @@
 <h2>What makes a check flaky</h2>
 <p>Once people call a check flaky they stop reading it, and the next real failure goes past them.</p>
 <p>The slides give six causes: the scope of the check, too little granularity, its code, its dependencies, a test that's too rigid, and customer noise.</p>
-<p>They also say what a good setup needs. A failure should be easy to understand and about one thing at a time. The alert should reach the right team, and every check should have an owner.</p>
 </section>
 <section id="bigdata" data-stop="bigdata" data-side="right">
 <h2>Monitoring with big data, 2022</h2>
@@ -72,18 +73,18 @@
 <h2>High cardinality</h2>
 <p>You count one thing, then tag it with where it happened. Every mix of tags is its own graph, so the tags multiply. This example is from the 2022 slides.</p>
 <figure data-fig="tags"><!--fig:tags--><svg viewBox="0 0 440 340" role="img" aria-label="One metric with four tags of 100, 10, 10 and 10 values makes 100,000 graphs. Split into two metrics of three tags each it makes 10,000 and 1,000, or 11,000 together."><g class="all"><g class="tag hi" data-tag="0"><rect class="pad" x="4" y="6" width="424" height="28"/><text class="t" x="10" y="25">[x]</text><text class="t" x="48" y="25">instance_id</text><text class="s" x="210" y="25">100 values</text></g><g class="tag hi" data-tag="1"><rect class="pad" x="4" y="36" width="424" height="28"/><text class="t" x="10" y="55">[x]</text><text class="t" x="48" y="55">region</text><text class="s" x="210" y="55">10 values</text></g><g class="tag hi" data-tag="2"><rect class="pad" x="4" y="66" width="424" height="28"/><text class="t" x="10" y="85">[x]</text><text class="t" x="48" y="85">response_code</text><text class="s" x="210" y="85">10 values</text></g><g class="tag hi" data-tag="3"><rect class="pad" x="4" y="96" width="424" height="28"/><text class="t" x="10" y="115">[x]</text><text class="t" x="48" y="115">routes</text><text class="s" x="210" y="115">10 values</text></g><text class="t" x="10" y="158">100 x 10 x 10 x 10 = 100,000</text><text class="m" x="10" y="230" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="245" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="260" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="275" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="290" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="305" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="320" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="335" textLength="420" lengthAdjust="spacing">##################################################</text><text class="big" x="10" y="209">100,000 graphs</text></g></svg><!--/fig--><p class="pick"><button type="button" aria-pressed="false" hidden>Split it in two</button></p><figcaption data-say>Each # is 250 graphs.</figcaption></figure>
-<p>All of them have to be stored, and a query has to read through them. Splitting the metric only works if nobody needs the two tags you've pulled apart, so the slide says "sometimes".</p>
+<p>Splitting the metric only works if nobody needs the two tags you've pulled apart, so the slide says "sometimes".</p>
 </section>
 <section id="less" data-stop="less" data-side="right">
 <h2>Keeping less of it</h2>
-<p>The rest of the advice is plainer. Keep an eye on which metrics are big. Add a tag only when you need it. Delete or thin out old data, collect less often, and shard so you can see at least some of it.</p>
-<p>The talk ends with an experiment: store a point only when the value has really changed. On an hour of made-up CPU readings, one every five seconds, queries ran 17 times faster and took up 40 times less room. With a reading a minute they were three times faster.</p>
+<p>The rest of the advice is plainer. Keep an eye on which metrics are big. Add a tag only when you need it.</p>
+<p>The talk ends with an experiment: store a point only when the value has really changed. On an hour of made-up CPU readings, one every five seconds, queries ran 17 times faster and took up 40 times less room.</p>
 <p>I tried it on Yuvi, a small time-series database from Pinterest. It was only a proof of concept, and it does worse on data that jumps around a lot.</p>
 <p><a href="/privacy/">Website privacy</a></p>
 </section>
 <footer class="on"><p class="doors"><a href="https://www.youtube.com/watch?v=Lf2zaBX4am0">Watch the 2024 talk</a><a href="https://www.youtube.com/watch?v=LczdVBO9VXU">Watch the 2022 talk</a></p><p>Next: <a href="/down-the-line/">Down the Line</a></p></footer></div></div>
 </section>
-<script type="module" src="/home/js/main-4j7s3f8t.js"></script>
+<script type="module" src="/home/js/main-aem1pj2b.js"></script>
 <noscript><style>#sea,#stage,#close-view,.turn,#down,#along,#page section::before,body::before,body::after{display:none!important}body.page #who{display:flex;visibility:visible}body.page #close{display:block;padding:24px 18px}body.page #close>.words{height:auto;padding:0;max-width:64ch}#page{margin:0}#page section{min-height:0;padding:24px 0;margin:0!important;align-items:flex-start!important}#page section>*{width:auto;max-width:64ch}.on{min-height:0;padding:24px 0;align-items:flex-start}</style></noscript>
 </body>
 </html>

@@ -2,13 +2,13 @@
 #page-talks figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #page-talks figcaption{color:var(--soft);font-style:italic;margin-top:.5em}#page-talks [data-fig] figcaption{min-height:3em}
 #page-talks .pick{margin:.6em 0 0}
-#page-talks .ln{fill:none;stroke:#c3c9d4;stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
-#page-talks .hot{fill:none;stroke:#fff;stroke-width:1.4}#page-talks svg .s{fill:var(--soft)}#page-talks .copy{fill:#ffc152}
+#page-talks .ln{fill:none;stroke:var(--trace);stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+#page-talks .hot{fill:none;stroke:var(--bright);stroke-width:1.4}#page-talks svg .s{fill:var(--soft)}#page-talks .copy{fill:var(--hot)}
 #page-talks ul{list-style:none;padding:0}#page-talks li{margin:0 0 .7em}#page-talks li>a:first-child{font-style:italic}
-#page-talks .shots{display:flex;gap:14px;max-width:none}#page-talks .shots>span{flex:1 1 0;min-width:0}#page-talks .shots img{display:block;width:100%;height:auto;border:1px solid #2a2f3a;margin-bottom:.4em}
+#page-talks .shots{display:flex;gap:14px;max-width:none}#page-talks .shots>span{flex:1 1 0;min-width:0}#page-talks .shots img{display:block;width:100%;height:auto;border:1px solid var(--edge);margin-bottom:.4em}
 #page-talks h3{font:inherit;font-style:italic;margin:1.2em 0 .2em}
-#page-talks svg .s{fill:var(--soft)}#page-talks .big{font-size:20px}#page-talks .m{fill:#ffc152;font-size:13px}#page-talks svg.live{cursor:default}
-#page-talks .tag{opacity:.5}#page-talks .tag.hi{opacity:1}#page-talks .pad{fill:#fff;fill-opacity:0}#page-talks .live .tag{cursor:pointer}#page-talks .live .tag:hover .pad{fill-opacity:.08}</style>
+#page-talks svg .s{fill:var(--soft)}#page-talks .big{font-size:20px}#page-talks .m{fill:var(--hot);font-size:13px}#page-talks svg.live{cursor:default}
+#page-talks .tag{opacity:.5}#page-talks .tag.hi{opacity:1}#page-talks .pad{fill:var(--bright);fill-opacity:0}#page-talks .live .tag{cursor:pointer}#page-talks .live .tag:hover .pad{fill-opacity:.08}</style>
 <section id="sanity" data-stop="sanity" data-side="right">
 <h2>Synthetic monitoring, 2024</h2>
 <p><i>Synthesizing Sanity with, and in Spite of, Synthetic Monitoring</i><br>SREcon24 Americas, San Francisco, March 2024</p>
@@ -20,7 +20,6 @@
 <h2>What makes a check flaky</h2>
 <p>Once people call a check flaky they stop reading it, and the next real failure goes past them.</p>
 <p>The slides give six causes: the scope of the check, too little granularity, its code, its dependencies, a test that's too rigid, and customer noise.</p>
-<p>They also say what a good setup needs. A failure should be easy to understand and about one thing at a time. The alert should reach the right team, and every check should have an owner.</p>
 </section>
 <section id="bigdata" data-stop="bigdata" data-side="right">
 <h2>Monitoring with big data, 2022</h2>
@@ -33,12 +32,12 @@
 <h2>High cardinality</h2>
 <p>You count one thing, then tag it with where it happened. Every mix of tags is its own graph, so the tags multiply. This example is from the 2022 slides.</p>
 <figure data-fig="tags"><!--fig:tags--><svg viewBox="0 0 440 340" role="img" aria-label="One metric with four tags of 100, 10, 10 and 10 values makes 100,000 graphs. Split into two metrics of three tags each it makes 10,000 and 1,000, or 11,000 together."><g class="all"><g class="tag hi" data-tag="0"><rect class="pad" x="4" y="6" width="424" height="28"/><text class="t" x="10" y="25">[x]</text><text class="t" x="48" y="25">instance_id</text><text class="s" x="210" y="25">100 values</text></g><g class="tag hi" data-tag="1"><rect class="pad" x="4" y="36" width="424" height="28"/><text class="t" x="10" y="55">[x]</text><text class="t" x="48" y="55">region</text><text class="s" x="210" y="55">10 values</text></g><g class="tag hi" data-tag="2"><rect class="pad" x="4" y="66" width="424" height="28"/><text class="t" x="10" y="85">[x]</text><text class="t" x="48" y="85">response_code</text><text class="s" x="210" y="85">10 values</text></g><g class="tag hi" data-tag="3"><rect class="pad" x="4" y="96" width="424" height="28"/><text class="t" x="10" y="115">[x]</text><text class="t" x="48" y="115">routes</text><text class="s" x="210" y="115">10 values</text></g><text class="t" x="10" y="158">100 x 10 x 10 x 10 = 100,000</text><text class="m" x="10" y="230" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="245" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="260" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="275" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="290" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="305" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="320" textLength="420" lengthAdjust="spacing">##################################################</text><text class="m" x="10" y="335" textLength="420" lengthAdjust="spacing">##################################################</text><text class="big" x="10" y="209">100,000 graphs</text></g></svg><!--/fig--><p class="pick"><button type="button" aria-pressed="false" hidden>Split it in two</button></p><figcaption data-say>Each # is 250 graphs.</figcaption></figure>
-<p>All of them have to be stored, and a query has to read through them. Splitting the metric only works if nobody needs the two tags you've pulled apart, so the slide says "sometimes".</p>
+<p>Splitting the metric only works if nobody needs the two tags you've pulled apart, so the slide says "sometimes".</p>
 </section>
 <section id="less" data-stop="less" data-side="right">
 <h2>Keeping less of it</h2>
-<p>The rest of the advice is plainer. Keep an eye on which metrics are big. Add a tag only when you need it. Delete or thin out old data, collect less often, and shard so you can see at least some of it.</p>
-<p>The talk ends with an experiment: store a point only when the value has really changed. On an hour of made-up CPU readings, one every five seconds, queries ran 17 times faster and took up 40 times less room. With a reading a minute they were three times faster.</p>
+<p>The rest of the advice is plainer. Keep an eye on which metrics are big. Add a tag only when you need it.</p>
+<p>The talk ends with an experiment: store a point only when the value has really changed. On an hour of made-up CPU readings, one every five seconds, queries ran 17 times faster and took up 40 times less room.</p>
 <p>I tried it on Yuvi, a small time-series database from Pinterest. It was only a proof of concept, and it does worse on data that jumps around a lot.</p>
 <p><a href="/privacy/">Website privacy</a></p>
 </section>
