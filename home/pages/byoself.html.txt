@@ -1,0 +1,37 @@
+<style>#page-byoself figure{margin:1.2em 0;max-width:480px}
+#page-byoself figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#page-byoself .pick{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0 0}#page-byoself button[aria-pressed=true]{background:var(--ink);color:var(--void)}
+#page-byoself figcaption{color:var(--soft);font-style:italic;min-height:3em;margin-top:.6em}#page-byoself code{font:inherit;font-variant-ligatures:none;color:#fff}
+#page-byoself .ln{fill:none;stroke:#c3c9d4;stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+#page-byoself .faint{stroke-opacity:.4}#page-byoself .thick{stroke-width:2.2;stroke-opacity:.8}#page-byoself .hot{fill:none;stroke:#fff;stroke-width:1.4}
+#page-byoself svg .s{fill:var(--soft)}#page-byoself .fl{fill:#fff}
+#page-byoself .go a{display:inline-block;padding:11px 1.6ch;background:var(--ink);color:var(--void);text-decoration:none;text-shadow:none}#page-byoself .go a::after{content:" \2192"}#page-byoself .go a:hover{background:#fff}
+#page-byoself .pad{fill:#fff;fill-opacity:0}#page-byoself .ask{opacity:.72;cursor:pointer}#page-byoself .ask.hi,#page-byoself .ask:hover{opacity:1}#page-byoself .ask:hover .pad{fill-opacity:.08}#page-byoself .agent.hi .ln,#page-byoself .ln.hi{stroke:#fff;stroke-opacity:1}
+@media(min-width:1100px){
+#page-byoself section[data-side=wide]{display:grid;grid-template-columns:minmax(0,480px) minmax(0,500px);gap:0 56px;justify-content:center;align-content:center;align-items:start}#page-byoself section[data-side=wide]>*{width:auto;grid-column:2}#page-byoself section[data-side=wide]>figure{grid-column:1;grid-row:1/9;margin:0;width:100%}
+}
+@media(max-width:480px){#page-byoself figure svg{font-size:15px}}</style>
+<section id="agents" data-stop="agents" data-side="right">
+<h2>Everybody has a question</h2>
+<p>I run Claude Code and Codex, often a few at once. They work in their own windows, and sooner or later each one stops to ask me something. Usually I'm in the middle of something else.</p>
+<p>BYOself sits beside them and collects the questions. It has no chat box of its own. Here it's four machines sending cards down glass tubes, and the questions on them are made up.</p>
+</section>
+<section id="card" data-stop="card" data-side="left">
+<h2>Enough to answer it later</h2>
+<p>Come back to a question two days later and you've forgotten what option A was. So each one is kept with what the agent was doing, the options, and the one it leans to.</p>
+<p>Tap an answer on the front card. The arm stamps it, and it goes back down the tube it came from.</p>
+</section>
+<section id="desk" data-stop="desk" data-side="wide">
+<h2>Who gets answered first</h2>
+<figure data-fig="desk"><!--fig:desk--><svg viewBox="0 0 440 326" role="img" aria-label="Four agents on the left, the Desk on the right. The two questions that hold an agent up stand first, the two that can wait stand below."><g class="agent"><rect class="ln" x="12" y="26" width="118" height="52"/><text class="t" x="22" y="48">Claude Code</text><text class="s" x="22" y="67">carrying on</text></g><polyline class="ln faint" points="130,52 150,52 200,186 222,186"/><g class="agent hi"><rect class="ln" x="12" y="98" width="118" height="52"/><text class="t" x="22" y="120">Codex</text><text class="s" x="22" y="139">stopped</text></g><polyline class="ln faint hi" points="130,124 150,124 200,62 222,62"/><g class="agent hi"><rect class="ln" x="12" y="170" width="118" height="52"/><text class="t" x="22" y="192">Claude Code</text><text class="s" x="22" y="211">stopped</text></g><polyline class="ln faint hi" points="130,196 150,196 200,124 222,124"/><g class="agent"><rect class="ln" x="12" y="242" width="118" height="52"/><text class="t" x="22" y="264">Codex</text><text class="s" x="22" y="283">carrying on</text></g><polyline class="ln faint" points="130,268 150,268 200,248 222,248"/><rect class="ln thick" x="222" y="12" width="206" height="302"/><text class="s" x="234" y="34">the Desk</text><g class="ask hi" data-i="1"><rect class="pad" x="224" y="42" width="202" height="54"/><text class="t" x="234" y="64">PDF or Markdown?</text><text class="s" x="234" y="83">holding up Codex</text></g><g class="ask hi" data-i="2"><rect class="pad" x="224" y="104" width="202" height="54"/><text class="t" x="234" y="126">Keep the old test?</text><text class="s" x="234" y="145">holding up Claude Code</text></g><g class="ask" data-i="0"><rect class="pad" x="224" y="166" width="202" height="54"/><text class="t" x="234" y="188">Rename the folder?</text><text class="s" x="234" y="207">can wait</text></g><g class="ask" data-i="3"><rect class="pad" x="224" y="228" width="202" height="54"/><text class="t" x="234" y="250">Blue or green?</text><text class="s" x="234" y="269">can wait</text></g></svg><!--/fig--><div class="pick"><button type="button" hidden>Answer the top one</button></div><figcaption data-say>Tap a question to answer it.</figcaption></figure>
+<p>The list is called the Desk. Some agents stop dead until they hear from me, and some carry on with other work. The ones that have stopped go to the top.</p>
+<p>An agent that's waiting gets the answer straight away. The others pick it up when they next check.</p>
+<p>I can still answer in the agent's own window. Then the question disappears from the Desk by itself.</p>
+</section>
+<section id="record" data-stop="record" data-side="right">
+<h2>What it knows, and where that stays</h2>
+<p>To fill in the background it collects what happens on the Mac: the app in front and the text on screen, once you turn those on, a screenshot every minute if you allow it, and the agents' sessions. That's encrypted in one folder on your Mac. Private windows and password managers are left out, and it never listens to the microphone.</p>
+<p>When it writes something up, it sends the text it needs to the AI you connected, under your own account. byoself.com lists everything else that leaves the Mac, field by field.</p>
+<p>As of December 2026 it's a private build for people I know, on macOS 14 or later. The download asks for a pass phrase, and it has rough edges.</p>
+<p class="go"><a href="https://byoself.com/">Read more at byoself.com</a></p>
+</section>

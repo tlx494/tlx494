@@ -1,0 +1,40 @@
+<style>#page-reclaim figure{margin:1.2em 0;max-width:480px}
+#page-reclaim figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#page-reclaim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0 0}#page-reclaim button[aria-pressed=true]{background:var(--ink);color:var(--void)}
+#page-reclaim figcaption{color:var(--soft);font-style:italic;min-height:3em;margin-top:.6em}#page-reclaim code{font:inherit;font-variant-ligatures:none;color:#fff}
+#page-reclaim .ln{fill:none;stroke:#c3c9d4;stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+#page-reclaim .faint{stroke-opacity:.4}#page-reclaim .thick{stroke-width:2.2;stroke-opacity:.8}#page-reclaim .hot{fill:none;stroke:#fff;stroke-width:1.4}
+#page-reclaim svg .s{fill:var(--soft)}#page-reclaim .fl{fill:#fff}
+#page-reclaim .go a{display:inline-block;padding:11px 1.6ch;background:var(--ink);color:var(--void);text-decoration:none;text-shadow:none}#page-reclaim .go a::after{content:" \2192"}#page-reclaim .go a:hover{background:#fff}
+#page-reclaim .bare{fill:var(--soft);fill-opacity:.75}#page-reclaim .full{fill:#fff}
+@media(min-width:1100px){
+#page-reclaim section[data-side=wide]{display:grid;grid-template-columns:minmax(0,480px) minmax(0,500px);gap:0 56px;justify-content:center;align-content:center;align-items:start}#page-reclaim section[data-side=wide]>*{width:auto;grid-column:2}#page-reclaim section[data-side=wide]>figure{grid-column:1;grid-row:1/9;margin:0;width:100%}
+}
+@media(max-width:480px){#page-reclaim figure svg{font-size:15px}}</style>
+<section id="map" data-stop="map" data-side="right">
+<h2>Each ring is one folder deeper</h2>
+<p>This drive has the app's map on it. The middle is the whole disk, the ring around it is the top folders, the next one is what's inside those, and so on. A wide slice is a big folder. Tap one and it becomes the middle, tap the middle to come back out.</p>
+<p>The app draws six rings to begin with and up to twelve if you ask. Slices thinner than a third of a degree are put together into one, because you couldn't see them or hit them. It draws the same scan as a treemap too, where area is size, and you can have both side by side.</p>
+<p>The folders on this drive are made up.</p>
+</section>
+<section id="blocks" data-stop="read" data-side="wide">
+<h2>How much room a file really takes</h2>
+<figure data-fig="blocks"><!--fig:blocks--><svg viewBox="0 0 440 312" role="img" aria-label="A file of 60 GB drawn as 60 characters. Twelve of them were written; the rest are empty and take no room, so the file really uses 12 GB."><text class="t" x="28" y="24">Docker.raw</text><text class="s" x="28" y="44">says 60 GB</text><polyline class="ln faint" points="52,54 52,72 220,84 220,104"/><rect class="ln" x="28" y="104" width="384" height="117"/><text class="bare" font-size="17" x="35.8 59.8 83.8 107.8 251.8 275.8 299.8 323.8 347.8 371.8 395.8 35.8 59.8 83.8 107.8 131.8 251.8 275.8 299.8 323.8 347.8 371.8 395.8 35.8 59.8 83.8 107.8 131.8 155.8 179.8 203.8 227.8 251.8 275.8 371.8 395.8 35.8 59.8 83.8 107.8 131.8 155.8 179.8 203.8 227.8 251.8 275.8 299.8" y="127.1 127.1 127.1 127.1 127.1 127.1 127.1 127.1 127.1 127.1 127.1 154.1 154.1 154.1 154.1 154.1 154.1 154.1 154.1 154.1 154.1 154.1 154.1 181.1 181.1 181.1 181.1 181.1 181.1 181.1 181.1 181.1 181.1 181.1 181.1 181.1 208.1 208.1 208.1 208.1 208.1 208.1 208.1 208.1 208.1 208.1 208.1 208.1">................................................</text><text class="full" font-size="17" x="131.8 155.8 179.8 203.8 227.8 155.8 179.8 203.8 227.8 299.8 323.8 347.8" y="127.1 127.1 127.1 127.1 127.1 154.1 154.1 154.1 154.1 181.1 181.1 181.1">############</text><text class="s" x="28" y="241">one character = 1 GB</text><rect class="hot head" visibility="hidden" width="22" height="25"/><text class="s" x="28" y="276">by the file's word</text><text class="t" x="250" y="276">60 GB</text><text class="t" x="28" y="300">by the blocks</text><text class="fl sum" x="250" y="300">12 GB</text></svg><!--/fig--><div class="pick"><button type="button" data-case="note" aria-pressed="false" hidden>One letter</button><button type="button" data-case="image" aria-pressed="true" hidden>A disk image</button><button type="button" data-case="twin" aria-pressed="false" hidden>Two names</button></div><figcaption data-say>A virtual machine's disk. It says 60 GB, and only 12 GB of it was ever written.</figcaption></figure>
+<p>A Mac hands out disk space in blocks of 4 KB, so a note with one letter in it takes 4 KB. It goes the other way too. The file Docker keeps its disk in can say it's 60 GB when 12 GB of it was ever written.</p>
+<p>Reclaim adds up the blocks. A file with two names, a hard link, is counted once.</p>
+<p>The startup disk is really two volumes joined together. A scan that walks into both counts everything in your home folder twice, so mine skips one.</p>
+<p>The tests build folders full of these odd files and compare the total with <code>du</code>, the command that comes with macOS.</p>
+</section>
+<section id="trash" data-stop="arm" data-side="left">
+<h2>It goes to the Trash, when you say so</h2>
+<p>You mark what you want gone and it collects in a bar with a running total. Nothing moves until you confirm, and then it goes to the Trash, where you can still get it back.</p>
+<p>The app never deletes your files itself. If I write code that does, a test stops the build. It won't touch system folders either.</p>
+<p>It also suggests things, and says what each one costs you. An app's cache gets rebuilt. An old iPhone backup might be the only copy of something that isn't in iCloud.</p>
+</section>
+<section id="get" data-stop="whole" data-side="right">
+<h2>Two ways to get it</h2>
+<p>Apple doesn't let App Store apps see Mail, Safari's data or Time Machine snapshots. So there's an App Store version, which skips those, and a direct download, which can see them once you allow it.</p>
+<p>Scanning, the map and moving things to the Trash are free in both. Reclaim Pro is A$14.99 once, as of December 2026. It adds external drives, big files you haven't opened in a year, and comparing with an earlier scan.</p>
+<p>You need macOS 14 or later, on Apple silicon or Intel.</p>
+<p class="go"><a href="https://whatsonmydisk.com/">Get it at whatsonmydisk.com</a></p>
+</section>
