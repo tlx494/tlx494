@@ -1,0 +1,39 @@
+<style>#page-pianoroom figure{margin:1.2em 0;max-width:480px}
+#page-pianoroom figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#page-pianoroom .pick{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0 0}#page-pianoroom button[aria-pressed=true]{background:var(--ink);color:var(--void)}
+#page-pianoroom figcaption{color:var(--soft);font-style:italic;min-height:3em;margin-top:.6em}#page-pianoroom code{font:inherit;font-variant-ligatures:none;color:#fff}
+#page-pianoroom .ln{fill:none;stroke:#c3c9d4;stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+#page-pianoroom .faint{stroke-opacity:.4}#page-pianoroom .thick{stroke-width:2.2;stroke-opacity:.8}#page-pianoroom .hot{fill:none;stroke:#fff;stroke-width:1.4}
+#page-pianoroom svg .s{fill:var(--soft)}#page-pianoroom .fl{fill:#fff}
+#page-pianoroom .go a{display:inline-block;padding:11px 1.6ch;background:var(--ink);color:var(--void);text-decoration:none;text-shadow:none}#page-pianoroom .go a::after{content:" \2192"}#page-pianoroom .go a:hover{background:#fff}
+#page-pianoroom .key{fill:#fff;fill-opacity:0}#page-pianoroom .live .key{cursor:pointer}#page-pianoroom .key.hi{fill-opacity:.85}#page-pianoroom .black{fill:#0b0d13}#page-pianoroom .press{fill:#fff}#page-pianoroom .pn{stroke-width:1.8}
+#page-pianoroom input[type=range]{display:block;width:100%;max-width:480px;min-height:32px;margin:0;accent-color:var(--ink)}#page-pianoroom input[hidden]{display:none}
+@media(min-width:1100px){
+#page-pianoroom section[data-side=wide]{display:grid;grid-template-columns:minmax(0,480px) minmax(0,500px);gap:0 56px;justify-content:center;align-content:center;align-items:start}#page-pianoroom section[data-side=wide]>*{width:auto;grid-column:2}#page-pianoroom section[data-side=wide]>figure{grid-column:1;grid-row:1/9;margin:0;width:100%}
+}
+@media(max-width:480px){#page-pianoroom figure svg{font-size:15px}}</style>
+<section id="wires" data-stop="wires" data-side="right">
+<h2>Two houses, one piece</h2>
+<p>Everybody in a room has their own colour, and the notes they play show up in it on everybody's screen. On this model the notes cross on the wires, blue one way and orange the other.</p>
+<p>Left alone the two pianos play Bach's Invention in C, one voice each. Tap the wires to hear it.</p>
+</section>
+<section id="trip" data-stop="between" data-side="wide">
+<h2>What goes down the wire</h2>
+<figure data-fig="trip"><!--fig:trip--><svg viewBox="0 0 440 316" role="img" aria-label="Two browsers with a line between them. A key press travels as the words pressnote C4. Below, two pianos in one room as far apart as sound goes in the same time."><text class="s" x="14" y="24">your browser</text><text class="s" x="307" y="24">theirs</text><rect class="ln" x="6" y="34" width="135" height="142"/><polyline class="ln faint" points="6,50 141,50"/><rect class="ln" x="299" y="34" width="135" height="142"/><polyline class="ln faint" points="299,50 434,50"/><rect class="ln key" data-k="0:0" x="14" y="104" width="17" height="62"/><rect class="ln key" data-k="0:1" x="31" y="104" width="17" height="62"/><rect class="ln key" data-k="0:2" x="48" y="104" width="17" height="62"/><rect class="ln key" data-k="0:3" x="65" y="104" width="17" height="62"/><rect class="ln key" data-k="0:4" x="82" y="104" width="17" height="62"/><rect class="ln key" data-k="0:5" x="99" y="104" width="17" height="62"/><rect class="ln key" data-k="0:6" x="116" y="104" width="17" height="62"/><rect class="ln black" x="26" y="104" width="10" height="36"/><rect class="ln black" x="43" y="104" width="10" height="36"/><rect class="ln black" x="77" y="104" width="10" height="36"/><rect class="ln black" x="94" y="104" width="10" height="36"/><rect class="ln black" x="111" y="104" width="10" height="36"/><rect class="ln key" data-k="1:0" x="307" y="104" width="17" height="62"/><rect class="ln key" data-k="1:1" x="324" y="104" width="17" height="62"/><rect class="ln key" data-k="1:2" x="341" y="104" width="17" height="62"/><rect class="ln key" data-k="1:3" x="358" y="104" width="17" height="62"/><rect class="ln key" data-k="1:4" x="375" y="104" width="17" height="62"/><rect class="ln key" data-k="1:5" x="392" y="104" width="17" height="62"/><rect class="ln key" data-k="1:6" x="409" y="104" width="17" height="62"/><rect class="ln black" x="319" y="104" width="10" height="36"/><rect class="ln black" x="336" y="104" width="10" height="36"/><rect class="ln black" x="370" y="104" width="10" height="36"/><rect class="ln black" x="387" y="104" width="10" height="36"/><rect class="ln black" x="404" y="104" width="10" height="36"/><text class="t press" x="14" y="82" data-side="0"/><text class="t press" x="307" y="82" data-side="1"/><polyline class="ln faint" points="141,78 299,78"/><text class="fl msg" x="156" y="72">pressnote C4</text><text class="t ms" x="174" y="106">3.6 ms</text><text class="s" x="174" y="124">or more</text><text class="s" x="14" y="216">the same delay in one room</text><polyline class="ln" points="14,286 426,286"/><polyline class="ln pn" points="24,286 24,246 44,246 44,264 52,264 52,270 44,270 44,286"/><g class="far" transform="translate(73.9 0)"><polyline class="ln pn" points="-14,286 -14,246 6,246 6,264 14,264 14,270 6,270 6,286"/></g><text class="s" x="14" y="306">0 m</text><text class="s" x="382" y="306">29 m</text><text class="s sound" font-size="14"/></svg><!--/fig--><input type="range" min="0" max="100" step="0.5" value="24" aria-label="How far apart the players are" hidden><div class="pick"><button type="button" data-km="10" aria-pressed="false" hidden>Across town</button><button type="button" data-km="714" aria-pressed="true" hidden>Sydney to Melbourne</button><button type="button" data-km="17000" aria-pressed="false" hidden>Sydney to London</button></div><figcaption data-say>714 km takes light 3.6 ms through glass. In one room, sound takes that long to go 1.2 m.</figcaption></figure>
+<p>No sound is sent. When you press a key, your browser sends the words <code>pressnote</code> and <code>C4</code>, and the other browser plays that note on its own piano.</p>
+<p>The browsers talk straight to each other, over WebRTC. My server only introduces them.</p>
+<p>The page also times a message there and back, halves it, and shows you the delay to each player. The figures here are for light in a straight cable, so the real trip takes longer.</p>
+<p>The drawing is slowed down 20 times. Tap its keys.</p>
+</section>
+<section id="keys" data-stop="keys" data-side="left">
+<h2>Bring your own keyboard</h2>
+<p>You can plug in a digital piano over MIDI, sustain pedal included, or use the computer's keys, a mouse or a touch screen. There are 88 notes and 128 instruments, among them a banjo, a helicopter and something called Goblins.</p>
+<p>The first version is from November 2020. These days it's TypeScript, with the notes drawn in PixiJS.</p>
+<p>You could also read a PDF score together. That's switched off for now, as of December 2026.</p>
+</section>
+<section id="play" data-stop="plate" data-side="right">
+<h2>Play one</h2>
+<p>Open it, then send the address of your room to somebody. When they open it they're in the room with you, and there's no account to make.</p>
+<p>Inside, it still calls itself PianoDuo, which was its first name.</p>
+<p class="go"><a href="https://pianoroom.live/">Play a duet at pianoroom.live</a></p>
+</section>
