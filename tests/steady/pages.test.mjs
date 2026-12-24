@@ -24,3 +24,14 @@ test("old app links reach the tool they named", () => {
 test("the generator leaves /steady/ alone: it is written in site-scroll", () => {
   assert.doesNotMatch(readFileSync("tools/build-steady-pages.mjs", "utf8"), /path: '\/steady\/',/);
 });
+
+test("each tool page says at the bottom what is counted, and the app's policy covers only the app", () => {
+  for (const p of ["metronome", "tap-tempo", "tuner", "polyrhythm", "polyrhythm/3-against-2"]) {
+    const h = read(`${p}/index.html`);
+    assert.match(h, /Your settings stay in this browser\. Cloudflare counts visits to this page/, p);
+    assert.match(h, /href="\/privacy\/">Website privacy</, p);
+    assert.doesNotMatch(h, /no tracking|steady-privacy/, p);
+  }
+  assert.doesNotMatch(readFileSync("public/steady-privacy/index.html", "utf8"), /web tool|polyrhythm player/i);
+  assert.match(readFileSync("public/privacy/index.html", "utf8"), /Cloudflare also runs its own analytics/);
+});
