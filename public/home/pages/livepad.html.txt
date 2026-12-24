@@ -1,0 +1,68 @@
+<style>#page-livepad figure{margin:1.2em 0;max-width:480px}
+#page-livepad figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#page-livepad figcaption{color:var(--soft);font-style:italic;margin-top:.5em}#page-livepad [data-fig] figcaption{min-height:3em}
+#page-livepad .pick{margin:.6em 0 0}
+#page-livepad .ln{fill:none;stroke:#c3c9d4;stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+#page-livepad .hot{fill:none;stroke:#fff;stroke-width:1.4}#page-livepad svg .s{fill:var(--soft)}#page-livepad .copy{fill:#ffc152}
+#page-livepad ul{list-style:none;padding:0}#page-livepad li{margin:0 0 .7em}#page-livepad li>a:first-child{font-style:italic}
+#page-livepad .shots{display:flex;gap:14px;max-width:none}#page-livepad .shots>span{flex:1 1 0;min-width:0}#page-livepad .shots img{display:block;width:100%;height:auto;border:1px solid #2a2f3a;margin-bottom:.4em}
+#page-livepad h3{font:inherit;font-style:italic;margin:1.2em 0 .2em}
+#page-livepad .hot{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:2 4}#page-livepad svg .s{fill:var(--soft)}#page-livepad svg.live{cursor:ew-resize}
+#page-livepad .bar{fill:none;stroke:#c3c9d4;stroke-opacity:.5;stroke-width:5}#page-livepad .bar.hi{stroke:#fff;stroke-opacity:1}#page-livepad .mark{stroke-width:2}#page-livepad .mark.hi{stroke:#fff;stroke-opacity:1;stroke-width:3}
+#page-livepad .shots.two>span{max-width:163px}#page-livepad .shots.one>span{max-width:270px}#page-livepad .shots.mixed{align-items:flex-end}#page-livepad .shots.mixed>span:first-child{flex-grow:2.6}</style>
+<section id="draw" data-stop="draw" data-side="right">
+<h2>Draw and talk</h2>
+<p>LivePad is an app I'm making for an Android phone and the computer beside it. You sketch something, say what it is, and pictures come while you're still drawing. It isn't out yet, as of December 2026.</p>
+<p>There's no Generate button. About three seconds after the pen lifts, the first option lands beside the page, and two more follow. Each new line starts another round.</p>
+<figure class="shots"><span><img src="/livepad/shots/lighthouse-1.webp" width="640" height="640" loading="lazy" alt="Painted lighthouse on dark rocks at dusk, its beams crossing the sky where the sketch has two lines"></span><span><img src="/livepad/shots/lighthouse-2.webp" width="640" height="640" loading="lazy" alt="A second version, with a red lamp roof and an orange sky, and the rocks low in the water"></span><span><img src="/livepad/shots/lighthouse-3.webp" width="640" height="640" loading="lazy" alt="A third version, the tower on a grassy cliff under a pink and grey sky"></span></figure>
+<p>Those three came from the sketch and the sentence on the pad here. You can draw on this pad too, with a finger, a pen or a mouse. It stays in your browser and makes no pictures.</p>
+<p>A bare smiley, with nothing said, came back as these.</p>
+<figure class="shots"><span><img src="/livepad/shots/smiley-sketch.webp" width="248" height="331" loading="lazy" alt="Pen sketch of a smiley: a circle, two eyes and a smile"></span><span><img src="/livepad/shots/smiley-1.webp" width="248" height="331" loading="lazy" alt="A shiny yellow smiley ball on a beach"></span><span><img src="/livepad/shots/smiley-2.webp" width="248" height="331" loading="lazy" alt="A glowing smiley moon over a city at night"></span><span><img src="/livepad/shots/smiley-3.webp" width="248" height="331" loading="lazy" alt="A yellow ceramic plate with a smiley face on a kitchen table"></span></figure>
+</section>
+<section id="words" data-stop="words" data-side="left">
+<h2>Which line did you mean?</h2>
+<p>The microphone listens while you draw. LivePad matches your words to your lines by when they happened, so you can say "this" and it knows which one.</p>
+<figure data-fig="when"><!--fig:when--><svg viewBox="0 0 440 344" role="img" aria-label="A stick figure, and a line of time under it. The mouth was drawn first and an arm a few seconds later. The words 'this should be longer' came just after the arm, so they belong to the arm."><circle class="ln" cx="220" cy="44" r="30"/><circle class="ln" cx="210" cy="38" r="1.6"/><circle class="ln" cx="230" cy="38" r="1.6"/><polyline class="ln" points="220,74 220,134 198,178"/><polyline class="ln" points="220,134 242,178"/><polyline class="ln" points="220,100 194,96 166,106"/><polyline class="ln mark m0" points="207,52 209.6,54.5 212.2,56.5 214.8,57.9 217.4,58.7 220,59 222.6,58.7 225.2,57.9 227.8,56.5 230.4,54.5 233,52"/><polyline class="ln mark m1 hi" points="220,100 264.2,98.8 311.8,81.4"/><text class="s" x="12" y="230">pen</text><text class="s" x="12" y="292">voice</text><polyline class="ln faint dash" points="66,226 424,226"/><polyline class="ln faint dash" points="66,288 424,288"/><polyline class="bar b0" points="101.8,226 131.6,226"/><text class="s" x="116.7" y="214" text-anchor="middle">mouth</text><polyline class="bar b1 hi" points="215.2,226 251,226"/><text class="s" x="233.1" y="214" text-anchor="middle">arm</text><polyline class="hot thread" points="279.3,268 278.4,265.2 275.9,262.3 272.1,259.5 267.3,256.7 261.9,253.8 256.2,251 250.5,248.2 245.1,245.3 240.3,242.5 236.5,239.7 234,236.8 233.1,234"/><polyline class="bar voice hi" points="256.9,288 301.7,288"/><text class="said" x="279.3" y="312" text-anchor="middle">"this should be longer"</text><text class="s" x="66" y="338">0 s</text><text class="s" x="424" y="338" text-anchor="end">12 s</text></svg><!--/fig--><figcaption data-say>Said just after the arm, so it goes with the arm.</figcaption></figure>
+<p>Move along the drawing to say it earlier or later. Words can start up to a second before the pen comes down, or four seconds after it lifts. I made up the times here, but the rule is the app's.</p>
+<p>The line gives the size, the place and the angle, and the words say the rest. If it hears a word wrong you can fix it in the transcript.</p>
+<figure class="shots"><span><img src="/livepad/shots/grin-0.webp" width="283" height="378" loading="lazy" alt="Stick figure with a red line for a mouth"></span><span><img src="/livepad/shots/grin-1.webp" width="283" height="378" loading="lazy" alt="Pencil figure with a wide grin full of teeth"></span><span><img src="/livepad/shots/arm-0.webp" width="283" height="378" loading="lazy" alt="The same figure with a red line that makes one arm longer"></span><span><img src="/livepad/shots/arm-1.webp" width="283" height="378" loading="lazy" alt="The pencil figure, now with long arms and hands"></span></figure>
+<p>"A big toothy grin", then "this should be much longer".</p>
+</section>
+<section id="pick" data-stop="pick" data-side="right">
+<h2>Pick one and draw on it</h2>
+<p>Tap an option and it slides under your drawing. Now the picture is the page. Draw a cat by the robot's leg and the next options have a cat by the robot's leg.</p>
+<figure class="shots two"><span><img src="/livepad/shots/robot-cat-ink.webp" width="248" height="331" loading="lazy" alt="Picture of a cardboard robot in a workshop, with a rough cat drawn over it in pen at the lower left"></span><span><img src="/livepad/shots/robot-cat.webp" width="248" height="331" loading="lazy" alt="The same robot and workshop, now with a black cat sitting where the pen cat was"></span></figure>
+<p>Refine makes a sharper, larger version of the one you like.</p>
+<h3>Change one part</h3>
+<p>Examine is a pen for pointing. Circle a part, say what should change, and only that part is painted again. This figure had "make it night time with a full moon over a flat red plain", then a circle around the face and "make the eyes glow red".</p>
+<figure class="shots"><span><img src="/livepad/shots/moon-0.webp" width="283" height="378" loading="lazy" alt="The sketch of the figure, with no new lines"></span><span><img src="/livepad/shots/moon-1.webp" width="283" height="378" loading="lazy" alt="The figure at night on a red plain in front of a full moon, with no eyes"></span><span><img src="/livepad/shots/eyes-1.webp" width="283" height="378" loading="lazy" alt="The same picture, the figure now with two glowing red eyes"></span></figure>
+</section>
+<section id="pair" data-stop="pair" data-side="left">
+<h2>One page, two screens</h2>
+<p>The phone is the pad and the computer does the work. Scan a QR code or type six digits to pair them, and a line drawn on one shows on the other as it's drawn. Without a computer the phone still draws and keeps its pages.</p>
+<figure class="shots mixed"><span><img src="/livepad/shots/app-gallery-dark.webp" width="1600" height="1000" loading="lazy" alt="LivePad in a browser on a computer, with the lighthouse sketch on the page and the gallery open on the right"></span><span><img src="/livepad/shots/pair-dark.webp" width="540" height="885" loading="lazy" alt="The phone's Pair a computer screen with two large buttons, Scan code and Enter code"></span></figure>
+<p>A design has as many pages as you like, each with the words said on it. They're kept in a gallery you can search, and a deleted one waits in the trash for 30 days.</p>
+<p>On a Mac the page can pop out into a small window that stays on top of other apps. Turn its paper see-through and you can trace what's behind it.</p>
+<figure class="shots one"><span><img src="/livepad/shots/app-popout-dark.webp" width="920" height="1120" loading="lazy" alt="The popped out page, with the lighthouse sketch under a small bar with pen, colour, options and Send"></span></figure>
+</section>
+<section id="code" data-stop="code" data-side="right">
+<h2>Send it to Claude Code</h2>
+<p>Some changes belong in a project, like a web page, a 3D model or a game. Claude Code can put a picture of the work on your page. Draw on it, say what's wrong and tap Send.</p>
+<p>It gets the picture with your marks numbered, a clean copy, and what you said about each mark. Then it makes the change, and it can put the new version on your next page. I used it while making this website.</p>
+<figure class="shots one"><span><img src="/livepad/shots/what-goes-along.webp" width="732" height="883" loading="lazy" alt="Close-up of a grinning face with a hat drawn on it in pen, the hat boxed and numbered, and a dashed circle around the face"></span></figure>
+<p>This is what one test sent. The hat is mark 1, and the dashed circle is an Examine.</p>
+</section>
+<section id="now" data-stop="now" data-side="left">
+<h2>Where it's up to</h2>
+<p>It can't spell. Lettering in its pictures comes out as grey bars or nonsense.</p>
+<p>Pictures need the internet, because your drawing and words go to online AI services that read them and paint. Drawing works without it. After a break the first picture can take over half a minute, while the machine that paints starts up.</p>
+<p>A finger is enough. A phone with a pen is better.</p>
+<h3 id="coming">Coming</h3>
+<p>Sliders that suit the drawing. For a house, one runs from eerie to cosy. Another sets how far the pictures may stray from your lines.</p>
+<figure class="shots"><span><img src="/livepad/shots/house-sketch.webp" width="213" height="285" loading="lazy" alt="Pen sketch of a house with a chimney, two windows and a door"></span><span><img src="/livepad/shots/house-eerie.webp" width="213" height="285" loading="lazy" alt="Near eerie: a crooked abandoned wooden house under dark clouds"></span><span><img src="/livepad/shots/house-mid.webp" width="213" height="285" loading="lazy" alt="In the middle: a brick house with a flower garden in evening light"></span><span><img src="/livepad/shots/house-cosy.webp" width="213" height="285" loading="lazy" alt="Near cosy: a small snowy cottage with lit windows and a smoking chimney"></span></figure>
+<p>Also your own photos under the ink, ink in layers, the whole gallery on the phone with the computer off, and a new pop out with a frosted edge.</p>
+<h3 id="friends">Trying it</h3>
+<p>There's a private test for friends, on Android and Mac. <a href="/livepad/download/">The test page</a> asks for a password, which you get from me at <a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a>.</p>
+<p>Every picture on this page was made by LivePad in its own tests, from sketches and words fed in by a script.</p>
+<p><a href="/privacy/">Website privacy</a></p>
+</section>
