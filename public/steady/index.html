@@ -2,21 +2,21 @@
 <html lang="en" data-assets="/home/assets/">
 <head>
 <meta charset="utf-8">
-<title>Steady: free online metronome, tuner and tap tempo, plus the app</title>
-<meta name="description" content="A free online metronome, tap tempo, tuner and polyrhythm player, plus the Steady app for iPhone and Android, which keeps playing with the screen off. No ads.">
+<title>Steady: metronome and tuner app for iPhone and Android</title>
+<meta name="description" content="A free metronome and tuner for iPhone, iPad and Android that keeps playing with the screen off and remembers what you practised. No ads.">
 <link rel="canonical" href="https://danielodea.com/steady/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#07080c">
-<meta property="og:type" content="website"><meta property="og:site_name" content="danielodea.com"><meta property="og:url" content="https://danielodea.com/steady/"><meta property="og:title" content="Steady: free online metronome, tuner and tap tempo, plus the app"><meta property="og:description" content="A free online metronome, tap tempo, tuner and polyrhythm player, plus the Steady app for iPhone and Android, which keeps playing with the screen off. No ads."><meta property="og:image" content="https://danielodea.com/home/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="danielodea.com"><meta property="og:url" content="https://danielodea.com/steady/"><meta property="og:title" content="Steady: metronome and tuner app for iPhone and Android"><meta property="og:description" content="A free metronome and tuner for iPhone, iPad and Android that keeps playing with the screen off and remembers what you practised. No ads."><meta property="og:image" content="https://danielodea.com/home/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/home/assets/fonts/xanh-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/home/assets/fonts/xanh-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/home/assets/dots/first.bin" as="fetch" crossorigin>
-<link rel="modulepreload" href="/home/js/main-ygk8pr3z.js">
-<link rel="modulepreload" href="/home/js/main-wgtm84pz.js">
-<link rel="modulepreload" href="/home/js/main-ty3j429j.js">
-<link rel="modulepreload" href="/home/js/main-a36j2a7c.js">
+<link rel="modulepreload" href="/home/js/main-hbb98rj3.js">
+<link rel="modulepreload" href="/home/js/main-jsebtbfa.js">
+<link rel="modulepreload" href="/home/js/main-161pkk3p.js">
+<link rel="modulepreload" href="/home/js/main-m0f8ers7.js">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/home/css/style-8jamwawc.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Steady: Metronome & Tuner","url":"https://danielodea.com/steady/","description":"A metronome and chromatic tuner for iPhone, iPad and Android that keeps playing with the screen off, plus a free online metronome, tap tempo, tuner and polyrhythm player. No ads.","applicationCategory":"MusicApplication","operatingSystem":"Android, iOS 15 or later, web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD","description":"Free, with an optional one-time Steady Pro upgrade. No subscription, no ads."},"installUrl":["https://apps.apple.com/app/id6808475583","https://play.google.com/store/apps/details?id=com.danielodea.steady"],"sameAs":["https://apps.apple.com/app/id6808475583","https://play.google.com/store/apps/details?id=com.danielodea.steady"],"featureList":["Metronome","Tap tempo","Chromatic tuner","Polyrhythms","Practice history","Ableton Link"],"author":{"@type":"Person","name":"Daniel O'Dea","url":"https://danielodea.com/"},"image":"https://danielodea.com/apps/steady.webp"}</script>
+<link rel="stylesheet" href="/home/css/style-202abjrm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Steady: Metronome & Tuner","url":"https://danielodea.com/steady/","description":"A metronome and chromatic tuner for iPhone, iPad and Android that keeps playing with the screen off. No ads.","applicationCategory":"MusicApplication","operatingSystem":"Android, iOS 15 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD","description":"Free, with an optional one-time Steady Pro upgrade. No subscription, no ads."},"installUrl":["https://apps.apple.com/app/id6808475583","https://play.google.com/store/apps/details?id=com.danielodea.steady"],"sameAs":["https://apps.apple.com/app/id6808475583","https://play.google.com/store/apps/details?id=com.danielodea.steady"],"featureList":["Metronome","Tap tempo","Chromatic tuner","Polyrhythms","Practice history","Ableton Link"],"author":{"@type":"Person","name":"Daniel O'Dea","url":"https://danielodea.com/"},"image":"https://danielodea.com/apps/steady.webp"}</script>
 </head>
 <body class="near page">
 <canvas id="sea" aria-hidden="true"></canvas>
@@ -32,8 +32,8 @@
 <button id="more" type="button" hidden></button>
 <section id="close" role="main" aria-labelledby="close-name" style="--in:1">
 <div class="view" id="close-view"></div>
-<div class="words"><h1 id="close-name" tabindex="-1">Steady</h1><p id="close-when">Out on iPhone and Android - as of December 2026</p><p id="close-text">A metronome and tuner for iPhone and Android, with no ads. Drag the weight to change the tempo.</p><p id="close-links" class="doors"><a href="https://apps.apple.com/app/id6808475583">App Store</a><a href="https://play.google.com/store/apps/details?id=com.danielodea.steady">Google Play</a></p></div>
-<a id="down" href="#metronome">Free online metronome <span aria-hidden="true">&darr;</span></a>
+<div class="words"><h1 id="close-name" tabindex="-1">Steady</h1><p id="close-when">Out on iPhone and Android - as of December 2026</p><p id="close-text">A metronome and tuner for iPhone and Android, with no ads. Drag the weight to change the tempo.</p><p id="close-links" class="doors"><a class="badge" href="https://apps.apple.com/app/id6808475583"><img src="/home/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.danielodea.steady"><img src="/home/assets/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a><a href="/steady/metronome/">Or try the metronome in your browser</a></p></div>
+<a id="down" href="#time">How it works <span aria-hidden="true">&darr;</span></a>
 <nav id="along" aria-label="On this page" hidden></nav>
 <p class="turn"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="shut" type="button">Back to all</button></p>
 <div id="page" data-id="steady"><div id="page-steady"><style>#page-steady figure{margin:1.2em 0;max-width:480px}
@@ -46,36 +46,7 @@
 #page-steady .answer{transition:opacity .15s}#page-steady .answer.wait{opacity:.35}#page-steady svg.live{cursor:ew-resize}
 #page-steady ul{list-style:none;padding:0}#page-steady li{margin:0 0 .7em}#page-steady li>a:first-child{font-style:italic}
 #page-steady .shots{display:flex;gap:14px;max-width:none}#page-steady .shots>span{flex:1 1 0;min-width:0}#page-steady .shots img{display:block;width:100%;height:auto;border:1px solid #2a2f3a;margin-bottom:.4em}
-#page-steady h3{font:inherit;font-style:italic;margin:1.2em 0 .2em}
-#page-steady fieldset{border:1px solid #2a2f3a;margin:0 0 1em;padding:18px 18px 12px;max-width:480px;background:rgb(7 8 12/.6)}#page-steady legend{position:absolute;clip-path:inset(50%)}
-#page-steady .row{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}#page-steady .row button{border-color:transparent;background:none;padding:0;min-width:0;font-size:24px;color:var(--soft)}#page-steady .row .accent{color:var(--ink)}#page-steady .row button:hover{border-color:#596070;background:none;color:var(--ink)}#page-steady .row .beating{background:#ffc152;color:var(--void)}
-#page-steady .tempo{display:flex;align-items:center;gap:14px;margin:10px 0 4px}#page-steady .tempo button{width:48px;font-size:22px;padding:0}#page-steady .tempo span{flex:1;line-height:1.3;color:var(--soft)}
-#page-steady .tempo input{font:inherit;font-size:56px;line-height:1;width:3.4ch;box-sizing:content-box;padding:0;border:0;border-bottom:1px solid #596070;border-radius:0;background:none;color:var(--ink);text-align:center;font-variant-ligatures:none}#page-steady .tempo input:focus{outline:none;border-bottom-color:#fff}
-#page-steady [type=range]{display:block;width:100%;height:44px;margin:0;accent-color:#ffc152;cursor:pointer;touch-action:pan-y}
-#page-steady .go{display:flex;gap:10px}#page-steady .go button{flex:1;min-height:56px;font-size:20px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#page-steady .go [data-m=start]{background:var(--ink);color:var(--void)}#page-steady .go [data-m=start]:hover{background:#fff}
-#page-steady .meter{display:flex;flex-wrap:wrap;gap:4px 2.5ch;margin:12px 0 0}#page-steady select{font:inherit;min-height:44px;padding:0 .6ch;border:1px solid #596070;border-radius:0;background:var(--void);color:var(--ink)}
-#page-steady [data-m=hint]{margin:.7em 0 0;color:var(--soft);font-style:italic}#page-steady select:focus-visible,#page-steady [type=range]:focus-visible{outline:1px solid var(--ink);outline-offset:3px}</style>
-<section id="metronome" data-stop="online" data-side="right">
-<h2>Free online metronome</h2>
-<div data-tool="metronome"><fieldset disabled><legend>Metronome</legend>
-<div class="row" data-m="row" role="group" aria-label="Beats in the bar. Press one to make it loud, normal or silent"><button type="button" class="accent" aria-label="Beat 1: loud">O</button><button type="button" class="normal" aria-label="Beat 2: normal">o</button><button type="button" class="normal" aria-label="Beat 3: normal">o</button><button type="button" class="normal" aria-label="Beat 4: normal">o</button></div>
-<div class="tempo"><button type="button" data-m="less" aria-label="One beat a minute slower">-</button><input type="text" inputmode="numeric" maxlength="5" value="120" data-m="bpm" aria-label="Tempo, 20 to 300 beats a minute" autocomplete="off"><span>BPM<br><i data-m="name">Allegro</i></span><button type="button" data-m="more" aria-label="One beat a minute faster">+</button></div>
-<input type="range" min="20" max="300" step="1" value="120" data-m="range" aria-label="Tempo">
-<div class="go"><button type="button" data-m="start">Start</button><button type="button" data-m="tap">Tap tempo</button></div>
-<div class="meter"><label>Beats <select data-m="beats"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></label><label>Note <select data-m="unit"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option><option value="16">16</option></select></label><label>Clicks a beat <select data-m="each"><option value="1" selected>one</option><option value="2">two</option><option value="3">three</option><option value="4">four</option></select></label></div>
-<p data-m="hint" role="status">Tap along to a song and it takes the speed.</p>
-</fieldset></div>
-<noscript><p>The metronome needs JavaScript to make its sound.</p></noscript>
-<p>Press a beat to make it loud, normal or silent. On a keyboard, Space starts and stops it and T taps. It remembers your tempo in this browser.</p>
-<h3>More free tools</h3>
-<ul>
-<li id="tuner"><a href="/steady/tuner/">Online tuner</a><br>Play one note into the microphone. The sound is worked out in the browser, and none of it is recorded or sent anywhere.</li>
-<li id="tap"><a href="/steady/tap-tempo/">Tap tempo</a><br>A page with nothing but the tapping, to find the BPM of a recording.</li>
-<li id="polyrhythm"><a href="/steady/polyrhythm/">Polyrhythms</a><br>Hear <a href="/steady/polyrhythm/3-against-2/">3 against 2</a>, <a href="/steady/polyrhythm/4-against-3/">4 against 3</a>, <a href="/steady/polyrhythm/5-against-4/">5 against 4</a> or any two you pick.</li>
-<li><a href="/steady/metronome/">The metronome on a page of its own</a></li>
-</ul>
-<p>On a phone these stop when the screen locks. The app keeps playing.</p>
-</section>
+#page-steady h3{font:inherit;font-style:italic;margin:1.2em 0 .2em}</style>
 <section id="time" data-stop="time" data-side="left">
 <h2>Keeping time</h2>
 <p>On an old metronome the weight sets the speed. Slide it down the rod and it swings faster, from 40 beats a minute at the top of the scale to 208 at the bottom. Try it on this one, and the phone beside it will follow.</p>
@@ -106,14 +77,16 @@
 <p>Everything under "Keeping time", the tuner, tap tempo, practice history, four click sounds, the full-screen pendulum, and light and dark themes. It's in 35 languages and works offline.</p>
 <h3>Pro</h3>
 <p>Sequences and setlists. The practice trainer. Streaks, a daily goal and a breakdown for each piece. Historical temperaments in any key, and transposing instruments. Five more click sounds, a spoken count, and a studio for making your own click.</p>
+<h3>In the browser</h3>
+<p>There's also a <a id="metronome" href="/steady/metronome/">metronome</a>, a <a id="tuner" href="/steady/tuner/">tuner</a>, <a id="tap" href="/steady/tap-tempo/">tap tempo</a> and <a id="polyrhythm" href="/steady/polyrhythm/">polyrhythms</a> on this site. On a phone those stop when the screen locks. The app keeps playing.</p>
 <h3>Get it</h3>
-<p><a href="https://apps.apple.com/app/id6808475583">Steady on the App Store</a>, for iPhone and iPad with iOS 15 or later.<br><a href="https://play.google.com/store/apps/details?id=com.danielodea.steady">Steady on Google Play</a>, for Android.</p>
+<p>For iPhone and iPad with iOS 15 or later, and for Android.</p>
 <p>There's no tracking, and microphone sound stays on your device. If something is wrong, start with <a href="/steady-support/">Support</a>, or write to <a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a>.</p>
 <p><a href="/steady-privacy/">Privacy</a>, <a href="/steady-terms/">terms</a>, <a href="/steady-refunds/">refunds</a></p>
 </section>
-<footer class="on"><p class="doors"><a href="https://apps.apple.com/app/id6808475583">App Store</a><a href="https://play.google.com/store/apps/details?id=com.danielodea.steady">Google Play</a></p><p>Next: <a href="/pianoroom/">PianoRoom</a></p></footer></div></div>
+<footer class="on"><p class="doors"><a class="badge" href="https://apps.apple.com/app/id6808475583"><img src="/home/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.danielodea.steady"><img src="/home/assets/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a><a href="/steady/metronome/">Or try the metronome in your browser</a></p><p>Next: <a href="/pianoroom/">PianoRoom</a></p><p class="marks">App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</p></footer></div></div>
 </section>
-<script type="module" src="/home/js/main-ygk8pr3z.js"></script>
+<script type="module" src="/home/js/main-hbb98rj3.js"></script>
 <noscript><style>#sea,#stage,#close-view,.turn,#down,#along,#page section::before,body::before,body::after{display:none!important}body.page #who{display:flex;visibility:visible}body.page #close{display:block;padding:24px 18px}body.page #close>.words{height:auto;padding:0;max-width:64ch}#page{margin:0}#page section{min-height:0;padding:24px 0;margin:0!important;align-items:flex-start!important}#page section>*{width:auto;max-width:64ch}.on{min-height:0;padding:24px 0;align-items:flex-start}</style></noscript>
 </body>
 </html>
