@@ -30,7 +30,7 @@
 <h2>Driving and firing</h2>
 <p>Somebody has to shovel. A full fire burns out in under three minutes, so whoever goes to look out the back has to come forward again.</p>
 <p>Parts of the track have been torn up. Hit one too fast and the engine comes off the rails. Then you're outside with a jack, a spare rail and a sledgehammer, and every swing can be heard.</p>
-<figure><img src="/down-the-line/shots/cab.jpg" alt="Inside the cab at night, with the gauges lit and the firebox glowing" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The cab at night: the gauges and the firebox.</figcaption></figure>
+<figure><img src="/down-the-line/shots/cab-2.jpg" alt="Inside the cab at night, with the gauges lit and the firebox glowing" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The cab at night: the gauges and the firebox.</figcaption></figure>
 </section>
 
 <section id="orders" data-stop="orders" data-side="left">
@@ -67,7 +67,7 @@
 <section id="further-down" data-stop="ice" data-side="left">
 <h2>Further down</h2>
 <p>Something lives at the bottom. I'm not going to say what it is, or how you get back up.</p>
-<figure><img src="/down-the-line/shots/chalk.jpg" alt="A doorway drawn in chalk, standing open across the rails" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A doorway drawn in chalk, open across the rails.</figcaption></figure>
+<figure><img src="/down-the-line/shots/chalk-2.jpg" alt="A doorway drawn in chalk at night, its edge alight, open across the rails" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A doorway drawn in chalk, open across the rails.</figcaption></figure>
 </section>
 
 <section id="builds" data-stop="bottom" data-side="wide">
