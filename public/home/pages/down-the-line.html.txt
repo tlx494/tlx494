@@ -52,25 +52,19 @@
 <figure><img src="/down-the-line/shots/chainman.jpg" alt="A giant beside the line at night with a lamp for a head, the train standing behind a wire fence" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A Chainman, and the train behind the fence.</figcaption></figure>
 </section>
 
-<section id="crew" data-stop="crew" data-side="left">
-<h2>Alone, or with friends</h2>
-<p>No job needs a second person, so you can play all of it alone. With friends, one of you hosts and reads out a four-letter code.</p>
-<p>You hear each other the way you would on a train: clearly in the same carriage, faintly from the next. The things outside hear the shouting too.</p>
-</section>
-
-<section id="well" data-stop="well" data-side="right">
+<section id="well" data-stop="well" data-side="left">
 <h2>The well</h2>
 <p>A few steps past the end of one platform there's an old stone well with its lid thrown off. Somebody has nailed a painted tin plate up beside it:</p>
 <blockquote><p>Clancy went down for water. Don't answer him.</p></blockquote>
 </section>
 
-<section id="branch" data-stop="branch" data-side="left">
+<section id="branch" data-stop="branch" data-side="right">
 <h2>The other line</h2>
 <p>Partway along, the track splits. One way is the main line. The other goes down.</p>
 <p>Nobody has to take it. The company pays a crew that has been to the bottom and come back.</p>
 </section>
 
-<section id="further-down" data-stop="ice" data-side="right">
+<section id="further-down" data-stop="ice" data-side="left">
 <h2>Further down</h2>
 <p>Something lives at the bottom. I'm not going to say what it is, or how you get back up.</p>
 <figure><img src="/down-the-line/shots/chalk.jpg" alt="A doorway drawn in chalk, standing open across the rails" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A doorway drawn in chalk, open across the rails.</figcaption></figure>
@@ -79,6 +73,7 @@
 <section id="builds" data-stop="bottom" data-side="wide">
 <h2>Download beta</h2>
 <p>These are early builds for friends, for Mac and Windows. Expect things to break.</p>
+<p>No job needs a second person, so you can play alone. With friends, one of you hosts and reads out a four-letter code. You hear each other the way you would on a train: clearly in the same carriage, faintly from the next.</p>
 <div data-live="/down-the-line/live"><!--live--><p class="without"><a href="/down-the-line/#builds">Open the downloads</a></p></div>
 <p class="small"><a href="/privacy/">Privacy</a></p>
 </section>
