@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-assets="/home/assets/">
+<head>
+<meta charset="utf-8">
+<title>Scribe: dictation for Claude Code on a Mac - Daniel O'Dea</title>
+<meta name="description" content="A menu bar app for the Mac. You talk, the words appear in a transcript, and each part of what you said goes to the Claude Code session that owns that work. In beta.">
+<link rel="canonical" href="https://danielodea.com/scribe/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="website"><meta property="og:site_name" content="danielodea.com"><meta property="og:url" content="https://danielodea.com/scribe/"><meta property="og:title" content="Scribe: dictation for Claude Code on a Mac - Daniel O'Dea"><meta property="og:description" content="A menu bar app for the Mac. You talk, the words appear in a transcript, and each part of what you said goes to the Claude Code session that owns that work. In beta."><meta property="og:image" content="https://danielodea.com/home/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/home/assets/fonts/xanh-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/home/assets/fonts/xanh-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/assets/dots/first.bin" as="fetch" crossorigin>
+<link rel="modulepreload" href="/home/js/main-4knt2019.js">
+<link rel="modulepreload" href="/home/js/main-pchhzf79.js">
+<link rel="modulepreload" href="/home/js/main-krd9h7t2.js">
+<link rel="modulepreload" href="/home/js/main-be74y37a.js">
+<script defer src="/visit/v.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d,m){try{m=localStorage.getItem("mode")}catch(e){}d.dataset.mode=/^(light|pord|dark)$/.test(m)?m:matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"})(document.documentElement)</script>
+<link rel="stylesheet" href="/home/css/style-nvb0vte2.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Scribe","url":"https://danielodea.com/scribe/","description":"A menu bar app for the Mac. You talk, the words appear in a transcript, and each part of what you said goes to the Claude Code session that owns that work. In beta.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 14 or later","inLanguage":"en","author":{"@type":"Person","name":"Daniel O'Dea","url":"https://danielodea.com/"}}</script>
+</head>
+<body class="near page">
+<div class="sheet"><canvas id="sea" aria-hidden="true"></canvas></div>
+<div class="sheet"><canvas id="stage" aria-hidden="true"></canvas></div>
+<a id="skip" href="#close-name">Skip to the project</a>
+<div class="sheet" id="side"><div>
+<header id="who">
+<div class="me"><a id="home" href="/">Daniel O'Dea</a></div>
+<p>I love making software, electronics and classical music, including my own compositions. I'm currently obsessed with the creative possibilities of AI.</p>
+<nav id="contents" aria-label="Projects"><div><h3>Games</h3><a href="/down-the-line/"><i aria-hidden="true">o o</i>Down the Line</a><a href="/just-fits/"><i aria-hidden="true">[ ]</i>Just Fits</a><a href="/fourspell/"><i aria-hidden="true">[F]</i>Fourspell</a></div><div><h3>Music</h3><a href="/steady/"><i aria-hidden="true"> | </i>Steady</a><a href="/pianoroom/"><i aria-hidden="true">|#|</i>PianoRoom</a><a href="/compositions/"><i aria-hidden="true">@| </i>Compositions</a></div><div><h3>Apps</h3><a href="/reclaim-disk-space/"><i aria-hidden="true">(|)</i>Reclaim Disk Space</a><a href="/byoself/"><i aria-hidden="true">{i}</i>BYOself</a><a href="/livepad/"><i aria-hidden="true">__/</i>LivePad</a><a href="/scribe/"><i aria-hidden="true">o~o</i>Scribe</a></div><div><h3>Electronics</h3><a href="/plant-waterer/"><i aria-hidden="true">\|/</i>Plant waterer</a><a href="/led-net-and-hypercube/"><i aria-hidden="true">*+*</i>LED net and hypercube</a></div><div><h3>Talks</h3><a href="/talks/"><i aria-hidden="true">(((</i>SREcon talks</a></div></nav>
+<div id="hello"><dl><dt>Personal</dt><dd><a href="mailto:danielodea10@gmail.com">danielodea10@gmail.com</a></dd><dt>Publisher</dt><dd><a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a></dd></dl><p><a href="https://www.linkedin.com/in/daniel-odea">LinkedIn</a><a href="/privacy/">Privacy</a></p></div>
+</header>
+<fieldset id="mode" hidden><legend>Colours</legend><div><input type="radio" name="mode" value="light" aria-label="Light"><input type="radio" name="mode" value="pord" aria-label="Pord"><input type="radio" name="mode" value="dark" aria-label="Dark"><b></b></div><output aria-hidden="true"></output></fieldset>
+</div></div>
+<main id="float"></main>
+<button id="more" type="button" hidden></button>
+<section id="close" role="main" aria-labelledby="close-name" style="--in:1">
+<div class="view" id="close-view"></div>
+<div class="words"><h1 id="close-name" tabindex="-1">Scribe</h1><p id="close-when">In beta - as of December 2026</p><p id="close-text">I talk, and the words appear on my Mac. When I send them, each part goes to the Claude Code session that is working on it.</p><p id="close-play" hidden><button type="button" data-play></button></p><p id="close-links" class="doors"></p></div>
+<a id="down" href="#talk">How it works <span aria-hidden="true">&darr;</span></a>
+<nav id="along" aria-label="On this page" hidden></nav>
+<p class="turn"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="shut" type="button">Back to all</button></p>
+<div id="page" data-id="scribe"><div id="page-scribe"><style>#page-scribe figure{margin:1.2em 0;max-width:560px}
+#page-scribe figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#page-scribe figcaption{color:var(--soft);font-style:italic;margin-top:.6em}#page-scribe [data-fig=split] figcaption{min-height:3em}
+#page-scribe .pick{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0 0}#page-scribe .pick [hidden]{display:none}
+#page-scribe .ln{fill:none;stroke:var(--trace);stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}#page-scribe .ln.faint{stroke-opacity:.4}#page-scribe .ln.dash{stroke-dasharray:2 5}#page-scribe .ln.hi{stroke:var(--bright);stroke-opacity:1;stroke-width:1.8}#page-scribe .ln.under{stroke-opacity:.18}
+#page-scribe .on{fill:var(--bright)}#page-scribe .off{fill:none}#page-scribe svg .s{fill:var(--soft)}#page-scribe .it{font-style:italic}#page-scribe .run{fill:var(--bright)}#page-scribe .big{font-size:22px;font-style:italic}
+#page-scribe .pad{fill:var(--bright);fill-opacity:0}#page-scribe .live .part{cursor:grab}#page-scribe .live .part:hover .pad,#page-scribe .part:focus-visible .pad{fill-opacity:.09}#page-scribe .part{outline:none}#page-scribe .part:focus-visible .pad{stroke:var(--ink);stroke-width:1}
+/* the pen in the app is red, so it is red here in every mode */
+#page-scribe .red{fill:none;stroke:crimson;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}#page-scribe [data-fig=pen] .live{cursor:crosshair}
+#page-scribe .app{display:flex;gap:18px;align-items:center}#page-scribe .icon{flex:none;display:block;width:72px;height:72px;border-radius:16px}
+#page-scribe form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35em 8px;max-width:560px;margin:1.2em 0}#page-scribe label{grid-column:1/-1;color:var(--soft);font-style:italic}
+#page-scribe input{font:inherit;width:100%;box-sizing:border-box;min-height:44px;padding:8px 1ch;color:var(--ink);background:rgb(var(--v)/.8);border:1px solid var(--line);border-radius:0}#page-scribe input:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+#page-scribe form button{background:var(--ink);color:var(--void)}#page-scribe form button:hover{background:var(--bright)}
+#page-scribe h3{font:inherit;font-style:italic;margin:1.4em 0 .3em}#page-scribe ul{padding:0 0 0 2ch;margin:0;list-style:"- "}#page-scribe li{margin:0 0 .5em}
+@media(max-width:420px){#page-scribe form{grid-template-columns:minmax(0,1fr)}#page-scribe figure svg{font-size:15px}}</style>
+<section id="talk" data-stop="talk" data-side="right">
+<h2>Talk into a transcript</h2>
+<p>Scribe is a menu bar app I made for myself, to give work to Claude Code by voice. Press the dictation key and talk. The words appear as you say them, and you can edit them.</p>
+<p>Double tap the key or press Send, and what you've said since the last send goes to the Claude Code sessions open on your Mac.</p>
+<p>It can send by itself too. That's off until you turn it on.</p>
+</section>
+<section id="split" data-stop="split" data-side="left">
+<h2>One take, several agents</h2>
+<p>Scribe splits what you said by topic. Each part goes to the session that owns that work, in your exact words. What belongs to nobody is kept as a note.</p>
+<figure data-fig="split"><!--fig:split--><svg viewBox="0 0 440 262" role="img" aria-label="Four parts of one take on the left, and a cord from each to its line on the right: Snail race, Moon bakery, Duck hotel, and Notes for the part that belongs to nobody."><circle class="ln" cx="309" cy="34" r="8"/><circle class="on" cx="309" cy="34" r="3"/><text class="t" x="326" y="39">Snail race</text><circle class="ln" cx="309" cy="96" r="8"/><circle class="on" cx="309" cy="96" r="3"/><text class="t" x="326" y="101">Moon bakery</text><circle class="ln" cx="309" cy="158" r="8"/><circle class="on" cx="309" cy="158" r="3"/><text class="t" x="326" y="163">Duck hotel</text><polyline class="ln" points="302,208 400,208 400,233 302,233 302,208"/><text class="t it" x="318" y="225">Notes</text><polyline class="ln cord" points="176,34 182.9,39.5 189.8,44.3 196.7,48.4 203.6,52 210.4,54.9 217.3,57.1 224.2,58.7 231.1,59.7 238,60 244.9,59.7 251.8,58.7 258.7,57.1 265.6,54.9 272.4,52 279.3,48.4 286.2,44.3 293.1,39.5 300,34"/><g class="part" data-i="0"><rect class="pad" x="-6" y="7" width="190" height="54"/><text class="t" x="0" y="30">The snails set off</text><text class="t" x="0" y="48">before the whistle.</text><circle class="on" cx="176" cy="34" r="3.4"/></g><polyline class="ln cord" points="176,96 182.9,101.5 189.8,106.3 196.7,110.4 203.6,114 210.4,116.9 217.3,119.1 224.2,120.7 231.1,121.7 238,122 244.9,121.7 251.8,120.7 258.7,119.1 265.6,116.9 272.4,114 279.3,110.4 286.2,106.3 293.1,101.5 300,96"/><g class="part" data-i="1"><rect class="pad" x="-6" y="69" width="190" height="54"/><text class="t" x="0" y="92">The bakery sign is</text><text class="t" x="0" y="110">upside down.</text><circle class="on" cx="176" cy="96" r="3.4"/></g><polyline class="ln cord" points="176,158 182.9,163.5 189.8,168.3 196.7,172.4 203.6,176 210.4,178.9 217.3,181.1 224.2,182.7 231.1,183.7 238,184 244.9,183.7 251.8,182.7 258.7,181.1 265.6,178.9 272.4,176 279.3,172.4 286.2,168.3 293.1,163.5 300,158"/><g class="part" data-i="2"><rect class="pad" x="-6" y="131" width="190" height="54"/><text class="t" x="0" y="154">Ducks want bread</text><text class="t" x="0" y="172">at check-in.</text><circle class="on" cx="176" cy="158" r="3.4"/></g><polyline class="ln cord dash" points="176,220 182.9,225.5 189.8,230.3 196.7,234.4 203.6,238 210.4,240.9 217.3,243.1 224.2,244.7 231.1,245.7 238,246 244.9,245.7 251.8,244.7 258.7,243.1 265.6,240.9 272.4,238 279.3,234.4 286.2,230.3 293.1,225.5 300,220"/><g class="part" data-i="3"><rect class="pad" x="-6" y="193" width="190" height="54"/><text class="t" x="0" y="225">Buy string.</text><circle class="on" cx="176" cy="220" r="3.4"/></g></svg><!--/fig--><figcaption data-say>A made-up take. Three parts have an agent and the last is a note.</figcaption><div class="pick"><button type="button" hidden>Another take</button></div></figure>
+<p>You can also choose the agent yourself, for a whole transcript or just the words you select.</p>
+<p>Notes are plain text files in Documents/Scribe.</p>
+</section>
+<section id="shots" data-stop="shots" data-side="right">
+<h2>Screenshots and a red pen</h2>
+<p>The Spotlight key puts a screenshot in the transcript. Hold it down and the screen freezes, so you can draw on it in red.</p>
+<figure data-fig="pen"><!--fig:pen--><svg viewBox="0 0 440 214" role="img" aria-label="A made-up web page for a duck hotel. Its button says 'Book a pnod', and the wrong word has a red ring round it."><polyline class="ln" points="20,8 420,8 420,206 20,206 20,8"/><polyline class="ln faint" points="20,32 420,32"/><circle class="ln" cx="34" cy="20" r="3.5"/><circle class="ln" cx="48" cy="20" r="3.5"/><circle class="ln" cx="62" cy="20" r="3.5"/><text class="t big" x="220" y="72" text-anchor="middle">Duck hotel</text><text class="s" x="220" y="100" text-anchor="middle">Rooms from three crusts a night</text><polyline class="ln" points="150,128 290,128 290,176 150,176 150,128"/><text class="t" x="220" y="157" text-anchor="middle">Book a pnod</text><path class="red first" d="M262 142Q249 137 241.5 138Q234 139 229 143.5Q224 148 225 154Q226 160 232.5 163.5Q239 167 247.5 166Q256 165 261.5 160.5Q267 156 266 150Q265 144 259 140Q253 136 245.5 135.5L238 135"/></svg><!--/fig--><figcaption data-say>A made-up page with a mistake on it.</figcaption><div class="pick"><button type="button" hidden>Wipe it clean</button></div></figure>
+</section>
+<section id="leaves" data-stop="leaves" data-side="left">
+<h2>What leaves the Mac</h2>
+<p>While the microphone is open, the sound goes to Deepgram, which turns it into words.</p>
+<p>The words, and any screenshots with them, go to Claude when you send them. After you stop talking, Scribe also has Claude update your notes, on your own Claude plan.</p>
+<p>Transcripts and notes are saved on your Mac. I don't get a copy, and the app has no analytics.</p>
+</section>
+<section id="get" data-stop="get" data-side="right">
+<h2>Download the beta</h2>
+<p class="app"><img class="icon" src="/home/assets/scribe/icon.svg" width="72" height="72" alt="Scribe icon"><span>The download isn't up yet. It will be here, behind a password that comes from me.</span></p>
+<!-- until the file is up, see tools/scribe-gate/publish.sh. Then the line above is: The password comes from me, at <a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a>. The download is about 6&nbsp;MB. And in projects.js: links: [["Download beta", own + "/scribe/#get"]]
+<form id="scribe-get" method="post" action="/scribe/download"><label for="scribe-word">Beta password</label><input id="scribe-word" name="password" type="password" autocomplete="off" required><button>Download for Mac</button></form>
+-->
+<h3 id="needs">What you need</h3>
+<ul>
+<li>A Mac with macOS 14 or later, Apple silicon or Intel. Scribe is in English only.</li>
+<li>Your own API key from <a href="https://console.deepgram.com/">console.deepgram.com</a>. Deepgram charges about A$0.56 for each hour the microphone is open.</li>
+<li>Claude Code 2.1.224 or later, signed in, with a session already open. Scribe doesn't start one. Without Claude Code you can dictate but not send.</li>
+<li>A dictation key, which is F5 on recent Apple keyboards, or a shortcut you choose in Settings.</li>
+</ul>
+<h3 id="before">Before you install</h3>
+<ul>
+<li>Scribe takes F5 and F4 while it runs. You get them back when it quits.</li>
+<li>It asks for the microphone and your Documents folder, and for screen recording if you take screenshots or record.</li>
+<li>A session may ask you to approve a message first.</li>
+<li>It doesn't look for updates. A new version is a new download.</li>
+</ul>
+<p><a href="/privacy/">Website privacy</a></p>
+</section>
+<footer class="on"><p>Next: <a href="/plant-waterer/">Plant waterer</a></p></footer></div></div>
+</section>
+<script type="module" src="/home/js/main-4knt2019.js"></script>
+<noscript><style>#sea,#stage,#close-view,.turn,#down,#along,#page section::before,body::before,body::after{display:none!important}body.page #who{display:flex;visibility:visible}body.page #close{display:block;padding:24px 18px}body.page #close>.words{height:auto;padding:0;max-width:64ch}#page{margin:0}#page section{min-height:0;padding:24px 0;margin:0!important;align-items:flex-start!important}#page section>*{width:auto;max-width:64ch}.on{min-height:0;padding:24px 0;align-items:flex-start}</style></noscript>
+</body>
+</html>

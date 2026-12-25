@@ -10,14 +10,14 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="danielodea.com"><meta property="og:url" content="https://danielodea.com/talks/"><meta property="og:title" content="SREcon talks on monitoring Jira at Atlassian - Daniel O'Dea"><meta property="og:description" content="Two SREcon talks from when I worked on Jira at Atlassian: synthetic monitoring in 2024 and high-cardinality data in 2022. Video, slides and what they say."><meta property="og:image" content="https://danielodea.com/home/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/home/assets/fonts/xanh-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/home/assets/fonts/xanh-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/home/assets/dots/first.bin" as="fetch" crossorigin>
-<link rel="modulepreload" href="/home/js/main-h588j3r1.js">
-<link rel="modulepreload" href="/home/js/main-cx52ng7q.js">
-<link rel="modulepreload" href="/home/js/main-pbrys55w.js">
-<link rel="modulepreload" href="/home/js/main-rgd0sd9r.js">
+<link rel="modulepreload" href="/home/js/main-4knt2019.js">
+<link rel="modulepreload" href="/home/js/main-pchhzf79.js">
+<link rel="modulepreload" href="/home/js/main-krd9h7t2.js">
+<link rel="modulepreload" href="/home/js/main-be74y37a.js">
 <script defer src="/visit/v.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(d,m){try{m=localStorage.getItem("mode")}catch(e){}d.dataset.mode=/^(light|pord|dark)$/.test(m)?m:matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"})(document.documentElement)</script>
-<link rel="stylesheet" href="/home/css/style-ee98cqw6.css">
+<link rel="stylesheet" href="/home/css/style-nvb0vte2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Talks by Daniel O'Dea","url":"https://danielodea.com/talks/","author":{"@type":"Person","name":"Daniel O'Dea","url":"https://danielodea.com/"},"hasPart":[{"@type":"PresentationDigitalDocument","name":"Synthesizing Sanity with, and in Spite of, Synthetic Monitoring","datePublished":"2024-03-18","url":"https://www.usenix.org/conference/srecon24americas/presentation/odea","sameAs":["https://www.youtube.com/watch?v=Lf2zaBX4am0","https://www.usenix.org/system/files/srecon24americas_slides-odea.pdf"],"recordedAt":{"@type":"Event","name":"SREcon24 Americas","startDate":"2024-03-18","location":{"@type":"Place","name":"San Francisco","address":"San Francisco, CA, USA"}}},{"@type":"PresentationDigitalDocument","name":"Challenges, Best Practices, and Solutions for Monitoring and Alerting with Big Data","datePublished":"2022-12-08","url":"https://www.usenix.org/conference/srecon22apac/presentation/odea","sameAs":["https://www.youtube.com/watch?v=LczdVBO9VXU","https://files.usenix.org/s3fs-public/cdn/srecon22apac_slides_o-dea.pdf"],"recordedAt":{"@type":"Event","name":"SREcon22 Asia/Pacific","startDate":"2022-12-07","location":{"@type":"Place","name":"Sydney","address":"Sydney, NSW, Australia"}}}]}</script>
 </head>
 <body class="near page">
@@ -28,7 +28,7 @@
 <header id="who">
 <div class="me"><a id="home" href="/">Daniel O'Dea</a></div>
 <p>I love making software, electronics and classical music, including my own compositions. I'm currently obsessed with the creative possibilities of AI.</p>
-<nav id="contents" aria-label="Projects"><div><h3>Games</h3><a href="/down-the-line/"><i aria-hidden="true">o o</i>Down the Line</a><a href="/just-fits/"><i aria-hidden="true">[ ]</i>Just Fits</a><a href="/fourspell/"><i aria-hidden="true">[F]</i>Fourspell</a></div><div><h3>Music</h3><a href="/steady/"><i aria-hidden="true"> | </i>Steady</a><a href="/pianoroom/"><i aria-hidden="true">|#|</i>PianoRoom</a><a href="/compositions/"><i aria-hidden="true">@| </i>Compositions</a></div><div><h3>Apps</h3><a href="/reclaim-disk-space/"><i aria-hidden="true">(|)</i>Reclaim Disk Space</a><a href="/byoself/"><i aria-hidden="true">{i}</i>BYOself</a><a href="/livepad/"><i aria-hidden="true">__/</i>LivePad</a></div><div><h3>Electronics</h3><a href="/plant-waterer/"><i aria-hidden="true">\|/</i>Plant waterer</a><a href="/led-net-and-hypercube/"><i aria-hidden="true">*+*</i>LED net and hypercube</a></div><div><h3>Talks</h3><a href="/talks/"><i aria-hidden="true">(((</i>SREcon talks</a></div></nav>
+<nav id="contents" aria-label="Projects"><div><h3>Games</h3><a href="/down-the-line/"><i aria-hidden="true">o o</i>Down the Line</a><a href="/just-fits/"><i aria-hidden="true">[ ]</i>Just Fits</a><a href="/fourspell/"><i aria-hidden="true">[F]</i>Fourspell</a></div><div><h3>Music</h3><a href="/steady/"><i aria-hidden="true"> | </i>Steady</a><a href="/pianoroom/"><i aria-hidden="true">|#|</i>PianoRoom</a><a href="/compositions/"><i aria-hidden="true">@| </i>Compositions</a></div><div><h3>Apps</h3><a href="/reclaim-disk-space/"><i aria-hidden="true">(|)</i>Reclaim Disk Space</a><a href="/byoself/"><i aria-hidden="true">{i}</i>BYOself</a><a href="/livepad/"><i aria-hidden="true">__/</i>LivePad</a><a href="/scribe/"><i aria-hidden="true">o~o</i>Scribe</a></div><div><h3>Electronics</h3><a href="/plant-waterer/"><i aria-hidden="true">\|/</i>Plant waterer</a><a href="/led-net-and-hypercube/"><i aria-hidden="true">*+*</i>LED net and hypercube</a></div><div><h3>Talks</h3><a href="/talks/"><i aria-hidden="true">(((</i>SREcon talks</a></div></nav>
 <div id="hello"><dl><dt>Personal</dt><dd><a href="mailto:danielodea10@gmail.com">danielodea10@gmail.com</a></dd><dt>Publisher</dt><dd><a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a></dd></dl><p><a href="https://www.linkedin.com/in/daniel-odea">LinkedIn</a><a href="/privacy/">Privacy</a></p></div>
 </header>
 <fieldset id="mode" hidden><legend>Colours</legend><div><input type="radio" name="mode" value="light" aria-label="Light"><input type="radio" name="mode" value="pord" aria-label="Pord"><input type="radio" name="mode" value="dark" aria-label="Dark"><b></b></div><output aria-hidden="true"></output></fieldset>
@@ -86,7 +86,7 @@
 </section>
 <footer class="on"><p class="doors"><a href="https://www.youtube.com/watch?v=Lf2zaBX4am0">Watch the 2024 talk</a><a href="https://www.youtube.com/watch?v=LczdVBO9VXU">Watch the 2022 talk</a></p><p>Next: <a href="/down-the-line/">Down the Line</a></p></footer></div></div>
 </section>
-<script type="module" src="/home/js/main-h588j3r1.js"></script>
+<script type="module" src="/home/js/main-4knt2019.js"></script>
 <noscript><style>#sea,#stage,#close-view,.turn,#down,#along,#page section::before,body::before,body::after{display:none!important}body.page #who{display:flex;visibility:visible}body.page #close{display:block;padding:24px 18px}body.page #close>.words{height:auto;padding:0;max-width:64ch}#page{margin:0}#page section{min-height:0;padding:24px 0;margin:0!important;align-items:flex-start!important}#page section>*{width:auto;max-width:64ch}.on{min-height:0;padding:24px 0;align-items:flex-start}</style></noscript>
 </body>
 </html>
