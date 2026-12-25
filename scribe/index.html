@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="danielodea.com"><meta property="og:url" content="https://danielodea.com/scribe/"><meta property="og:title" content="Scribe: dictation for Claude Code on a Mac - Daniel O'Dea"><meta property="og:description" content="A menu bar app for the Mac. You talk, the words appear in a transcript, and each part of what you said goes to the Claude Code session that owns that work. In beta."><meta property="og:image" content="https://danielodea.com/home/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/home/assets/fonts/xanh-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/home/assets/fonts/xanh-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/home/assets/dots/first.bin" as="fetch" crossorigin>
-<link rel="modulepreload" href="/home/js/main-4knt2019.js">
+<link rel="modulepreload" href="/home/js/main-0engwg86.js">
 <link rel="modulepreload" href="/home/js/main-pchhzf79.js">
 <link rel="modulepreload" href="/home/js/main-krd9h7t2.js">
 <link rel="modulepreload" href="/home/js/main-be74y37a.js">
@@ -37,7 +37,7 @@
 <button id="more" type="button" hidden></button>
 <section id="close" role="main" aria-labelledby="close-name" style="--in:1">
 <div class="view" id="close-view"></div>
-<div class="words"><h1 id="close-name" tabindex="-1">Scribe</h1><p id="close-when">In beta - as of December 2026</p><p id="close-text">I talk, and the words appear on my Mac. When I send them, each part goes to the Claude Code session that is working on it.</p><p id="close-play" hidden><button type="button" data-play></button></p><p id="close-links" class="doors"></p></div>
+<div class="words"><h1 id="close-name" tabindex="-1">Scribe</h1><p id="close-when">In beta - as of December 2026</p><p id="close-text">I talk, and the words appear on my Mac. When I send them, each part goes to the Claude Code session that is working on it.</p><p id="close-play" hidden><button type="button" data-play></button></p><p id="close-links" class="doors"><a href="/scribe/#get">Download beta</a></p></div>
 <a id="down" href="#talk">How it works <span aria-hidden="true">&darr;</span></a>
 <nav id="along" aria-label="On this page" hidden></nav>
 <p class="turn"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="shut" type="button">Back to all</button></p>
@@ -82,11 +82,12 @@
 </section>
 <section id="get" data-stop="get" data-side="right">
 <h2>Download the beta</h2>
-<p class="app"><img class="icon" src="/home/assets/scribe/icon.svg" width="72" height="72" alt="Scribe icon"><span>The download isn't up yet. It will be here, behind a password that comes from me.</span></p>
+<p class="app"><img class="icon" src="/home/assets/scribe/icon.svg" width="72" height="72" alt="Scribe icon"><span>The password comes from me, at <a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a>. The download is about 5&nbsp;MB.</span></p>
+<form id="scribe-get" method="post" action="/scribe/download"><label for="scribe-word">Beta password</label><input id="scribe-word" name="password" type="password" autocomplete="off" required><button>Download for Mac</button></form>
 <h3 id="needs">What you need</h3>
 <ul>
 <li>A Mac with macOS 14 or later, Apple silicon or Intel. Scribe is in English only.</li>
-<li>Your own API key from <a href="https://console.deepgram.com/">console.deepgram.com</a>. Deepgram charges about A$0.56 for each hour the microphone is open.</li>
+<li>Your own API key from <a href="https://console.deepgram.com/">console.deepgram.com</a>. Deepgram charges about A$0.56 for each hour the microphone is open. Scribe asks for the key when you first open it.</li>
 <li>Claude Code 2.1.224 or later, signed in, with a session already open. Scribe doesn't start one. Without Claude Code you can dictate but not send.</li>
 <li>A dictation key, which is F5 on recent Apple keyboards, or a shortcut you choose in Settings.</li>
 </ul>
@@ -99,9 +100,9 @@
 </ul>
 <p><a href="/privacy/">Website privacy</a></p>
 </section>
-<footer class="on"><p>Next: <a href="/plant-waterer/">Plant waterer</a></p></footer></div></div>
+<footer class="on"><p class="doors"><a href="/scribe/#get">Download beta</a></p><p>Next: <a href="/plant-waterer/">Plant waterer</a></p></footer></div></div>
 </section>
-<script type="module" src="/home/js/main-4knt2019.js"></script>
+<script type="module" src="/home/js/main-0engwg86.js"></script>
 <noscript><style>#sea,#stage,#close-view,.turn,#down,#along,#page section::before,body::before,body::after{display:none!important}body.page #who{display:flex;visibility:visible}body.page #close{display:block;padding:24px 18px}body.page #close>.words{height:auto;padding:0;max-width:64ch}#page{margin:0}#page section{min-height:0;padding:24px 0;margin:0!important;align-items:flex-start!important}#page section>*{width:auto;max-width:64ch}.on{min-height:0;padding:24px 0;align-items:flex-start}</style></noscript>
 </body>
 </html>
