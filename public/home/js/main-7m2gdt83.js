@@ -1,0 +1,2 @@
+var z=[[21,1360],[28,1290],[40,1075],[41,1180],[48,960],[60,640],[72,340],[84,182],[96,97],[108,52]],H=41;function G(j){for(let x=1;x<z.length;x++)if(j<=z[x][0]){let[A,B]=z[x-1],[C,D]=z[x],F=(j-A)/(C-A);return B*(D/B)**F}return z.at(-1)[1]}var I=(j)=>G(j)*(j<=60?0.122:0.122-(j-60)/48*0.052),J=(j)=>j<=88,K=(j)=>j<31?{count:1,wound:!0}:j<41?{count:2,wound:!0}:{count:3,wound:!1};
+export{H as M,G as N,I as O,J as P,K as Q};
