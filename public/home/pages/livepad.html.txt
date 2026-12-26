@@ -56,6 +56,8 @@
 <h3 id="coming">Coming</h3>
 <p>Sliders that suit the drawing. For a house, one runs from eerie to cosy.</p>
 <figure class="shots"><span><img src="/livepad/shots/house-sketch.webp" width="213" height="285" loading="lazy" alt="Pen sketch of a house with a chimney, two windows and a door"></span><span><img src="/livepad/shots/house-eerie.webp" width="213" height="285" loading="lazy" alt="Near eerie: a crooked abandoned wooden house under dark clouds"></span><span><img src="/livepad/shots/house-mid.webp" width="213" height="285" loading="lazy" alt="In the middle: a brick house with a flower garden in evening light"></span><span><img src="/livepad/shots/house-cosy.webp" width="213" height="285" loading="lazy" alt="Near cosy: a small snowy cottage with lit windows and a smoking chimney"></span></figure>
+<h3 id="source">The code</h3>
+<p>LivePad is open source, under the MIT licence: <a href="https://github.com/tlx494/livepad">the source is on GitHub</a>. To run it you build it yourself and bring your own keys for the AI services.</p>
 <h3 id="friends">Trying it</h3>
 <p>There's a private test for friends, on Android and Mac. <a href="/livepad/download/">The test page</a> asks for a password, which you get from me at <a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a>.</p>
 <p>Every picture on this page was made by LivePad in its own tests, from sketches and words fed in by a script.</p>
