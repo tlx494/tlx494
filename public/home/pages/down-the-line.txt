@@ -72,14 +72,14 @@
 <h2>Driving and firing</h2>
 <p>Somebody has to shovel. A full fire burns out in under three minutes, so whoever goes to look out the back has to come forward again.</p>
 <p>Parts of the track have been torn up. Hit one too fast and the engine comes off the rails. Then you're outside with a jack, a spare rail and a sledgehammer, and every swing can be heard.</p>
-<figure><img src="/down-the-line/shots/cab-2.jpg" alt="Inside the cab at night, with the gauges lit and the firebox glowing" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The cab at night: the gauges and the firebox.</figcaption></figure>
+<figure><img src="/down-the-line/shots/cab-3.jpg" alt="Inside the cab at night, with three lit gauges, the levers and the fire showing through the firebox door" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The cab at night: the gauges and the firebox.</figcaption></figure>
 </section>
 
 <section id="orders" data-stop="orders" data-side="left">
 <h2>Stops and pay</h2>
 <p>At a water tower you pull the hose across and wait about 15 seconds while the tender fills. At a station you carry the crates to the platform by hand. The longer the train stands still, the closer things get.</p>
 <p>The pay goes on the train: a brighter headlamp, a bigger water tank. There are also hats, which do nothing.</p>
-<figure><img src="/down-the-line/shots/station.jpg" alt="A station platform at night with crates stacked on it, a man in a cap under the lamp, and the engine alongside" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A station at night, with the crates on the platform.</figcaption></figure>
+<figure><img src="/down-the-line/shots/station-2.jpg" alt="The train standing at a water tower in low sun on a red plain, with a wall of dust behind it" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Stopped at a water tower, with a dust storm behind.</figcaption></figure>
 </section>
 
 <section id="out-there" data-stop="him" data-side="right">
@@ -91,7 +91,7 @@
 <li>The Chainmen, giants with a lamp where the face should be. Only the rail gun brings one down, and you build that yourself on the roof of the supply van.</li>
 <li>An old woman on a station bench. The longer your train stands there, the longer her neck gets.</li>
 </ul>
-<figure><img src="/down-the-line/shots/chainman.jpg" alt="A giant beside the line at night with a lamp for a head, the train standing behind a wire fence" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A Chainman, and the train behind the fence.</figcaption></figure>
+<figure><img src="/down-the-line/shots/chainman-2.jpg" alt="A thin dark giant in a hat standing on a red plain by day, taller than the trees, with a dust storm behind him" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>A Chainman by day, a long way off.</figcaption></figure>
 </section>
 
 <section id="well" data-stop="well" data-side="left">
