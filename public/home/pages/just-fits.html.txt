@@ -32,8 +32,8 @@
 </section>
 <section id="looks" data-stop="looks" data-side="left">
 <h2>Looks, faces and scenes</h2>
-<p>Your score turns into stars, and stars buy things in the Shop. Jelly is see-through and melts down the hole. Candy comes in a cellophane wrapper.</p>
-<figure class="shots"><span><img src="/just-fits/shots/03-jelly.webp" width="660" height="1434" loading="lazy" alt="Just Fits: a jelly square melting into its hole at sunset"></span><span><img src="/just-fits/shots/07-top-up.webp" width="660" height="1434" loading="lazy" alt="Just Fits: a circle with an eye patch topped up as it falls, in the Sea scene"></span><span><img src="/just-fits/shots/05-looks.webp" width="660" height="1434" loading="lazy" alt="The Shop in Just Fits, with looks and faces to buy with stars"></span></figure>
+<p>Your score turns into stars, and stars buy things in the Shop. Jelly is see-through and melts down the hole. Candy comes in a cellophane wrapper. 3D mode costs 12,000 stars and works with every look, floor and background.</p>
+<figure class="shots"><span><img src="/just-fits/shots/03-jelly-3d.webp" width="660" height="1434" loading="lazy" alt="Just Fits: a jelly square in 3D mode, melting into its hole at sunset"></span><span><img src="/just-fits/shots/07-top-up-105.webp" width="660" height="1434" loading="lazy" alt="Just Fits: a circle with an eye patch topped up as it falls, in the Sea scene"></span><span><img src="/just-fits/shots/05-looks-3d.webp" width="660" height="1434" loading="lazy" alt="The Shop in Just Fits, with 3D mode at the top and looks to buy with stars"></span></figure>
 </section>
 <section id="get" data-stop="get" data-side="right">
 <h2>Free to play, with ads</h2>
