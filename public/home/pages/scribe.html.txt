@@ -34,7 +34,8 @@
 <section id="leaves" data-stop="leaves" data-side="left">
 <h2>What leaves the Mac</h2>
 <p>While the microphone is open, the sound goes to Deepgram, which turns it into words.</p>
-<p>The words, and any screenshots or screen recordings with them, go to Claude when you send them. After you stop talking, Scribe also has Claude update your notes, on your own Claude plan.</p>
+<p>Your words also go to Claude, which writes the notes. That happens about every two minutes while you talk, when you stop, and when you open the notes, even if you never press Send. You can't turn it off.</p>
+<p>When you send, the words go to your Claude Code sessions with any screenshots or screen recordings. All of this uses your own Claude plan.</p>
 <p>Transcripts and notes are saved on your Mac. I don't get a copy, and the app has no analytics.</p>
 </section>
 <section id="get" data-stop="get" data-side="right">
