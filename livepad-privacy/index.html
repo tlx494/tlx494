@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Every sentence here was checked against LivePad's code on 24 December 2026 (LivePad repo, docs/reports/round8-s.md, "Privacy, sentence by sentence"). A change to what the app sends or stores changes this page and its date in the same piece of work. The download part tells what the Worker's log stores (site-visits repo). -->
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy: LivePad</title>
+<meta name="description" content="What LivePad keeps on your phone and computer, and what goes to RunPod, Anthropic and Deepgram under your own keys.">
+<link rel="canonical" href="https://danielodea.com/livepad-privacy/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/livepad/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fff;--line:#dedee4;--text:#1c1c1e;--dim:#636368;--link:#b5391d}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--line:#303034;--text:#f2f2f7;--dim:#a0a0a7;--link:#ff8a70}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:var(--link);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.brand{display:inline-flex;align-items:center;gap:10px;margin:18px 0 0;padding:6px 0;font-weight:650;font-size:18px;color:var(--text);text-decoration:none}
+h1,h2{line-height:1.15;letter-spacing:-.02em;font-weight:650;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,44px);margin:34px 0 6px}
+h2{font-size:23px;margin:40px 0 10px}
+p{margin:0 0 14px;text-wrap:pretty}
+ul{margin:0 0 14px;padding-left:1.2em}
+li{margin:0 0 8px}
+.dim{color:var(--dim)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 44px;color:var(--dim);font-size:15px;display:flex;gap:6px 28px;flex-wrap:wrap}
+</style>
+<script defer src="/visit/v.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="/livepad/"><img src="/livepad/icon.svg" width="32" height="32" alt="">LivePad</a></header>
+<main>
+<h1>Privacy policy</h1>
+<p class="dim">Last updated: 27 December 2026</p>
+
+<p>LivePad is a drawing app for Android, Mac and Windows made by Daniel O'Dea. It has no account, no ads and no analytics, and it sends me nothing about you or your drawings.</p>
+<p>Your drawings stay on your phone and your computer until you add AI keys. From then on LivePad sends the page you are working on, and what you say about it, to the companies whose keys you added. This page says what goes to whom.</p>
+
+<h2>On your phone and computer</h2>
+<p>Designs, the words said on them, the pictures made and your settings are files on the phone and on the computer. A phone and a computer you have paired copy designs to each other over your home network, without a server of mine in between. That traffic is not encrypted. Somebody who can listen in on your network could read your designs and the pairing key your phone uses, so pair them on a network you trust.</p>
+<p>If you lose a paired phone, open Settings in LivePad on the computer and press “Unpair all devices” under Computers. That ends every pairing. The devices you still have need to be paired again.</p>
+<ul>
+<li>A deleted design waits in the trash for 30 days.</li>
+<li>When the computer does the listening, it keeps the sound with the design and deletes it after 30 days. This includes sound from a paired phone's mic.</li>
+<li>Your AI keys are in a file on the computer that only your user account may read. The phone is told which keys are set, and never gets a key.</li>
+<li>The Android app keeps its designs and its pairing out of Google's backup.</li>
+</ul>
+
+<h2>What goes out with your keys</h2>
+<p>These requests go from your computer straight to the company, under your own account there. The company's own privacy policy and the settings of your account decide what it does with them.</p>
+<p><b>Anthropic</b> gets a request when you lift the pen or say something, even if no options follow, and more for each round of options and for the sliders. A request holds a picture of the page with your ink and any photo you put on it, the words you said or typed about it, and the names you have saved for the project. When you speak, the lines are also sent to have “um” and corrected slips taken out. “Take out fillers and take-backs” in Settings turns that off.</p>
+<p><b>RunPod</b> gets the picture of the page, a written description of each option, and the pictures the option builds on: the one you picked, or those saved with a name. For an Examine it gets the part around your circle. RunPod keeps each finished picture at a web address of its own for seven days, and LivePad downloads it from there.</p>
+<p><b>Deepgram</b> gets the sound while the mic is on, on the computer or on a phone connected to it, with a list of names to expect: your project's name, the names you saved in it, and files mentioned in the last drawing you sent to Claude Code. LivePad asks Deepgram, with every request, not to train on it.</p>
+<p>When you save or test a key, LivePad asks that company whether the key works. That check holds nothing of yours but the key.</p>
+
+<h2>Speech on the phone</h2>
+<p>With no computer connected, or no Deepgram key, the phone turns speech into words with Android's own on-device recogniser. LivePad keeps the words and does not store the sound.</p>
+
+<h2>Claude Code</h2>
+<p>If you connect Claude Code to LivePad, a tap on Send hands it the drawing and what you said about it. Claude Code runs on your computer under your own account with Anthropic, and what it does with a drawing is covered by its terms.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li>Microphone: to hear you while the mic is on. LivePad shows when it is.</li>
+<li>Camera, on the phone: to scan the pairing code, or to take a picture for a page. The code is read on the phone.</li>
+<li>Local network: to find and reach your paired computer.</li>
+<li>Notifications, on the phone: to show that the mic is on while you are in another app, and to tell you when Claude Code has put something on a page.</li>
+<li>Downloads folder, on a Mac: to save the pictures you export.</li>
+<li>Screen recording, on a Mac: only when you use Capture, or Send from the popped out page, to put what is under that window on the page. Windows lets an app do this without asking; the same two buttons are the only ones that do it.</li>
+</ul>
+<p>LivePad asks for each one when you first use what needs it, and the rest of the app works if you say no.</p>
+
+<h2>Looking for a newer version</h2>
+<p>When you open Settings, LivePad asks danielodea.com for the number of the newest version, at most once a day, or when you tap the check yourself. The request says nothing about you. Like any website, the companies that deliver danielodea.com (GitHub and Cloudflare) see the IP address it comes from.</p>
+
+<h2 id="download">Downloading LivePad</h2>
+<p>When you download LivePad from danielodea.com, the site saves your IP address, its approximate location (country, region and city) and network, your browser, which file you downloaded and when. I use this to see how many people download LivePad and where they are. It is kept in a database in my Cloudflare account, with a copy on a server in my home where I read it. An entry in the database is deleted after 13 months. Visits to the web pages are covered by the <a href="/privacy/">website's privacy page</a>.</p>
+
+<h2>Changes and questions</h2>
+<p>If this policy changes, the new version is posted here with a new date. To ask something, or to see or delete what was saved about a download, write to <a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a>.</p>
+</main>
+<footer>
+<a href="/livepad/">LivePad</a><a href="/privacy/">Website privacy</a><a href="/">danielodea.com</a>
+</footer>
+</div>
+</body>
+</html>

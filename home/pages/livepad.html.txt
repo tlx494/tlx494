@@ -9,13 +9,15 @@
 #page-livepad h3{font:inherit;font-style:italic;margin:1.2em 0 .2em}
 #page-livepad .hot{fill:none;stroke:var(--bright);stroke-width:1.2;stroke-dasharray:2 4}#page-livepad svg .s{fill:var(--soft)}#page-livepad svg.live{cursor:ew-resize}
 #page-livepad .bar{fill:none;stroke:var(--trace);stroke-opacity:.5;stroke-width:5}#page-livepad .bar.hi{stroke:var(--bright);stroke-opacity:1}#page-livepad .mark{stroke-width:2}#page-livepad .mark.hi{stroke:var(--bright);stroke-opacity:1;stroke-width:3}
-#page-livepad .shots.two>span{max-width:163px}#page-livepad .shots.one>span{max-width:270px}#page-livepad .shots.mixed{align-items:flex-end}#page-livepad .shots.mixed>span:first-child{flex-grow:2.6}</style>
+#page-livepad .shots.two>span{max-width:163px}#page-livepad .shots.one>span{max-width:270px}#page-livepad .shots.mixed{align-items:flex-end}#page-livepad .shots.mixed>span:first-child{flex-grow:2.6}
+#page-livepad .file{margin:0 0 1.6em}#page-livepad .get{display:inline-block;padding:11px 1.6ch;background:var(--ink);color:var(--void);text-decoration:none;text-shadow:none}#page-livepad .get::after{content:" \2193"}#page-livepad .get:hover{background:var(--bright)}
+#page-livepad .facts,#page-livepad .none{margin:.5em 0 0;color:var(--soft)}#page-livepad summary{color:var(--soft);cursor:pointer;min-height:32px}#page-livepad details code{display:block;font:inherit;font-size:13px;overflow-wrap:anywhere}</style>
 <section id="draw" data-stop="draw" data-side="right">
 <h2>Draw and talk</h2>
-<p>LivePad is an app I'm making for an Android phone and the computer beside it. You sketch something, say what it is, and pictures come while you're still drawing. It isn't out yet, as of December 2026.</p>
-<p>There's no Generate button. About three seconds after the pen lifts, the first option lands beside the page, and two more follow.</p>
-<figure class="shots"><span><img src="/livepad/shots/lighthouse-1.webp" width="640" height="640" loading="lazy" alt="Painted lighthouse on dark rocks at dusk, its beams crossing the sky where the sketch has two lines"></span><span><img src="/livepad/shots/lighthouse-2.webp" width="640" height="640" loading="lazy" alt="A second version, with a red lamp roof and an orange sky, and the rocks low in the water"></span><span><img src="/livepad/shots/lighthouse-3.webp" width="640" height="640" loading="lazy" alt="A third version, the tower on a grassy cliff under a pink and grey sky"></span></figure>
-<p>Those three came from the sketch and the sentence on the pad here. You can draw on this pad too, with a finger, a pen or a mouse. It stays in your browser and makes no pictures.</p>
+<p>LivePad is a drawing app for an Android phone and the computer beside it. You sketch something, say what it is, and pictures come while you're still drawing.</p>
+<p>There's no Generate button. When the pen lifts, LivePad starts three options. Each takes 5 to 11 seconds to paint.</p>
+<figure class="shots"><span><img src="/livepad/shots/lighthouse-1.webp" width="640" height="640" loading="lazy" alt="Painted lighthouse on a cliff at dusk, its beam filling the space between the two lines of the sketch"></span><span><img src="/livepad/shots/lighthouse-2.webp" width="640" height="640" loading="lazy" alt="A second version at nightfall, with a violet sky"></span><span><img src="/livepad/shots/lighthouse-3.webp" width="640" height="640" loading="lazy" alt="A third version, darker, with moonlight on the water"></span></figure>
+<p>Those three came from the sketch on the pad here. You can draw on this pad too, with a finger, a pen or a mouse. It stays in your browser and makes no pictures.</p>
 <p>A bare smiley, with nothing said, came back as these.</p>
 <figure class="shots"><span><img src="/livepad/shots/smiley-sketch.webp" width="248" height="331" loading="lazy" alt="Pen sketch of a smiley: a circle, two eyes and a smile"></span><span><img src="/livepad/shots/smiley-1.webp" width="248" height="331" loading="lazy" alt="A shiny yellow smiley ball on a beach"></span><span><img src="/livepad/shots/smiley-2.webp" width="248" height="331" loading="lazy" alt="A glowing smiley moon over a city at night"></span><span><img src="/livepad/shots/smiley-3.webp" width="248" height="331" loading="lazy" alt="A yellow ceramic plate with a smiley face on a kitchen table"></span></figure>
 </section>
@@ -34,13 +36,17 @@
 <h3>Change one part</h3>
 <p>Examine is a pen for pointing. Circle a part, say what should change, and only that part is painted again. This figure had "make it night time with a full moon over a flat red plain", then a circle around the face and "make the eyes glow red".</p>
 <figure class="shots"><span><img src="/livepad/shots/moon-0.webp" width="283" height="378" loading="lazy" alt="The sketch of the figure, with no new lines"></span><span><img src="/livepad/shots/moon-1.webp" width="283" height="378" loading="lazy" alt="The figure at night on a red plain in front of a full moon, with no eyes"></span><span><img src="/livepad/shots/eyes-1.webp" width="283" height="378" loading="lazy" alt="The same picture, the figure now with two glowing red eyes"></span></figure>
+<h3>Sliders that fit the drawing</h3>
+<p>LivePad looks at the sketch and picks sliders that suit it. For a house, one runs from eerie to cosy. Another sets how far the pictures may go from your lines.</p>
+<figure class="shots"><span><img src="/livepad/shots/house-sketch.webp" width="213" height="285" loading="lazy" alt="Pen sketch of a house with a chimney, two windows and a door"></span><span><img src="/livepad/shots/house-eerie.webp" width="213" height="285" loading="lazy" alt="Near eerie: a crooked abandoned wooden house under dark clouds"></span><span><img src="/livepad/shots/house-mid.webp" width="213" height="285" loading="lazy" alt="In the middle: a brick house with a flower garden in evening light"></span><span><img src="/livepad/shots/house-cosy.webp" width="213" height="285" loading="lazy" alt="Near cosy: a small snowy cottage with lit windows and a smoking chimney"></span></figure>
 </section>
 <section id="pair" data-stop="pair" data-side="left">
 <h2>One page, two screens</h2>
-<p>The phone is the pad and the computer does the work. Scan a QR code or type six digits to pair them, and a line drawn on one shows on the other as it's drawn.</p>
-<figure class="shots mixed"><span><img src="/livepad/shots/app-gallery-dark.webp" width="1600" height="1000" loading="lazy" alt="LivePad in a browser on a computer, with the lighthouse sketch on the page and the gallery open on the right"></span><span><img src="/livepad/shots/pair-dark.webp" width="540" height="885" loading="lazy" alt="The phone's Pair a computer screen with two large buttons, Scan code and Enter code"></span></figure>
-<p>On a Mac the page can pop out into a small window that stays on top of other apps. Turn its paper see-through and you can trace what's behind it.</p>
-<figure class="shots one"><span><img src="/livepad/shots/app-popout-dark.webp" width="920" height="1120" loading="lazy" alt="The popped out page, with the lighthouse sketch under a small bar with pen, colour, options and Send"></span></figure>
+<p>The phone is the pad and the computer does the work. Scan a QR code or type six digits to pair them, and a line drawn on one shows on the other as it's drawn. They have to be on the same Wi-Fi.</p>
+<figure class="shots mixed"><span><img src="/livepad/shots/app-main-dark.webp" width="1920" height="1200" loading="lazy" alt="LivePad on a computer: a pen sketch of a lighthouse, three painted lighthouses beside it, sliders from calm to stormy and day to night, and the two sentences that were said"></span><span><img src="/livepad/shots/phone-main-dark.webp" width="720" height="1560" loading="lazy" alt="LivePad on a phone: the same sketch, three painted options under it, and words being heard beside the mic"></span></figure>
+<p>With the computer off, the phone still draws, and hands its pages over later.</p>
+<p>On the computer the page can pop out into a small window that stays on top of other apps. Turn its paper see-through and you can trace what's behind it.</p>
+<figure class="shots one"><span><img src="/livepad/shots/app-popout-dark.webp" width="920" height="1120" loading="lazy" alt="The popped out page: the lighthouse sketch under a small bar with pen, colour and the three options"></span></figure>
 </section>
 <section id="code" data-stop="code" data-side="right">
 <h2>Send it to Claude Code</h2>
@@ -48,18 +54,50 @@
 <p>It gets the picture with your marks numbered, a clean copy, and what you said about each mark. I used it while making this website.</p>
 <figure class="shots one"><span><img src="/livepad/shots/what-goes-along.webp" width="732" height="883" loading="lazy" alt="Close-up of a grinning face with a hat drawn on it in pen, the hat boxed and numbered, and a dashed circle around the face"></span></figure>
 <p>This is what one test sent. The hat is mark 1, and the dashed circle is an Examine.</p>
+<p>To connect it, open Settings in LivePad on the computer, copy the command under Claude Code and run it once in a terminal. Then ask Claude Code to wait for your drawing. Send shows up while it's connected.</p>
+</section>
+<section id="download" data-stop="download" data-side="right">
+<h2>Download</h2>
+<p>It's free and there's no account. Start with the computer, because the phone gets its pictures from there.</p>
+<h3>Mac</h3>
+<p>Apple silicon, macOS 14 or later. Drag LivePad to Applications and open it from there. The first start can take a minute while macOS checks it.</p>
+<div class="file"><!-- build:mac --><p class="none">Not available at the moment.</p><!-- /build:mac --></div>
+<h3>Windows</h3>
+<p>Windows 10 or 11, 64-bit. Windows doesn't know the installer yet and may say it protected your PC. Choose More info, then Run anyway. When the firewall asks, allow private networks so the phone can reach it.</p>
+<div class="file"><!-- build:windows --><p class="none">Not available at the moment.</p><!-- /build:windows --></div>
+<h3>Android</h3>
+<p>Android 10 or later. Open the file on the phone, allow your browser to install apps when Android asks, and tap Install.</p>
+<div class="file"><!-- build:android --><p class="none">Not available at the moment.</p><!-- /build:android --></div>
+</section>
+<section id="keys" data-stop="keys" data-side="left">
+<h2>Your own AI keys</h2>
+<p>Without keys LivePad is a drawing app. Two keys turn the pictures on. You make them with each company, and it bills you directly.</p>
+<ul>
+<li>RunPod paints the pictures: about A$0.03 for three.</li>
+<li>Anthropic reads the page and your words: about A$0.10 for 100 rounds of three.</li>
+<li>Deepgram turns speech into words, if you want it: about A$0.56 for an hour with the mic on. An Android phone can do this by itself.</li>
+</ul>
+<p>Those are list prices from December 2026, at US$1 = A$1.52. Anthropic sells credit from US$5, about A$7.60.</p>
+<figure class="shots one"><span><img src="/livepad/shots/app-keys-dark.webp" width="880" height="1600" loading="lazy" alt="The Keys screen: RunPod and Anthropic both say Works, and Deepgram is empty and marked optional"></span></figure>
+<p>That's the Keys screen, with made-up keys. Yours stay in a file on the computer, and the phone never gets them.</p>
+<p>LivePad stops making pictures at A$3 for one design or A$8 for one day, until you raise the limit. Speech counts towards that but doesn't stop there. The mic turns itself off after 10 minutes without words or drawing.</p>
+<p><a href="/livepad-privacy/">What gets sent where</a> is on its privacy page.</p>
+</section>
+<section id="built" data-stop="built" data-side="right">
+<h2>How it's built</h2>
+<p>The phone app is Kotlin, with Android's own ink library. The computer runs a TypeScript server inside a small Tauri app. Claude Haiku reads the page and writes one description per option, and a model called p-image-2 paints them.</p>
+<h3>The hat it couldn't see</h3>
+<p>Lines drawn on a finished picture used to be misread. In one test a plain hat was described as a window frame in 12 of 16 descriptions.</p>
+<p>I had given the AI its earlier descriptions of the page, to keep the rounds consistent. They were all written before the hat, and it believed them over the new lines. Now it reads new lines without them, and the same test goes wrong 3 times in 16.</p>
+<h3 id="source">The code</h3>
+<p>LivePad is open source, under the MIT licence: <a href="https://github.com/tlx494/livepad">the source is on GitHub</a>.</p>
 </section>
 <section id="now" data-stop="now" data-side="left">
-<h2>Where it's up to</h2>
-<p>It can't spell. Lettering in its pictures comes out as grey bars or nonsense.</p>
-<p>Pictures need the internet, because your drawing and words go to online AI services that read them and paint.</p>
-<h3 id="coming">Coming</h3>
-<p>Sliders that suit the drawing. For a house, one runs from eerie to cosy.</p>
-<figure class="shots"><span><img src="/livepad/shots/house-sketch.webp" width="213" height="285" loading="lazy" alt="Pen sketch of a house with a chimney, two windows and a door"></span><span><img src="/livepad/shots/house-eerie.webp" width="213" height="285" loading="lazy" alt="Near eerie: a crooked abandoned wooden house under dark clouds"></span><span><img src="/livepad/shots/house-mid.webp" width="213" height="285" loading="lazy" alt="In the middle: a brick house with a flower garden in evening light"></span><span><img src="/livepad/shots/house-cosy.webp" width="213" height="285" loading="lazy" alt="Near cosy: a small snowy cottage with lit windows and a smoking chimney"></span></figure>
-<h3 id="source">The code</h3>
-<p>LivePad is open source, under the MIT licence: <a href="https://github.com/tlx494/livepad">the source is on GitHub</a>. To run it you build it yourself and bring your own keys for the AI services.</p>
-<h3 id="friends">Trying it</h3>
-<p>There's a private test for friends, on Android and Mac. <a href="/livepad/download/">The test page</a> asks for a password, which you get from me at <a href="mailto:keyboardappdev@gmail.com">keyboardappdev@gmail.com</a>.</p>
-<p>Every picture on this page was made by LivePad in its own tests, from sketches and words fed in by a script.</p>
-<p><a href="/privacy/">Website privacy</a></p>
+<h2>Good to know</h2>
+<p>Say the words you want in a picture, like "a button that says Buy now". Other writing in a sketch comes out as grey bars.</p>
+<p>Pictures need the internet. Drawing doesn't.</p>
+<p>It speaks and listens in English only.</p>
+<p>The Windows app has only been tested by scripts, on a cloud machine. If something is off, <a href="mailto:keyboardappdev@gmail.com">write to me</a>.</p>
+<p>Every picture here was made by LivePad in its own tests, from sketches and words fed in by a script. The lighthouses are by the model in the download, from typed words with "moody painted concept art" added. The others are by an earlier model.</p>
+<p><a href="/livepad-privacy/">LivePad privacy</a>, <a href="/privacy/">website privacy</a></p>
 </section>
