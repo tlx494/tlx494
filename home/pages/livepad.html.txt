@@ -61,13 +61,13 @@
 <p>It's free and there's no account. Start with the computer, because the phone gets its pictures from there.</p>
 <h3>Mac</h3>
 <p>Apple silicon, macOS 14 or later. Drag LivePad to Applications and open it from there. The first start can take a minute while macOS checks it.</p>
-<div class="file"><!-- build:mac --><p class="none">Not available at the moment.</p><!-- /build:mac --></div>
+<div class="file"><!-- build:mac --><a class="get" href="/livepad/download/files/LivePad-1.0.0-mac.dmg">Download for Mac</a><p class="facts">Version 1.0.0, 40.1 MB, 27 December 2026</p><details><summary>SHA-256</summary><code>7d512a971f955b9d1ed4ddf939d10f6c92682af57f22ea384b644fb7dd3ebca3</code></details><!-- /build:mac --></div>
 <h3>Windows</h3>
 <p>Windows 10 or 11, 64-bit. Windows doesn't know the installer yet and may say it protected your PC. Choose More info, then Run anyway. When the firewall asks, allow private networks so the phone can reach it.</p>
-<div class="file"><!-- build:windows --><p class="none">Not available at the moment.</p><!-- /build:windows --></div>
+<div class="file"><!-- build:windows --><a class="get" href="/livepad/download/files/LivePad-1.0.0-windows-setup.exe">Download for Windows</a><p class="facts">Version 1.0.0, 36.1 MB, 27 December 2026</p><details><summary>SHA-256</summary><code>21702f57b320450357c9dbcc2ecf80a0407daf70c6013f676f80ee1db0da8264</code></details><!-- /build:windows --></div>
 <h3>Android</h3>
 <p>Android 10 or later. Open the file on the phone, allow your browser to install apps when Android asks, and tap Install.</p>
-<div class="file"><!-- build:android --><p class="none">Not available at the moment.</p><!-- /build:android --></div>
+<div class="file"><!-- build:android --><a class="get" href="/livepad/download/files/LivePad-1.0.0-android.apk">Download for Android</a><p class="facts">Version 1.0.0, 17.9 MB, 27 December 2026</p><details><summary>SHA-256</summary><code>5b5ca6a4cfe1cfcc8fe9c0d957900d1a684e4d62bdd0b3b6545eb9113e898f19</code></details><!-- /build:android --></div>
 </section>
 <section id="keys" data-stop="keys" data-side="left">
 <h2>Your own AI keys</h2>
