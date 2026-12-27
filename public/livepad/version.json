@@ -1,0 +1,17 @@
+{
+  "android": {
+    "versionCode": 5,
+    "versionName": "1.0.0",
+    "url": "https://danielodea.com/livepad/#download"
+  },
+  "desktop": {
+    "version": "1.0.0",
+    "url": "https://danielodea.com/livepad/#download"
+  },
+  "mac": {
+    "version": "1.0.0"
+  },
+  "windows": {
+    "version": "1.0.0"
+  }
+}
