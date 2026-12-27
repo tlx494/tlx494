@@ -1,5 +1,5 @@
 <style>#page-livepad figure{margin:1.2em 0;max-width:480px}
-#page-livepad figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#page-livepad figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Courier Prime",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #page-livepad figcaption{color:var(--soft);font-style:italic;margin-top:.5em}#page-livepad [data-fig] figcaption{min-height:3em}
 #page-livepad .pick{margin:.6em 0 0}
 #page-livepad .ln{fill:none;stroke:var(--trace);stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
