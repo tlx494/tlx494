@@ -1,6 +1,6 @@
 <style>#page-plants h3{font:inherit;font-style:italic;margin:1.2em 0 .2em}
 #page-plants figure{margin:1.2em 0;max-width:480px}
-#page-plants figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#page-plants figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Courier Prime",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #page-plants .pick{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0 0}
 #page-plants figcaption{color:var(--soft);font-style:italic;min-height:3em;margin-top:.5em}
 #page-plants pre{font:inherit;font-variant-ligatures:none;margin:0 0 1em;overflow-x:auto}

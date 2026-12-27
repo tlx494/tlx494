@@ -1,5 +1,5 @@
 <style>#page-scribe figure{margin:1.2em 0;max-width:560px}
-#page-scribe figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Xanh Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#page-scribe figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px "Courier Prime",ui-monospace,Menlo,monospace;font-variant-ligatures:none;fill:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #page-scribe figcaption{color:var(--soft);font-style:italic;margin-top:.6em}#page-scribe [data-fig=split] figcaption{min-height:3em}
 #page-scribe .pick{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0 0}#page-scribe .pick [hidden]{display:none}
 #page-scribe .ln{fill:none;stroke:var(--trace);stroke-opacity:.72;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}#page-scribe .ln.faint{stroke-opacity:.4}#page-scribe .ln.dash{stroke-dasharray:2 5}#page-scribe .ln.hi{stroke:var(--bright);stroke-opacity:1;stroke-width:1.8}#page-scribe .ln.under{stroke-opacity:.18}
