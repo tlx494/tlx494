@@ -14,12 +14,12 @@
 <section id="agents" data-stop="agents" data-side="right">
 <h2>Everybody has a question</h2>
 <p>I run Claude Code and Codex, often a few at once. They work in their own windows, and sooner or later each one stops to ask me something. Usually I'm in the middle of something else.</p>
-<p>BYOself sits beside them and collects the questions. It has no chat box of its own. Here it's four machines sending cards down glass tubes, and the questions on them are made up.</p>
+<p>BYOself sits beside them and collects the questions. It has no chat box of its own. The four agents on this desk and their questions are made up.</p>
 </section>
 <section id="card" data-stop="card" data-side="left">
 <h2>Enough to answer it later</h2>
 <p>Come back to a question two days later and you've forgotten what option A was. So each one is kept with what the agent was doing, the options, and the one it leans to.</p>
-<p>Tap an answer on the front card. The arm stamps it, and it goes back down the tube it came from.</p>
+<p>Tap an answer on the front card. It goes back to the agent that asked, and the next one comes down.</p>
 </section>
 <section id="desk" data-stop="desk" data-side="wide">
 <h2>Who gets answered first</h2>
