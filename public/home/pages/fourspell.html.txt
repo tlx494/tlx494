@@ -14,7 +14,7 @@
 <section id="letter" data-stop="letter" data-side="right">
 <h2>A letter lasts four words</h2>
 <p>You get sixteen letters. Join ones that touch, in any direction, into a word of four letters or more.</p>
-<p>Every word wears its letters a little. The fourth word to use a letter is its last, and a new letter takes its place. On this machine each word pushes a brass pin through the block, and when all four are through it turns over.</p>
+<p>Every word wears its letters a little. The fourth word to use a letter is its last, and a new letter takes its place. The more it has been used, the redder it gets.</p>
 <p>A letter you don't use never changes. So the board you end up with depends on the words you made.</p>
 </section>
 <section id="board" data-stop="table" data-side="wide">
@@ -26,7 +26,7 @@
 </section>
 <section id="rounds" data-stop="pegs" data-side="left">
 <h2>Ten words a round, no clock</h2>
-<p>There's one puzzle a day and everyone starts from the same letters. It has three rounds of ten words, each on a new board. The ten pegs along the top here count them.</p>
+<p>There's one puzzle a day and everyone starts from the same letters. It has three rounds of ten words, each on a new board.</p>
 <p>The first round keeps one gold letter on the board, the second two and the third three.</p>
 <p>An early version had a clock. I found it stressful, and people don't all think at the same speed, so I took it out.</p>
 </section>
